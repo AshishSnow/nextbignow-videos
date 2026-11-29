@@ -180,3 +180,5 @@ Visual: one recurring character in a home set, cute personified villains in a "m
 - Reference: Pinterest cute doodles (duck + burning laptop, egg crime scene, chickens watching oven). Objects become characters with dot eyes + blush, thick wobbly ink lines (8 fps line boil), soft shadows.
 - Keep our Anek headline cards (cream / yellow / emerald). First frame: bold colour; CHANGE background colour every scene (teal, orange, mustard, purple, blue, green, coral...), iris-wipe between scenes.
 - Code: fnh-engine/episodes/78-baal-beej-doodle (doodle.py helpers, dreel.py renderer).
+
+## Voice (29 Nov 2026, owner): FNH doodle reels use ElevenLabs "Riya Rao - Clear and Crisp" (mActWQg9kibLro6Z2ouY), eleven_v4, one take. The 77/78 seeds VO was actually this voice (owner switched from Pallavi).

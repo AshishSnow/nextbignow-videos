@@ -1,4 +1,4 @@
-# 79 — बालों में तेल: कब और कैसे? (9:16 doodle reel, ~60 s, Pallavi VO)
+# 79 — बालों में तेल: कब और कैसे? (9:16 doodle reel, ~60 s, Riya Rao - Clear and Crisp VO)
 Sources: Rele & Mohile 2003 J Cosmet Sci (PubMed 12715094): coconut oil pre-wash and post-wash reduced protein loss; mineral and sunflower oil did not. Koyama et al. 2016 Eplasty: 4 min/day standardised scalp massage, 24 weeks, 9 men, hair thickness increased.
 
 बालों में तेल लगाते हो? तो पहले ये सच जान लो — तेल बाल उगाता नहीं, बालों को टूटने से बचाता है।
