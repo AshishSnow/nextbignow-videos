@@ -164,3 +164,8 @@ Visual: one recurring character in a home set, cute personified villains in a "m
 - huashu rules kept: write the visual metaphor (an object/place) before any card; >=1 state change per narration line; pause 0.3 s before a dive; anti-slideshow: no stretch of the film without fast in-shot action.
 - HyperFrames (HTML+GSAP -> MP4, registry of transitions/kinetic type/3D) noted as an option for future 3D/kinetic-type pieces; current pipeline stays cairo/numpy.
 - 76 phati-ediyan style (all new vs 75): red-oxide Indian floor tiles bg, footprint STAMP transitions, WANTED poster ("गुनहगार") for the villain chappal with a "पकड़ा गया" stamp, rear X-ray cutaway of the heel (bone + yellow fat pad squashing each step; shoe walls hold it, chappal lets it bulge, skin splits), fuel-gauge "तेल" needle to empty, board-game remedy path with a hopping footprint token, fire+ghee flare for "आग में घी". Code: episodes/76-phati-ediyan/_heel.py.
+
+## RULE (29 Nov 2026, owner): clarity first
+- Topic = ONE clear simple line that says the problem + the answer (e.g. "बाल झड़ रहे हैं? गोली नहीं, रोज़ खाइए ये 5 बीज").
+- Script = point to point, direct: each point = what it is -> what it has -> how much -> how. No poetic openings, no long metaphors.
+- Visuals for long-form (16:9): real footage/photos (Wikimedia Commons), documentary grade; no cartoon/AI look.
