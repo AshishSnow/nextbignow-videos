@@ -168,4 +168,5 @@ Visual: one recurring character in a home set, cute personified villains in a "m
 ## RULE (29 Nov 2026, owner): clarity first
 - Topic = ONE clear simple line that says the problem + the answer (e.g. "बाल झड़ रहे हैं? गोली नहीं, रोज़ खाइए ये 5 बीज").
 - Script = point to point, direct: each point = what it is -> what it has -> how much -> how. No poetic openings, no long metaphors.
+- Stay ONLY on the topic: no side sections (pills, normal shedding, warnings, "agar-magar" conditions). Title line -> points -> how-to -> one-line close.
 - Visuals for long-form (16:9): real footage/photos (Wikimedia Commons), documentary grade; no cartoon/AI look.
