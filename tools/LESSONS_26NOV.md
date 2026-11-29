@@ -53,3 +53,11 @@
 - [ ] Research ~10 creator videos on this ONE topic: opens, turns, closes
 - [ ] Word count: <=150 (target 75-120); split if longer
 - [ ] Body = one short story; ending pays the gap off
+
+## 29 Nov owner rule: BE DIRECT, NOT POETIC (script + direction)
+- No metaphors, no "irony thesis", no mirrored/poetic last lines ("the deal is just a sticker", "they just needed you to tap").
+- Every line = one plain fact or instruction: who, what, how much, what happens, what to do.
+- Say the claim plainly in line 1 ("Scammers rent fake delivery texts for $88 a week."), not as a riddle.
+- Attribute facts plainly ("Google says", "the FTC says").
+- End on the useful action / takeaway stated plainly, then CTA.
+- Direction too: each scene shows exactly what the line says (literal visuals), labels say the fact.
