@@ -182,3 +182,17 @@ Visual: one recurring character in a home set, cute personified villains in a "m
 - Code: fnh-engine/episodes/78-baal-beej-doodle (doodle.py helpers, dreel.py renderer).
 
 ## Voice (29 Nov 2026, owner): FNH doodle reels use ElevenLabs "Riya Rao - Clear and Crisp" (mActWQg9kibLro6Z2ouY), eleven_v4, one take. The 77/78 seeds VO was actually this voice (owner switched from Pallavi).
+
+## Healthy Hamesha cough-remedy video (29M views) — script + topic lessons (29 Nov 2026)
+Topic finding:
+- One common, repeating problem people search by name ("khansi ka ilaaj", "baal jhadna") + a home fix made from 5 kitchen things = search + save + share.
+- Speak to the frustrated viewer: "tried syrups and medicines and got tired?" The failed alternative is the hook.
+- Recipe/how-to formats get saved (it's a reference) — packaging promise: "5 चीज़ें, रसोई में मिल जाएँगी".
+Script structure (copy the logic, not the words):
+1. Pain hook names the viewer: "अगर आपको खाँसी रहती है, चाहे नई या पुरानी".
+2. Promise + who it's for: works for dry + wet cough, adults + kids.
+3. Ingredient roll call: each = name -> one job in simple body language ("बलगम पतला करके बाहर निकालती है").
+4. Exact recipe: quantities, order, heat, the one mistake (don't burn the jaggery).
+5. Dose + timing + rules: half spoon morning/night, warm water, no cold/sour after.
+6. Duration + kids dose; then like/share/subscribe.
+Our rules on top: keep his clarity and recipe detail, but no unproven promises ("10 मिनट में ठीक", "कोई नुकसान नहीं"); only claims we can source.
