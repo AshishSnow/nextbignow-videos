@@ -182,13 +182,15 @@ SEEDS = ['pumpkin', 'sesame', 'sunflower', 'flax', 'methi']
 def scene_s1(fr, t, T):
     if t < 1.75:
         fr[:] = bg(BGC['s1a']); s, c = layer()
-        post(c, 110, 1360, T); post(c, 970, 1360, T)
-        hair_pile(c, 540, 1300, T, k=eout(t / .6)); falling_hair(c, 540, 700, T, 1.0, 5, 700, 560)
-        tape(c, 90, 1140, 990, 1180, T, 'HAIR FALL  ·  DO NOT CROSS  ·', eout((t - .15) / .4))
-        seed_char(c, 260, 1150, 1.45, 'sesame', T, 'wow', -.1, hop=.3 * hop(t, .4) * clamp((t - .2) / .2))
-        x = lerp(1200, 790, eout((t - .35) / .5)); seed_char(c, x, 1090, 1.8, 'pumpkin', T, 'angry', .08, arms=[(55, 10, 120, -20)], hop=.15 * hop(t, .35))
-        magnifier(c, x - 170, 970, 1.2, T, .1 * math.sin(T * 4)); comp(fr, s)
-        title(fr, 'बाल झड़ रहे हैं', t + .2, 3, 120)
+        post(c, 110, 1380, T); post(c, 970, 1380, T)
+        for i, (k, x) in enumerate((('sunflower', 330), ('flax', 470), ('methi', 610))):     # suspects peeking over the tape
+            seed_char(c, x, 1180 - 18 * hop(t + i * .2, .6), .7, k, T, 'wow', 0, seed=60 + i, wave=False)
+        hair_pile(c, 540, 1320, T); falling_hair(c, 540, 760, T, 1.0, 5, 700, 520)
+        tape(c, 90, 1170, 990, 1205, T, 'HAIR FALL  ·  DO NOT CROSS  ·', 1.0)
+        seed_char(c, 190, 1230, 1.3, 'sesame', T, 'wow', -.1, hop=.25 * hop(t, .4))
+        seed_char(c, 830, 1150, 1.65, 'pumpkin', T, 'angry', .06, arms=[(-58, 10, -100, 40), (55, 10, 120, -20)], hop=.12 * hop(t, .35), hat='detective')
+        magnifier(c, 690, 1030, 1.25, T, .1 * math.sin(T * 4)); comp(fr, s)
+        title(fr, 'बाल झड़ रहे हैं?', 2, 3, 124); title2(fr, 'रोज़ खाओ ये 5 बीज', 2, 0, 100)
     elif t < 4.6:
         u = t - 1.75; fr[:] = bg(BGC['s1b']); s, c = layer()
         xs = [160, 350, 540, 730, 920]
@@ -225,7 +227,11 @@ def scene_seed(fr, sid, t, T):
     arms = [(60, 0, 140, -70)] if 0 < tn < 1.0 else None
     mood = 'happy' if t < S['why'] or tn > 0 else 'wow'
     if tip > 0 and sid in ('s5', 's6'): hs *= .0                            # hero hides during the tip gags
-    if hs > 0: seed_char(c, hx_, hy_, hs * back(clamp(t / .35)), S['kind'], T, mood, -.1 * A, hop=.25 * hop(t, .5) if t < S['why'] else 0, arms=arms, seed=S['n'] + 3)
+    pa = 1 - ease(clamp((t - S['why']) / .5))
+    if pa > 0:                                                           # the seed's mother plant grows behind it
+        c.push_group(); plant(c, S['kind'], 330, 1390, 1.15, eout(t / 1.3), T); c.pop_group_to_source(); c.paint_with_alpha(pa)
+        hx_ = lerp(760, 220, A); hy_ = lerp(1170, 1180, A); hs = lerp(1.7, 1.35, A)
+    if hs > 0: seed_char(c, hx_, hy_ - 280 * (1 - eout(clamp((t - .4) / .4))), hs * clamp((t - .4) / .15), S['kind'], T, mood, -.1 * A, hop=.25 * hop(t, .5) if .8 < t < S['why'] else 0, arms=arms, seed=S['n'] + 3)
     if t > S['why']:
         u = t - S['why']; rk = back(clamp(u / .35))
         kw = dict(mood='sad' if tn < .7 else 'squint')
@@ -292,7 +298,7 @@ def scene_s7(fr, t, T):
         if v <= 0 or jin >= 1: continue
         x0 = 230 + i * 110 if i < 3 else 830; y0 = 1150 if i < 3 else 960
         x = lerp(x0, CX, jin); y = lerp(lerp(600, y0, eout(v / .45)), 1000, jin) - 250 * math.sin(math.pi * jin)
-        seed_char(c, x, y, .62 * (1 - .5 * jin), k, T, 'squint' if i < 3 and v > .5 else 'happy', 0, hop=.2 * hop(v, .4) if i < 3 else 0, seed=50 + i)
+        seed_char(c, x, y, .62 * (1 - .5 * jin), k, T, 'squint' if i < 3 and v > .5 else 'happy', 0, hop=.2 * hop(v, .4) if i < 3 else 0, seed=50 + i, hat='chef')
     if t > 8.2: pill_bottle(c, 900, 1330, .8 * back(clamp((t - 8.4) / .3)), T)
     if t > 10.95:
         k = back(clamp((t - 10.95) / .3)); spoon(c, 210, 1310, .75 * k, T); bowl(c, 260, 1350, .5 * k, T, 'FBF7EE')
