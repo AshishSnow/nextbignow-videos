@@ -179,7 +179,7 @@ def oil_bottle(c, x, y, s, T, tilt=0.0):
     ink(c, '145C45', T, [(-36, -150), (36, -150), (36, -120), (-36, -120)], 143, 6); face(c, 0, 60, .9, 'happy', T); c.restore()
 
 # ---------- 80 khansi: doodle cast — sick blob "Golu", tired syrup bottle, honey-jar hero, ginger, gargle glass, throat tube
-TOTAL = 83.15
+TOTAL = 74.14
 BGC = dict(s1='17756B', s1b='2B6CB0', s2='E9A23B', s3='C8743A', s4='3A8FD1', s5='9C5BB8', s6='2E9E6B', s7='E0617A', s8='145C45')
 
 def blob(c, x, y, s, T, mood='sad', cough=0.0, scarf=True, cap=False, baby=False, seed=7):

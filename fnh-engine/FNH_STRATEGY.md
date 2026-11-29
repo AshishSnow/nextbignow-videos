@@ -196,3 +196,6 @@ Script structure (copy the logic, not the words):
 5. Dose + timing + rules: half spoon morning/night, warm water, no cold/sour after.
 6. Duration + kids dose; then like/share/subscribe.
 Our rules on top: keep his clarity and recipe detail, but no unproven promises ("10 मिनट में ठीक", "कोई नुकसान नहीं"); only claims we can source.
+
+## RULE (29 Nov 2026, owner): no research/study lines in scripts
+- Never say "अमेरिका की रिसर्च", "एक रिसर्च में", country/university/study names or stats from studies in the voiceover or on screen. Keep the facts sourced in our notes and post captions only; the script states the fact simply.
