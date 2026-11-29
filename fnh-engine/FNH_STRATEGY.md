@@ -170,3 +170,8 @@ Visual: one recurring character in a home set, cute personified villains in a "m
 - Script = point to point, direct: each point = what it is -> what it has -> how much -> how. No poetic openings, no long metaphors.
 - Stay ONLY on the topic: no side sections (pills, normal shedding, warnings, "agar-magar" conditions). Title line -> points -> how-to -> one-line close.
 - Visuals for long-form (16:9): real footage/photos (Wikimedia Commons), documentary grade; no cartoon/AI look.
+
+## 77 long-form look (29 Nov 2026, owner: "all are looking good, create mixture")
+- 16:9 documentary mix: comb hook -> real germination time-lapse -> title BEHIND real jar; each seed = numbered hero (cut-out/dish) with glowing title behind, then warm macro with nutrient label + emerald pill.
+- Palette: no red; deep emerald + warm gold + cream glow text (Noto Sans Devanagari 600 glow, Noto Serif sub, Playfair italic numbers, Oswald tracked caps).
+- Wikimedia: only standard thumb widths (960/1280/1920/3840) + transcoded derivatives; originals get 429. Space requests 20-60 s.
