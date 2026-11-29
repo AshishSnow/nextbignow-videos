@@ -30,7 +30,7 @@ Apple villains/no iPhones, Toblerone gaps, mattress showroom names, Starbucks sh
 | # | Topic (cover line) | Series | Facts + sources | Status |
 |---|---|---|---|---|
 | 13 | Heinz 57 means nothing ("57 MEANS NOTHING") | Mind Tricks N° 09 | 1892, 60+ products, "21 styles" shoe ad; 5 his lucky number, 7 his wife's (Smithsonian citing Heinz History Center + NYT; Mental Floss) | MADE 28 Nov |
-| 14 | Ferrari builds one car less than you want ("ONE CAR SHORT") | Case Study | CMO Enrico Galliera: "Ferrari will always deliver one car less than the market demand", Enzo's line (The Drive, 11 Sep 2019); Ferrari cut production to keep exclusivity (Bloomberg 30 May 2013; Motor1) | ready |
+| 14 | Ferrari builds one car less than you want ("ONE CAR SHORT") | Case Study | CMO Enrico Galliera: "Ferrari will always deliver one car less than the market demand", Enzo's line (The Drive, 11 Sep 2019); Ferrari cut production to keep exclusivity (Bloomberg 30 May 2013; Motor1) | made 30 Nov (446637875) |
 | 15 | The razor-and-blades myth ("GILLETTE DID THE OPPOSITE") | Case Study / myth | Early Gillette razor cost $5 vs ~$1 rivals; cheap-razor model only after patents expired (Picker, U. Chicago Law Review 78:1, 2011; Techdirt 17 Sep 2010) | ready |
 | 16 | Uber + low battery (from #1) | Mind Tricks | see #1 | ready |
 | 17 | "Only 1 room left" (from #5) | Case Study | see #5 | ready |
