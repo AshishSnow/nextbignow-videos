@@ -163,8 +163,11 @@ def tile(word, loc, w, col=GOLD, shade=GOLD_S, size=0.62, font=None, tcol='#2a15
     t = text(word, (loc[0], loc[1] - 0.17, loc[2] - 0.02), size, tcol, None, 0.04, ink=0, font=font)
     return [b, t]
 
+SER = []
 def word3d(s, loc, size, col=CRM, font=None, ext=0.12):
-    return [text(s, loc, size, col, None, ext, ink=0.025, font=font)]
+    o = text(s, loc, size, col, None, ext, ink=0.025, font=font)
+    if font == SERIF: SER.append((s, col, o))
+    return [o]
 
 def fly_out(obs, f, up=7, dur=6):
     for ob in obs:
@@ -272,6 +275,22 @@ for fc in fcs:
     for kp in fc.keyframe_points:
         if int(kp.co.x) in CUTS: kp.interpolation = 'CONSTANT'
         else: kp.interpolation = 'LINEAR'
+if os.environ.get('PROJ'):
+    import json
+    from bpy_extras.object_utils import world_to_camera_view
+    out = {}
+    for fr in range(1, 1004, 2):
+        S.frame_set(fr); dg = bpy.context.evaluated_depsgraph_get(); row = []
+        for (w, col, o) in SER:
+            oe = o.evaluated_get(dg)
+            pts = [world_to_camera_view(S, cam, oe.matrix_world @ Vector(c)) for c in oe.bound_box]
+            if min(p.z for p in pts) <= 0: continue
+            xs = [p.x * 1080 for p in pts]; ys = [(1 - p.y) * 1920 for p in pts]
+            x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+            if x1 < 0 or x0 > 1080 or y1 < 0 or y0 > 1920: continue
+            row.append([w, col, round(x0,1), round(y0,1), round(x1,1), round(y1,1)])
+        out[fr] = row
+    json.dump(out, open(os.environ['PROJ'], 'w')); print('PROJ OK'); sys.exit(0)
 if os.environ.get('FRAMES'):
     for fr in map(int, os.environ['FRAMES'].split(',')):
         S.frame_set(fr); S.render.filepath = os.path.join(OUT, f't_{fr:04d}.png'); bpy.ops.render.render(write_still=True)

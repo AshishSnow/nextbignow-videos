@@ -187,3 +187,4 @@ The owner sometimes uploads videos manually, so this list alone is not enough.
 | 29 Nov | Mind Tricks N° 09 | Heinz 57 means nothing | 445495275 | 12:40 |
 | 30 Nov | YT long EP 03 | Hotels hide the real price (Heart voice) | 445495252 | 18:30 |
 | 28 Nov | YT Short | Shopping cart (best IG reel not yet on YT) | 444986119 | 12:40 |
+| 30 Nov | Money Explained N° 07 (IG + YT Short) | Ferrari makes fewer cars on purpose (cel 3D style, serif cards) | 446637875 | 01:11 |
