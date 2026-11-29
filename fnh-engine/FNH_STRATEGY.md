@@ -175,3 +175,8 @@ Visual: one recurring character in a home set, cute personified villains in a "m
 - 16:9 documentary mix: comb hook -> real germination time-lapse -> title BEHIND real jar; each seed = numbered hero (cut-out/dish) with glowing title behind, then warm macro with nutrient label + emerald pill.
 - Palette: no red; deep emerald + warm gold + cream glow text (Noto Sans Devanagari 600 glow, Noto Serif sub, Playfair italic numbers, Oswald tracked caps).
 - Wikimedia: only standard thumb widths (960/1280/1920/3840) + transcoded derivatives; originals get 429. Space requests 20-60 s.
+
+## Cute doodle style (29 Nov 2026, owner: "now it's looking good")
+- Reference: Pinterest cute doodles (duck + burning laptop, egg crime scene, chickens watching oven). Objects become characters with dot eyes + blush, thick wobbly ink lines (8 fps line boil), soft shadows.
+- Keep our Anek headline cards (cream / yellow / emerald). First frame: bold colour; CHANGE background colour every scene (teal, orange, mustard, purple, blue, green, coral...), iris-wipe between scenes.
+- Code: fnh-engine/episodes/78-baal-beej-doodle (doodle.py helpers, dreel.py renderer).
