@@ -71,3 +71,11 @@
   lowercase Inter Display SemiBold text with soft white glow, big line + small line, above the band; small Barlow subtitles below.
 - Animated overlays ON the footage: grids, molecules, step cards (glass), thermometer, checkmarks, journal card.
 - Scripts stay DIRECT (issue -> fix).
+
+## 29 Nov: owner-approved EDITORIAL look (from his Pinterest references)
+- Full title on screen at frame 0 (topic in 2 s), then problem, then fix, then result (red chapter tags).
+- Light grey grid paper; giant stacked red Anton word behind the hero (topic word changes per scene); vintage TV frame
+  playing the footage; torn-paper cut-outs (light halftone) of live clips; yellow marker circle + scribble arrow drawn on;
+  Caveat handwritten notes in red/black; red stamp (LANDFILL); smoke/cloud reveal of footage; Archivo Black headlines;
+  red-outline pill title with hand arrow; ink subtitles on a white pill. Code: tools/editorial_style.py + editorial_beats_example.py.
+- Fill the whole frame - the earlier dark blurred top/bottom looked empty.
