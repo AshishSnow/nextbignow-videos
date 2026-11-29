@@ -61,3 +61,13 @@
 - Attribute facts plainly ("Google says", "the FTC says").
 - End on the useful action / takeaway stated plainly, then CTA.
 - Direction too: each scene shows exactly what the line says (literal visuals), labels say the fact.
+
+## 29 Nov: real footage + reference "doc" look (owner: "use animations, use real image")
+- REAL B-ROLL: Mixkit free stock video works from the box (mixkit.co/free-stock-video/<keyword>/ pages list ids; download
+  https://assets.mixkit.co/videos/<id>/<id>-1080.mp4 or -720). Mixkit free license, no attribution needed. Transcode to 1080x608, setpts 1.25.
+- Wikimedia Commons photos: tools/commons_fetch.py (curl + UA; thumbs must be 960px; rewrite thumb.wikimedia.org -> upload.wikimedia.org).
+  Heavily rate-limited (429): one query every few minutes. Use for specific stills only; credit CC BY authors in caption.
+- LAYOUT (owner reference, zelioss_ reels): sharp 16:9 footage band in the middle (y 676-1284) over a blurred dark copy;
+  lowercase Inter Display SemiBold text with soft white glow, big line + small line, above the band; small Barlow subtitles below.
+- Animated overlays ON the footage: grids, molecules, step cards (glass), thermometer, checkmarks, journal card.
+- Scripts stay DIRECT (issue -> fix).
