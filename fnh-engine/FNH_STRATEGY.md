@@ -199,3 +199,8 @@ Our rules on top: keep his clarity and recipe detail, but no unproven promises (
 
 ## RULE (29 Nov 2026, owner): no research/study lines in scripts
 - Never say "अमेरिका की रिसर्च", "एक रिसर्च में", country/university/study names or stats from studies in the voiceover or on screen. Keep the facts sourced in our notes and post captions only; the script states the fact simply.
+
+## RULE (29 Nov 2026, owner): change the cover background colour every time
+- 78 and 80 both had teal covers side by side on the grid; owner said "next time change background color".
+- Before each cover, check the colour of the last 3 posts and pick one that is clearly different (used: chai yellow, fish blue, teal x2, heels brown, lips pink-purple, tiffin purple, geyser blue, lota green).
+- 79 hair-oil cover: warm coral/peach.
