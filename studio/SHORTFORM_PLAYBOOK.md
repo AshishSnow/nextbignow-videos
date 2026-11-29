@@ -1,5 +1,7 @@
 # READ FIRST — owner rules, 27 Nov 2026 (override anything below)
 
+**COVER / FRAME 1 (owner, 29 Nov 2026): always open on the full SERIES COLOUR background (purple/blue/red/green/orange), never cream/white. Cream only for inner scenes.** (Note: Toblerone with a cream cover still got 1,402 views, best of the batch — keep watching, but follow the owner's look.)
+
 **VOICE (owner, 28 Nov 2026): use Kokoro voice `af_heart` ("Heart") for all OMB reels and long videos.**
 Run: `python3 /home/claude/studio/lib/kokoro_vo.py <proj> af_heart 0.9` (speed 0.88-0.95 so pace lands ~150-175 wpm). Writes work/vo.wav + comic/cd/align.json directly; no download needed.
 Kokoro-82M is Apache-2.0 (commercial OK). Model files: /home/claude/models/kokoro (re-download from github.com/thewh1teagle/kokoro-onnx releases model-files-v1.0 if the container is new). Maya1 is retired. ElevenLabs only if the owner asks, and one take only.
