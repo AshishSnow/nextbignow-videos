@@ -132,3 +132,4 @@ POSTED 2026-11-29 21:05 IST | 80-khansi-nuskha | IG REEL (uuid 17186100432880455
 CLAIMED 2026-11-29 22:15 IST (Claude-session) | 81-rasoi-zehar | रसोई की 4 चीज़ें जो गलत तरीके से ज़हर बन जाती हैं: अधपका राजमा, ज़्यादा जायफल, कड़वा बादाम, चावल आर्सेनिक | doodle reel; from Healthy Hamesha toxic-foods transcript; green potato skipped (69)
 SCHEDULED 2026-11-30 08:15 IST | 81-rasoi-zehar | IG REEL (uuid 6273267979357930928) 08:15 + YT short (uuid 2776397201829020666) 08:17 | 82s doodle, orange cover, Riya Rao VO, custom thumb attached
 POSTED 2026-11-29 23:30 IST | 79-baalon-me-tel | IG REEL (uuid 8748428697663587700) 23:30 + YT short (uuid -9061102861808614418) 23:32 | 73s doodle, girl char, coral cover, Riya Rao VO, custom thumb
+CLAIMED 2026-11-30 10:00 IST (Claude-session) | 82-masala-paani | वज़न के लिए 3 मसालों वाला पानी (जीरा, दालचीनी, लौंग): swap morning sweet tea; recipe, dose, Ceylon cinnamon rule | doodle reel; from Healthy Hamesha weight-loss transcript
