@@ -1,0 +1,65 @@
+[
+ {
+  "i": 0,
+  "tag": "hype",
+  "text": "This worm carries real Dragon Balls. Tiny ones. Inside its gut.",
+  "start": 0.0,
+  "dur": 4.637
+ },
+ {
+  "i": 1,
+  "tag": "story",
+  "text": "It lives buried in mud, about four thousand five hundred feet under the South China Sea.",
+  "start": 4.837,
+  "dur": 5.316
+ },
+ {
+  "i": 2,
+  "tag": "tease",
+  "text": "Down there, there's no sunlight, almost no oxygen, and the mud is full of toxic sulfur gas.",
+  "start": 10.353,
+  "dur": 6.332
+ },
+ {
+  "i": 3,
+  "tag": "reveal",
+  "text": "So how does it eat? It farms.",
+  "start": 16.955,
+  "dur": 2.881
+ },
+ {
+  "i": 4,
+  "tag": "story",
+  "text": "Inside its gut are tiny balls, thinner than a hair. Each one is wrapped in over twenty layers, like an onion.",
+  "start": 20.136,
+  "dur": 7.694
+ },
+ {
+  "i": 5,
+  "tag": "excited",
+  "text": "And each one holds up to a thousand bacteria that turn that toxic gas into food.",
+  "start": 28.03,
+  "dur": 4.999
+ },
+ {
+  "i": 6,
+  "tag": "tease",
+  "text": "When it gets hungry, scientists think it just opens a ball, and eats the farm.",
+  "start": 33.249,
+  "dur": 4.121
+ },
+ {
+  "i": 7,
+  "tag": "reveal",
+  "text": "No other animal on Earth has anything like it.",
+  "start": 37.681,
+  "dur": 2.63
+ },
+ {
+  "i": 8,
+  "tag": "punchline",
+  "text": "A worm with its own food factory, in a place where nothing should survive.",
+  "start": 40.571,
+  "dur": 4.375
+ }
+]
