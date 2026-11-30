@@ -134,3 +134,4 @@ SCHEDULED 2026-11-30 08:15 IST | 81-rasoi-zehar | IG REEL (uuid 6273267979357930
 POSTED 2026-11-29 23:30 IST | 79-baalon-me-tel | IG REEL (uuid 8748428697663587700) 23:30 + YT short (uuid -9061102861808614418) 23:32 | 73s doodle, girl char, coral cover, Riya Rao VO, custom thumb
 CLAIMED 2026-11-30 10:00 IST (Claude-session) | 82-masala-paani | वज़न के लिए 3 मसालों वाला पानी (जीरा, दालचीनी, लौंग): swap morning sweet tea; recipe, dose, Ceylon cinnamon rule | doodle reel; from Healthy Hamesha weight-loss transcript
 POSTED 2026-11-30 14:25 IST | 82-masala-paani | IG REEL (uuid -2114464549225608359) 14:25 + YT short (uuid -280030868610527462) 14:27 | 62s doodle, purple cover, Riya Rao VO, custom thumb
+CLAIMED 2026-11-30 14:30 IST (Claude-session) | 83-thyroid-goli | थायराइड की गोली का असर कम करने वाली 3 गलतियाँ: चाय/कॉफ़ी 1 घंटा, कैल्शियम/आयरन/दूध 4 घंटे, इसबगोल रात को | doodle reel; from Healthy Hamesha thyroid transcript
