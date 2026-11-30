@@ -136,3 +136,4 @@ CLAIMED 2026-11-30 10:00 IST (Claude-session) | 82-masala-paani | वज़न �
 POSTED 2026-11-30 14:25 IST | 82-masala-paani | IG REEL (uuid -2114464549225608359) 14:25 + YT short (uuid -280030868610527462) 14:27 | 62s doodle, purple cover, Riya Rao VO, custom thumb
 CLAIMED 2026-11-30 14:30 IST (Claude-session) | 83-thyroid-goli | थायराइड की गोली का असर कम करने वाली 3 गलतियाँ: चाय/कॉफ़ी 1 घंटा, कैल्शियम/आयरन/दूध 4 घंटे, इसबगोल रात को | doodle reel; from Healthy Hamesha thyroid transcript
 SCHEDULED 2026-11-30 18:00 IST | 83-thyroid-goli | IG REEL (uuid 707970178780776343) 18:00 + YT short (uuid 2354507203288645745) 18:02 | 71s doodle, green cover, Riya Rao VO, custom thumb
+CLAIMED 2026-11-30 22:00 IST (Claude-session) | 84-daant-keeda | दाँत में कीड़ा? (no worm: bacteria+acid; filled hole can't regrow) + 4 habits: night brush, crunchy veg after meals, sugar in one go + rinse, clove oil on cotton for pain | doodle reel; from owner-shared cavity video
