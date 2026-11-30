@@ -135,3 +135,4 @@ POSTED 2026-11-29 23:30 IST | 79-baalon-me-tel | IG REEL (uuid 87484286976635877
 CLAIMED 2026-11-30 10:00 IST (Claude-session) | 82-masala-paani | वज़न के लिए 3 मसालों वाला पानी (जीरा, दालचीनी, लौंग): swap morning sweet tea; recipe, dose, Ceylon cinnamon rule | doodle reel; from Healthy Hamesha weight-loss transcript
 POSTED 2026-11-30 14:25 IST | 82-masala-paani | IG REEL (uuid -2114464549225608359) 14:25 + YT short (uuid -280030868610527462) 14:27 | 62s doodle, purple cover, Riya Rao VO, custom thumb
 CLAIMED 2026-11-30 14:30 IST (Claude-session) | 83-thyroid-goli | थायराइड की गोली का असर कम करने वाली 3 गलतियाँ: चाय/कॉफ़ी 1 घंटा, कैल्शियम/आयरन/दूध 4 घंटे, इसबगोल रात को | doodle reel; from Healthy Hamesha thyroid transcript
+SCHEDULED 2026-11-30 18:00 IST | 83-thyroid-goli | IG REEL (uuid 707970178780776343) 18:00 + YT short (uuid 2354507203288645745) 18:02 | 71s doodle, green cover, Riya Rao VO, custom thumb
