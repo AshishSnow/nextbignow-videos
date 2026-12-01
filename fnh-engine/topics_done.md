@@ -141,3 +141,4 @@ POSTED 2026-11-30 22:33 IST | 84-daant-keeda | IG REEL (uuid -764939360806520092
 CLAIMED 2026-12-01 08:05 IST (Claude-session) | 85-glow-thali | चमकती त्वचा: क्रीम नहीं, थाली — आँवला (vit C for collagen), प्रोटीन, मुट्ठी भर मेवे, पानी, चीनी कम (glycation) | doodle reel; from owner-shared glowing-skin video
 POSTED 2026-12-01 09:22 IST | 85-glow-thali | IG REEL (uuid -9050345665344025351) 09:22 + YT short (uuid -7372043600454533004) 09:24 | 63s doodle, pink cover, Riya Rao VO, custom thumb
 CONFIRMED 84-daant-keeda live: IG https://www.instagram.com/reel/DgX6347gFj5/ YT https://www.youtube.com/shorts/la9CfJZNa3I
+CLAIMED 2026-12-01 13:55 IST (Claude-session) | 86-chukandar-drink | मर्दाना कमज़ोरी = अक्सर खून का बहाव; चुकंदर+कुटा लहसुन (10 min)+अदरक+नींबू ड्रिंक; गलती: तेज़ माउथवॉश | doodle reel; from owner-shared men's health video
