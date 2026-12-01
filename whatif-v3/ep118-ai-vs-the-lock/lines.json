@@ -1,0 +1,114 @@
+[
+ {
+  "i": 0,
+  "tag": "hype",
+  "text": "AI is cracking the locks that protect the internet.",
+  "start": 0.0,
+  "dur": 3.072
+ },
+ {
+  "i": 1,
+  "tag": "friend",
+  "text": "Think about it.",
+  "start": 3.392,
+  "dur": 0.599
+ },
+ {
+  "i": 2,
+  "tag": "story",
+  "text": "Every time you pay, bank, or text someone... it's locked with math.",
+  "start": 4.27,
+  "dur": 4.529
+ },
+ {
+  "i": 3,
+  "tag": "story",
+  "text": "Two giant prime numbers, multiplied together.",
+  "start": 9.019,
+  "dur": 3.2
+ },
+ {
+  "i": 4,
+  "tag": "tease",
+  "text": "Easy to multiply. Almost impossible to undo.",
+  "start": 12.439,
+  "dur": 3.394
+ },
+ {
+  "i": 5,
+  "tag": "serious",
+  "text": "Back in twenty twenty, a team of six top researchers needed two thousand seven hundred years of computer time...",
+  "start": 16.283,
+  "dur": 6.707
+ },
+ {
+  "i": 6,
+  "tag": "story",
+  "text": "to crack an eight hundred twenty-nine bit lock.",
+  "start": 23.17,
+  "dur": 2.427
+ },
+ {
+  "i": 7,
+  "tag": "excited",
+  "text": "But this September? One engineer at Anthropic beat that record.",
+  "start": 25.817,
+  "dur": 4.075
+ },
+ {
+  "i": 8,
+  "tag": "punch",
+  "text": "With Claude writing the code.",
+  "start": 30.142,
+  "dur": 1.576
+ },
+ {
+  "i": 9,
+  "tag": "fast",
+  "text": "Two thousand GPUs. Ten days.",
+  "start": 32.217,
+  "dur": 2.018
+ },
+ {
+  "i": 10,
+  "tag": "aside",
+  "text": "Two weeks before that, another AI agent, Devin, broke the old record too.",
+  "start": 34.635,
+  "dur": 4.927
+ },
+ {
+  "i": 11,
+  "tag": "serious",
+  "text": "And now? Older locks could be cracked by anyone with about thirty million dollars of GPUs.",
+  "start": 39.862,
+  "dur": 5.344
+ },
+ {
+  "i": 12,
+  "tag": "tease",
+  "text": "Last week, top cryptographers even formed a review group.",
+  "start": 45.386,
+  "dur": 4.07
+ },
+ {
+  "i": 13,
+  "tag": "whisper",
+  "text": "Just in case.",
+  "start": 49.906,
+  "dur": 0.981
+ },
+ {
+  "i": 14,
+  "tag": "friend",
+  "text": "Your bank uses much bigger locks. Those are still safe...",
+  "start": 51.437,
+  "dur": 3.144
+ },
+ {
+  "i": 15,
+  "tag": "punch",
+  "text": "For now.",
+  "start": 54.861,
+  "dur": 0.577
+ }
+]
