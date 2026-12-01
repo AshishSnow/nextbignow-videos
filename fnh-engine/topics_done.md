@@ -139,3 +139,5 @@ SCHEDULED 2026-11-30 18:00 IST | 83-thyroid-goli | IG REEL (uuid 707970178780776
 CLAIMED 2026-11-30 22:00 IST (Claude-session) | 84-daant-keeda | दाँत में कीड़ा? (no worm: bacteria+acid; filled hole can't regrow) + 4 habits: night brush, crunchy veg after meals, sugar in one go + rinse, clove oil on cotton for pain | doodle reel; from owner-shared cavity video
 POSTED 2026-11-30 22:33 IST | 84-daant-keeda | IG REEL (uuid -7649393608065200928) 22:33 + YT short (uuid -7809556483833248473) 22:35 | 76s doodle, yellow cover, Riya Rao VO, custom thumb
 CLAIMED 2026-12-01 08:05 IST (Claude-session) | 85-glow-thali | चमकती त्वचा: क्रीम नहीं, थाली — आँवला (vit C for collagen), प्रोटीन, मुट्ठी भर मेवे, पानी, चीनी कम (glycation) | doodle reel; from owner-shared glowing-skin video
+POSTED 2026-12-01 09:22 IST | 85-glow-thali | IG REEL (uuid -9050345665344025351) 09:22 + YT short (uuid -7372043600454533004) 09:24 | 63s doodle, pink cover, Riya Rao VO, custom thumb
+CONFIRMED 84-daant-keeda live: IG https://www.instagram.com/reel/DgX6347gFj5/ YT https://www.youtube.com/shorts/la9CfJZNa3I
