@@ -142,3 +142,4 @@ CLAIMED 2026-12-01 08:05 IST (Claude-session) | 85-glow-thali | चमकती 
 POSTED 2026-12-01 09:22 IST | 85-glow-thali | IG REEL (uuid -9050345665344025351) 09:22 + YT short (uuid -7372043600454533004) 09:24 | 63s doodle, pink cover, Riya Rao VO, custom thumb
 CONFIRMED 84-daant-keeda live: IG https://www.instagram.com/reel/DgX6347gFj5/ YT https://www.youtube.com/shorts/la9CfJZNa3I
 CLAIMED 2026-12-01 13:55 IST (Claude-session) | 86-chukandar-drink | मर्दाना कमज़ोरी = अक्सर खून का बहाव; चुकंदर+कुटा लहसुन (10 min)+अदरक+नींबू ड्रिंक; गलती: तेज़ माउथवॉश | doodle reel; from owner-shared men's health video
+POSTED 2026-12-01 14:45 IST | 86-chukandar-drink | IG REEL (uuid -6556011088916624207) 14:45 + YT short (uuid -8665494255312878291) 14:47 | 75s doodle, orange cover, Riya Rao VO, custom thumb
