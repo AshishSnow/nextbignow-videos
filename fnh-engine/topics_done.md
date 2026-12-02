@@ -144,3 +144,4 @@ CONFIRMED 84-daant-keeda live: IG https://www.instagram.com/reel/DgX6347gFj5/ YT
 CLAIMED 2026-12-01 13:55 IST (Claude-session) | 86-chukandar-drink | मर्दाना कमज़ोरी = अक्सर खून का बहाव; चुकंदर+कुटा लहसुन (10 min)+अदरक+नींबू ड्रिंक; गलती: तेज़ माउथवॉश | doodle reel; from owner-shared men's health video
 POSTED 2026-12-01 14:45 IST | 86-chukandar-drink | IG REEL (uuid -6556011088916624207) 14:45 + YT short (uuid -8665494255312878291) 14:47 | 75s doodle, orange cover, Riya Rao VO, custom thumb
 CLAIMED 2026-12-02 08:05 IST (Claude-session) | 87-kidney-ishare | किडनी के 5 चुपचाप इशारे (रात में पेशाब, आँख/टखने की सूजन + दबाकर गड्ढा, टिकता झाग, थकान/हीमोग्लोबिन, खुजली) + 2 टेस्ट (पेशाब प्रोटीन, क्रिएटिनिन; शुगर/बीपी वाले हर साल) | doodle reel; from owner-shared CKD video
+POSTED 2026-12-02 10:03 IST | 87-kidney-ishare | IG REEL (uuid -6585028237535656859) 10:03 + YT short (uuid -3605360126061886972) 10:05 | 68s doodle, purple cover, Riya Rao VO, custom thumb
