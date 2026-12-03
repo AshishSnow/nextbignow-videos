@@ -1,0 +1,121 @@
+[
+ {
+  "i": 0,
+  "tag": "hype",
+  "text": "Nineteen twenty-four. A chemist pours poison over his hands, in front of reporters...",
+  "start": 0.0,
+  "dur": 5.055
+ },
+ {
+  "i": 1,
+  "tag": "punch",
+  "text": "and smiles.",
+  "start": 5.205,
+  "dur": 0.987
+ },
+ {
+  "i": 2,
+  "tag": "story",
+  "text": "His name is Thomas Midgley. He just put lead in gasoline, to stop engines from knocking.",
+  "start": 6.491,
+  "dur": 5.861
+ },
+ {
+  "i": 3,
+  "tag": "serious",
+  "text": "But at the New Jersey plant making it, five workers are dead.",
+  "start": 12.532,
+  "dur": 3.92
+ },
+ {
+  "i": 4,
+  "tag": "tease",
+  "text": "The rest are hallucinating. They call it loony gas.",
+  "start": 16.652,
+  "dur": 3.437
+ },
+ {
+  "i": 5,
+  "tag": "excited",
+  "text": "So Midgley breathes it in. For a full minute.",
+  "start": 20.35,
+  "dur": 2.423
+ },
+ {
+  "i": 6,
+  "tag": "friend",
+  "text": "I could do this every day.",
+  "start": 22.923,
+  "dur": 1.413
+ },
+ {
+  "i": 7,
+  "tag": "aside",
+  "text": "What he doesn't say? A year earlier, he got lead poisoning himself.",
+  "start": 24.516,
+  "dur": 4.025
+ },
+ {
+  "i": 8,
+  "tag": "serious",
+  "text": "Leaded gas goes into cars for almost a hundred years.",
+  "start": 28.661,
+  "dur": 3.688
+ },
+ {
+  "i": 9,
+  "tag": "excited",
+  "text": "Six years later, he does it again. A new gas for fridges. Freon.",
+  "start": 32.549,
+  "dur": 3.949
+ },
+ {
+  "i": 10,
+  "tag": "story",
+  "text": "He breathes it in, and blows out a candle. Totally safe.",
+  "start": 36.648,
+  "dur": 3.328
+ },
+ {
+  "i": 11,
+  "tag": "punch",
+  "text": "It eats a hole in the ozone layer.",
+  "start": 40.156,
+  "dur": 2.106
+ },
+ {
+  "i": 12,
+  "tag": "serious",
+  "text": "Then polio leaves him unable to walk.",
+  "start": 42.562,
+  "dur": 2.763
+ },
+ {
+  "i": 13,
+  "tag": "story",
+  "text": "So the inventor invents one last thing. Ropes and pulleys, to lift himself out of bed.",
+  "start": 45.525,
+  "dur": 5.449
+ },
+ {
+  "i": 14,
+  "tag": "tease",
+  "text": "In nineteen forty-four, they find him tangled in it.",
+  "start": 51.155,
+  "dur": 3.402
+ },
+ {
+  "i": 15,
+  "tag": "punch",
+  "text": "Killed by his own invention.",
+  "start": 54.817,
+  "dur": 1.747
+ },
+ {
+  "i": 16,
+  "tag": "whisper",
+  "text": "No single living thing ever did more damage to the sky.",
+  "start": 56.863,
+  "dur": 4.139
+ }
+]
