@@ -1,7 +1,7 @@
-# 91 — ये 3 गलतियां छोड़ दो — चाय कभी नुकसान नहीं करेगी (title copied from owner's reference) — doodle reel, ~65 s, Riya Rao VO — v1
+# 91 — चाय कभी नुकसान नहीं करेगी — बस ये 3 गलतियां छोड़ दो (title copied from owner's reference) — doodle reel, ~65 s, Riya Rao VO — v1
 Ref: Healthy Hamesha "ये 3 गलतियां छोड़ दो — चाय कभी नुकसान नहीं करेगी" (8:22): 1 chai with/right after meal (tannins block plant iron), 2 sugar, 3 plastic/paper cups; empty-stomach tip; masala add-ons. Dropped: % figures, "99%" claim, research talk, plug.
 
-ये 3 गलतियां छोड़ दो — चाय कभी नुकसान नहीं करेगी!
+चाय कभी नुकसान नहीं करेगी — बस ये 3 गलतियां छोड़ दो!
 चाय छोड़नी नहीं है, बस ये तीन चीज़ें बदलनी हैं।
 
 गलती एक — खाने के साथ चाय। चाय के टैनिन दाल, पालक और चने के आयरन से चिपक जाते हैं, और शरीर वो आयरन ले ही नहीं पाता। इसीलिए दिन भर थकान। तो खाने और चाय के बीच कम से कम एक घंटे का गैप रखो।
