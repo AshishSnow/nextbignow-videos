@@ -151,3 +151,4 @@ POSTED 2026-12-02 21:43 IST | 89-rosemary-baal | IG REEL (uuid -1737590644943552
 CLAIMED 2026-12-03 09:25 IST (Claude-session) | 90-badam-sugar | अब से शुगर नहीं बढ़ेगी — खाने से पहले ये खाओ! (20 g / ~15 बादाम, खाने से 30 मिनट पहले; चर्बी पेट धीमा, फ़ाइबर ग्लूकोज़ धीमा, इंसुलिन तैयार; दवा मत छोड़ो; 2 घंटे बाद चेक) | doodle reel; from owner-shared HH diabetes video
 - 2026-12-03 POSTED 90 badam-sugar — अब से शुगर नहीं बढ़ेगी, खाने से पहले ये खाओ (almonds before meals) — IG REEL 10:28 + YT short 10:30 IST, cover blue 2F80D1
 CLAIMED 2026-12-04 07:50 IST (Claude-session) | 91-chai-3-galti | ये 3 गलतियां छोड़ दो — चाय कभी नुकसान नहीं करेगी (meal gap 1 h / iron, sugar, plastic-paper cups, empty-stomach bonus)
+POSTED 2026-12-04 08:53 IST | 91-chai-3-galti | IG REEL (uuid 1325433804105270795) 08:53 + YT short (uuid 7315004808533132103) 08:55 | 65s doodle, terracotta cover C0612B, Riya Rao VO, custom thumb
