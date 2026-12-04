@@ -152,3 +152,4 @@ CLAIMED 2026-12-03 09:25 IST (Claude-session) | 90-badam-sugar | अब से �
 - 2026-12-03 POSTED 90 badam-sugar — अब से शुगर नहीं बढ़ेगी, खाने से पहले ये खाओ (almonds before meals) — IG REEL 10:28 + YT short 10:30 IST, cover blue 2F80D1
 CLAIMED 2026-12-04 07:50 IST (Claude-session) | 91-chai-3-galti | ये 3 गलतियां छोड़ दो — चाय कभी नुकसान नहीं करेगी (meal gap 1 h / iron, sugar, plastic-paper cups, empty-stomach bonus)
 POSTED 2026-12-04 08:53 IST | 91-chai-3-galti | IG REEL (uuid 1325433804105270795) 08:53 + YT short (uuid 7315004808533132103) 08:55 | 65s doodle, terracotta cover C0612B, Riya Rao VO, custom thumb
+CLAIMED 2026-12-04 21:15 IST (Claude-session) | 92-hari-mirch | रोज़ 2 हरी मिर्च खाओ — 7 बदलाव (metabolism, digestion/ulcer myth, vit C, sugar, heart, pain, mood; with food, deseed, curd not water; avoid acidity/ulcer/piles)
