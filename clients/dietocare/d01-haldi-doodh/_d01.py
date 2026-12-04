@@ -40,7 +40,7 @@ def overlay(fr):
     if _WM is None:
         im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
         d.rounded_rectangle((16, 16, W - 16, H - 16), radius=40, outline=DY + (255,), width=14)
-        lg = Image.open('/home/claude/studio/clients/dietocare/logo.png').resize((128, 128), Image.LANCZOS); im.alpha_composite(lg, ((W - 128) // 2, 208))
+        lg = Image.open('/home/claude/studio/clients/dietocare/logo.png').resize((128, 128), Image.LANCZOS); im.alpha_composite(lg, (72, 200))
         _WM = np.array(im)
     a = _WM[..., 3:4].astype(np.float32) / 255; fr[:] = (fr * (1 - a) + _WM[..., :3] * a).astype(np.uint8)
 
