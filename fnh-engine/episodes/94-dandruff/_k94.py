@@ -45,7 +45,7 @@ def lather(c, x, y, w, T, k=1.0, seed=3481):
 # ---------- scenes
 def scene_s1(fr, t, T):   # cover (0-3.5)
     fr[:] = bg(BGC['s1']); s, c = layer()
-    girl(c, 540, 1060, 1.55, T, 'sad', flakes=1.0)
+    girl(c, 540, 1060, 1.55, T, 'sad'); [flake(c, 400 + (j * 47) % 280, 880 + (j * 31) % 90, 11, T, 3460 + j) for j in range(12)]
     snow(c, 300, 780, 1250, 1470, T, 10)
     scratch(c, 790, 820, T)
     comp(fr, s)
@@ -66,7 +66,7 @@ def scene_s2(fr, t, T):   # cause (0-12.7)
         if t > 4.15: pcard(fr, 'सिर का तेल खाता है', CX, 790, t - 4.15, 52, 2, -2)
     else:
         u = t - 8.84
-        girl(c, 540, 1060, 1.5, T, 'sad', flakes=clamp(u / 1.5))
+        girl(c, 540, 1060, 1.5, T, 'sad'); [flake(c, 400 + (j * 47) % 270, 880 + (j * 31) % 90, 11, T, 3460 + j) for j in range(int(12 * clamp(u / 1.5)))]
         snow(c, 260, 820, 1150, 1480, T, 16, 1.2)
         comp(fr, s); title(fr, 'स्किन 4 गुना तेज़ झड़ती', u + .2, 0, 100)
         if u > 2.39: title2(fr, 'यही सफ़ेद परत', u - 2.39, 3, 112)
