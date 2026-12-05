@@ -157,3 +157,4 @@ POSTED 2026-12-04 21:37 IST | 92-hari-mirch | IG REEL (uuid -6931810703802873849
 CLAIMED 2026-12-05 00:15 IST (Claude-session) | 93-pathri | पथरी कभी नहीं होगी — 3 देसी नुस्खे (lemon-barley water/citrate, kulthi dal water course, dhaniya-jeera-saunf water for burning; big stone/blood = treatment)
 SCHEDULED 2026-12-05 07:10 IST | 93-pathri | IG REEL (uuid -8491955684732483937) 07:10 + YT short (uuid -5926510180986699071) 07:12 | 71s doodle, teal cover 1F8A8A, Riya Rao VO, custom thumb
 CLAIMED 2026-12-05 13:35 IST (Claude-session) | 94-dandruff | कितना भी डैंड्रफ हो — 1 तरीका (fungus eats scalp oil; lather 5 min; ketoconazole/selenium; 2-3x/week, lukewarm, pillow+comb weekly; no heavy oil)
+POSTED 2026-12-05 14:06 IST | 94-dandruff | IG REEL (uuid -1993461224068658535) 14:06 + YT short (uuid -830354308370448350) 14:08 | 73s doodle, purple cover 7B4FC9, Riya Rao VO, custom thumb
