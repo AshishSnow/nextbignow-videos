@@ -159,3 +159,4 @@ SCHEDULED 2026-12-05 07:10 IST | 93-pathri | IG REEL (uuid -8491955684732483937)
 CLAIMED 2026-12-05 13:35 IST (Claude-session) | 94-dandruff | कितना भी डैंड्रफ हो — 1 तरीका (fungus eats scalp oil; lather 5 min; ketoconazole/selenium; 2-3x/week, lukewarm, pillow+comb weekly; no heavy oil)
 POSTED 2026-12-05 14:06 IST | 94-dandruff | IG REEL (uuid -1993461224068658535) 14:06 + YT short (uuid -830354308370448350) 14:08 | 73s doodle, purple cover 7B4FC9, Riya Rao VO, custom thumb
 CLAIMED 2026-12-06 08:25 IST (Claude-session) | 95-muh-badbu | मुंह की बदबू ऐसे गायब होगी (bacteria + sulfur gas, nose adapts, mouthwash masks; clove + cinnamon gargle 2x/day, spit, 30 min nothing; tongue scrape, water)
+POSTED 2026-12-06 09:53 IST | 95-muh-badbu | IG REEL (uuid 860148590491550108) 09:53 + YT short (uuid 5703324359008534858) 09:55 | 75s doodle, orange cover E9893A, Riya Rao VO, custom thumb
