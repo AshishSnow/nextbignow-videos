@@ -161,3 +161,4 @@ POSTED 2026-12-05 14:06 IST | 94-dandruff | IG REEL (uuid -1993461224068658535) 
 CLAIMED 2026-12-06 08:25 IST (Claude-session) | 95-muh-badbu | मुंह की बदबू ऐसे गायब होगी (bacteria + sulfur gas, nose adapts, mouthwash masks; clove + cinnamon gargle 2x/day, spit, 30 min nothing; tongue scrape, water)
 POSTED 2026-12-06 09:53 IST | 95-muh-badbu | IG REEL (uuid 860148590491550108) 09:53 + YT short (uuid 5703324359008534858) 09:55 | 75s doodle, orange cover E9893A, Riya Rao VO, custom thumb
 CLAIMED 2026-12-08 16:30 IST (Claude-session) | 96-3-cheezein-feko | कुछ भी खाओ — 3 चीज़ें कचरे में (sugar, refined oil, packaged food + swaps; owner-approved redo of ep 32 topic)
+SCHEDULED 2026-12-08 18:30 IST | 96-3-cheezein-feko | IG REEL (uuid -2994734247325840215) 18:30 + YT short (uuid 385082838403861727) 18:32 | 70s doodle, pink cover E25C8A, Riya Rao VO, custom thumb
