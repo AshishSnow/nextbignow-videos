@@ -7,4 +7,4 @@ assert old in tail
 
 for a,b in (("subtitle(fr, T); put(fr, LOGO, 960, 300)","subtitle(fr, T); overlay(fr)"),("(255, 214, 92, 255) if i == hi else (255, 255, 255, 255)","(200, 30, 30, 255) if i == hi else (22, 22, 22, 255)"),("stroke_fill=(30, 16, 44, 255)","stroke_fill=(255, 255, 255, 255)"),("c.set_source_rgb(*INK); c.set_line_width(14)","c.set_source_rgb(.91, .69, 0); c.set_line_width(14)")):
     assert a in tail,a; tail=tail.replace(a,b)
-open('d02.py','w').write('\n'.join(L[:179])+'\n'+'\n'.join(L[184:297])+'\n'+'\n'.join(parts)+'\n'+open('_theme.py').read()+open('_d02.py').read()+'\n'+tail+'\n')
+open('d02.py','w').write('\n'.join(L[:179])+'\n'+'\n'.join(L[184:297])+'\n'+'\n'.join(parts)+'\n'+open('_theme.py').read()+open('_char.py').read()+open('_d02.py').read()+'\n'+tail+'\n')

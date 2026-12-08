@@ -111,25 +111,21 @@ def sign_scene(fr, t, T, num, name, symptom, nutrients, t_kami, t_nut, t_khao, f
 
 def sym_lips(c, t, T): lips(c, CX, 1080, 1.5, T, crack=clamp((t - .6) / .8))
 def sym_dandruff(c, t, T):
-    girl(c, CX, 1060, 1.35, T, 'sad')
-    for j in range(int(14 * clamp((t - .6) / 1.0))): flake(c, 420 + (j * 47) % 240, 880 + (j * 31) % 90, 11, T, 3460 + j)
+    dost(c, CX, 1420, .82, T, 'sad', arm='head', flakes=clamp((t - .6) / 1.0))
     for j in range(6):
-        ph = (T * .35 + j / 6) % 1; flake(c, 380 + (j * 61) % 330, 1150 + 220 * ph, 10, T, 3480 + j)
+        ph = (T * .35 + j / 6) % 1; flake(c, 400 + (j * 61) % 280, 1080 + 250 * ph, 10, T, 3480 + j)
 def sym_skin(c, t, T):
-    blob(c, CX, 1110, 1.5, T, 'sad', scarf=False, seed=21)
     k = clamp((t - .6) / .8)
-    for j, (dx, dy) in enumerate(((-90, -10), (80, 20), (-40, 90), (110, -70))):
-        for i in range(3): flake(c, CX + dx + i * 16, 1110 + dy + (i % 2) * 12, 9 * k + .1, T, 3500 + j * 3 + i)
-    scratch(c, CX + 200, 940, T, k)
+    dost(c, CX, 1420, .82, T, 'sad', dry=k, arm='head'); scratch(c, CX + 190, 900, T, k)
 def sym_legs(c, t, T):
     moon(c, 860, 820, 60, T); legs2(c, CX, 1050, 1.25, T, shake=clamp((t - .6) / .5))
 def sym_grey(c, t, T):
-    blob(c, CX, 1130, 1.5, T, 'sad', scarf=False, seed=23); grey_tufts(c, CX, 1110, 1.5, T, clamp((t - .6) / 1.2))
+    dost(c, CX, 1420, .82, T, 'sad', grey=clamp((t - .6) / 1.2), arm='head')
 
 # ---------- scenes
 def scene_s1(fr, t, T):   # cover (0-4.95)
     fr[:] = bg('fff'); s, c = layer()
-    blob(c, CX, 1130, 1.6, T, 'sad', scarf=False, seed=19)
+    dost(c, CX, 1330, .8, T, 'worried', arm='chin')
     comp(fr, s)
     for i, (txt, x, y) in enumerate((('फटे होंठ', 250, 860), ('डैंड्रफ', 830, 860), ('रूखी त्वचा', 240, 1250), ('पैरों में बेचैनी', 820, 1250), ('सफ़ेद बाल', CX, 1360))):
         pcard(fr, f'{i + 1}. {txt}', x, y, t + 2, 50, 0, (-3, 3, 2, -2, 0)[i])
@@ -143,7 +139,7 @@ def scene_s6(fr, t, T): sign_scene(fr, t, T, 5, 'कम उम्र में �
 
 def scene_s7(fr, t, T):   # safety (0-7.5)
     fr[:] = bg('fff'); s, c = layer()
-    blob(c, 360, 1150, 1.3, T, 'sad' if t < 3.83 else 'happy', scarf=False, seed=25)
+    dost(c, 340, 1420, .82, T, 'worried' if t < 3.83 else 'smile', arm='chin' if t < 3.83 else 'open')
     if t > 3.83: test_tube(c, 800, 1120, 1.3 * back(clamp((t - 3.83) / .3)), T)
     comp(fr, s); title(fr, 'बस एक बात', t + .2, 0, 116)
     if t > 1.28: title2(fr, 'एक निशानी, कई वजहें', t - 1.28, 3, 96)
@@ -151,7 +147,7 @@ def scene_s7(fr, t, T):   # safety (0-7.5)
 
 def scene_s8(fr, t, T):   # recap
     fr[:] = bg('fff'); s, c = layer()
-    blob(c, CX, 1200, 1.45, T, 'happy', scarf=False, seed=27)
+    dost(c, CX, 1450, .72, T, 'happy', arm='up', wave=1.0, hop_=.4 * hop(T, .7))
     comp(fr, s); title(fr, 'याद रखो', t + .2, 3, 120)
     if t > 1.28: title2(fr, 'शरीर इशारा पहले देता है', t - 1.28, 0, 92)
     if t > 3.53: pcard(fr, 'बीमारी बाद में', CX, 770, t - 3.53, 60, 2, -2)
