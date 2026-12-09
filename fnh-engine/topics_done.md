@@ -163,3 +163,4 @@ POSTED 2026-12-06 09:53 IST | 95-muh-badbu | IG REEL (uuid 860148590491550108) 0
 CLAIMED 2026-12-08 16:30 IST (Claude-session) | 96-3-cheezein-feko | कुछ भी खाओ — 3 चीज़ें कचरे में (sugar, refined oil, packaged food + swaps; owner-approved redo of ep 32 topic)
 SCHEDULED 2026-12-08 18:30 IST | 96-3-cheezein-feko | IG REEL (uuid -2994734247325840215) 18:30 + YT short (uuid 385082838403861727) 18:32 | 70s doodle, pink cover E25C8A, Riya Rao VO, custom thumb
 CLAIMED 2026-12-09 12:30 IST (Claude-session) | 97-testosterone | टेस्टोस्टेरोन बढ़ेगा — दिन में 1 बार (signs; 4 habits: belly fat/aromatase, sleep, ghee, sitting; shuddh shilajit pea-size night w/ milk 2-3 months; safety)
+SCHEDULED 2026-12-09 13:15 IST | 97-testosterone | IG REEL (uuid -754275177208854550) 13:15 + YT short (uuid 448910513239769654) 13:17 | 78.6s doodle, blue 2F80D1 cover, Riya Rao VO, custom thumb
