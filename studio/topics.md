@@ -188,3 +188,4 @@ The owner sometimes uploads videos manually, so this list alone is not enough.
 | 30 Nov | YT long EP 03 | Hotels hide the real price (Heart voice) | 445495252 | 18:30 |
 | 28 Nov | YT Short | Shopping cart (best IG reel not yet on YT) | 444986119 | 12:40 |
 | 30 Nov | Money Explained N° 07 (IG + YT Short) | Ferrari makes fewer cars on purpose (cel 3D style, serif cards) | 446637875 | 01:11 |
+| 12 Dec | Mind Tricks N° 10 (IG + YT Short) | Customers only pay for 3 things (paper v2: colour per beat, icons, graphs; Liam voice) | 465072378 | 17:00 |
