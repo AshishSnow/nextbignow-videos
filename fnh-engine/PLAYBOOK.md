@@ -656,3 +656,8 @@ scripts to `episodes/NN-slug/`, commit, fetch + rebase, push. Delete the project
 Facts can't be verified → next topic. Build fails → fix and retry (max 2 full renders). Still failing → do NOT post;
 log the reason, mark the CLAIMED line FAILED, commit, end. Never edit/delete published posts. Never post to other
 Metricool brands (nextbignow 7639492, Oopsmybusiness 7643430).
+
+## Character rule (owner, 13 Dec 2026)
+- The hero character = the topic's own object with a face (cigarette + crying heart, angry seeds, a sad kidney, a tired knee...), NOT the round blob every time.
+- Proof: cover with heart+cigarette 1.4M, seeds-as-characters 1.3M, grey-hair 1.2M; the plain blob+prop covers (ABC juice, joints, chashma, baal-batate) sat at 2.5K-10K.
+- Blob only as a small side character when a person is really needed. Cover = 1-2 big expressive topic objects doing something (fighting, crying, blocked by tape), plus a story prop.
