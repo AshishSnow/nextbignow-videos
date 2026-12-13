@@ -191,3 +191,4 @@ The owner sometimes uploads videos manually, so this list alone is not enough.
 | 12 Dec | Mind Tricks N° 10 (IG + YT Short) | Customers only pay for 3 things (paper v2: colour per beat, icons, graphs; Liam voice) | 465072378 | 17:00 |
 | 12 Dec | Business Idea N° 06 (IG + YT Short) | $50K car vs used dump truck: real math, US dollars (paper v2; Liam voice) | 465287438 | 22:00 |
 | 13 Dec | Chicken-v2 look, multi-colour (IG + YT Short) | What it really costs to start a supplement brand (roadmap, receipt, cash graph, timeline; Liam voice; owner's Gemini images) | 466004227 | 14:30 |
+| 14 Dec | Grey-paper editorial kinetic type (IG + YT Short) | The candy company that owns your vet: Mars, VCA $9.1B, Banfield, BluePearl, ~3,000 hospitals (drawn objects, loop diagram, ring counter; Tyler voice) | 466312241 | 20:30 |
