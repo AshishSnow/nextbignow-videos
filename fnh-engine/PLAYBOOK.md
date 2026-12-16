@@ -661,3 +661,7 @@ Metricool brands (nextbignow 7639492, Oopsmybusiness 7643430).
 - The hero character = the topic's own object with a face (cigarette + crying heart, angry seeds, a sad kidney, a tired knee...), NOT the round blob every time.
 - Proof: cover with heart+cigarette 1.4M, seeds-as-characters 1.3M, grey-hair 1.2M; the plain blob+prop covers (ABC juice, joints, chashma, baal-batate) sat at 2.5K-10K.
 - Blob only as a small side character when a person is really needed. Cover = 1-2 big expressive topic objects doing something (fighting, crying, blocked by tape), plus a story prop.
+
+## Title rule (owner, 16 Dec 2026)
+- Cover/first-frame title: two bold tilted cards like the older FNH covers (e.g. "सिगरेट दिल को / कैसे मारती है?"), clear and a little BIG — not the small cards used on 110.
+- Everything else in the 110 girl-in-one-room ink style is approved (girl.py: one continuous room, camera breathes, circle zoom on her eye, she acts out sleep/tea/phone, no drum hits, small subtitles).
