@@ -49,6 +49,7 @@ def dk(c, k=0.75): return tuple(int(v * k) for v in c)
 
 
 # ---- ink drawing kit -------------------------------------------------------------
+TNOW = [0.0]
 SEED = [0]   # current drawing seed (changes 12x per second -> line boil)
 
 
@@ -99,16 +100,39 @@ def hatch(c, path, col=INK, a=0.35, gap=18, ang=35):
     c.restore()
 
 
-def text(c, s, x, y, k='disp', sz=80, col=INK, align='c', a=1.0):
+SAFE_L, SAFE_R = 70, W - 130
+OVER = []
+
+
+def _fit(c, s, k, sz, x, align, maxw):
+    """shrink font so the string stays inside maxw AND inside the safe zone after the current transform"""
     f = font(k, sz); w = f.measureText(s)
+    if maxw and w > maxw: sz = sz * maxw / w; f = font(k, sz); w = f.measureText(s)
+    m = c.getTotalMatrix(); sx = abs(m.getScaleX()) or 1.0
+    xx = x - w / 2 if align == 'c' else (x - w if align == 'r' else x)
+    r = m.mapRect(skia.Rect.MakeXYWH(xx, -sz, w, sz))
+    if r.left() < SAFE_L or r.right() > SAFE_R:
+        avail = (SAFE_R - SAFE_L) / sx
+        if align == 'c':
+            cx = m.mapXY(x, 0).x() if hasattr(m.mapXY(x, 0), 'x') else None
+            gx = m.mapXY(x, 0); half = min(gx.x() - SAFE_L, SAFE_R - gx.x()) / sx
+            avail = min(avail, 2 * half)
+        if w > avail > 20: sz = sz * avail / w * 0.98; f = font(k, sz); w = f.measureText(s)
+        r2 = m.mapRect(skia.Rect.MakeXYWH(x - w / 2 if align == 'c' else xx, -sz, w, sz))
+        if r2.left() < SAFE_L - 2 or r2.right() > SAFE_R + 2: OVER.append(s)
+    return f, w, sz
+
+
+def text(c, s, x, y, k='disp', sz=80, col=INK, align='c', a=1.0, maxw=900):
+    f, w, sz = _fit(c, s, k, sz, x, align, maxw)
     xx = x - w / 2 if align == 'c' else (x - w if align == 'r' else x)
     c.drawString(s, xx, y, f, P(col, a))
     return w
 
 
-def otext(c, s, x, y, k='blk', sz=64, col=SUN, ow=12, a=1.0):
+def otext(c, s, x, y, k='blk', sz=64, col=SUN, ow=12, a=1.0, maxw=880):
     """outlined text (subtitle/title style)"""
-    f = font(k, sz); w = f.measureText(s); xx = x - w / 2
+    f, w, sz = _fit(c, s, k, sz, x, 'c', maxw); xx = x - w / 2
     blob = skia.TextBlob.MakeFromString(s, f)
     o = S(INK, ow, a); c.drawTextBlob(blob, xx, y, o)
     c.drawTextBlob(blob, xx + 4, y + 6, P(INK, a))
@@ -191,16 +215,18 @@ def subtitles(c, t):
 
 
 # ==================================================================== props / characters
-def man(c, x, y, s=1.0, arm=0.0, look=0, mouth=0.0, salt=0):
+def man(c, x, y, s=1.0, arm=0.0, look=0, mouth=0.0, salt=0, walk=0.0):
     """the journalist: invented, angular, 1960s hat + long coat"""
-    c.save(); c.translate(x, y); c.scale(s, s)
+    c.save(); c.translate(x, y); c.scale(s, s * (1 + 0.012 * math.sin(TNOW[0] * 3)))
     shape(c, poly([(-70, 0), (70, 0), (95, 330), (-95, 330)]), COAT, 8, salt=salt + 1)            # coat
     shape(c, poly([(-20, 0), (20, 0), (0, 70)]), MOONC, 5, False, salt + 2)                          # shirt v
     line(c, 0, 70, 0, 320, 5, salt + 3)
-    shape(c, poly([(-60, 330), (-20, 330), (-25, 430), (-62, 430)]), NIGHT, 7, salt=salt + 4)     # legs
-    shape(c, poly([(20, 330), (60, 330), (62, 430), (25, 430)]), NIGHT, 7, salt=salt + 5)
-    shape(c, poly([(-70, 428), (-15, 428), (-10, 452), (-78, 452)]), INK, 5, False, salt + 6)
-    shape(c, poly([(15, 428), (70, 428), (80, 452), (10, 452)]), INK, 5, False, salt + 7)
+    sw = 22 * math.sin(TNOW[0] * 9) * walk
+    for side, sg in ((-1, 1), (1, -1)):
+        c.save(); c.translate(side * 40, 330); c.rotate(sg * sw)
+        shape(c, poly([(-20, 0), (20, 0), (22, 100), (-22, 100)]), NIGHT, 7, salt=salt + 4 + side)
+        shape(c, poly([(-30, 98), (30, 98), (40, 122), (-34, 122)]), INK, 5, False, salt + 6 + side)
+        c.restore()
     # arm (raised by 'arm' 0..1)
     ang = lerp(80, -60, arm)
     c.save(); c.translate(62, 20); c.rotate(ang - 90)
@@ -214,7 +240,10 @@ def man(c, x, y, s=1.0, arm=0.0, look=0, mouth=0.0, salt=0):
     shape(c, hp, SKIN, 7, salt=salt + 12)
     shape(c, poly([(-30, -14), (20, -14), (16, 6), (-26, 6)]), SKIN, 5, False, salt + 13)          # neck
     ex = 14 * look
-    c.drawCircle(-14 + ex, -98, 7, P(INK)); c.drawCircle(26 + ex, -102, 7, P(INK))
+    if (TNOW[0] % 2.7) < 0.12:
+        line(c, -22 + ex, -98, -6 + ex, -98, 5, salt + 30); line(c, 18 + ex, -102, 34 + ex, -102, 5, salt + 31)
+    else:
+        c.drawCircle(-14 + ex, -98, 7, P(INK)); c.drawCircle(26 + ex, -102, 7, P(INK))
     line(c, -30, -120, -2, -124, 6, salt + 14); line(c, 14, -126, 42, -124, 6, salt + 15)
     shape(c, poly([(8, -96), (22, -66), (6, -62)]), dk(SKIN, 0.85), 4, False, salt + 16)       # nose
     mh = 4 + 16 * mouth
@@ -402,7 +431,7 @@ def sh_walk(c, t, u):
     shape(c, rect(560, 640, 360, 420), SKY, 8, False, 22); hatch(c, rect(560, 640, 360, 420), INK, 0.3, 30, 40)
     shape(c, rect(170, 640, 300, 840), NIGHT, 8, False, 23)                         # door open
     floor_line(c, 1480, (170, 150, 130))
-    man(c, lerp(-80, 300, eo(u * 1.4)), 1050 - 10 * abs(math.sin(t * 8)) * (1 - eo(u * 1.4)), 1.0, salt=30)
+    man(c, lerp(-80, 300, eo(u * 1.4)), 1050 - 10 * abs(math.sin(t * 9)) * (1 - eo(u * 1.4)), 1.0, salt=30, walk=1 - eo(u * 1.4))
 
 
 @shot('asks')                      # 3 CU: one ticket... to the moon
@@ -412,7 +441,7 @@ def sh_ask(c, t, u):
     man(c, 330, 980, 1.6, arm=eo(pr(t, T('to the moon') - 0.3, 0.3)), look=0.6, mouth=abs(math.sin(t * 9)) * (1 if u < 0.85 else 0), salt=41)
     k = eback(pr(t, T('ticket') - 0.1, 0.35))
     if k > 0:
-        c.save(); c.translate(720, 520); c.scale(k, k)
+        c.save(); c.translate(640, 520); c.scale(0.88 * k, 0.88 * k)
         shape(c, poly([(-260, -150), (260, -150), (260, 110), (40, 110), (-40, 210), (-10, 110), (-260, 110)]), MOONC, 9, salt=42)
         text(c, 'ONE TICKET...', 0, -40, 'disp', 74, INK)
         kk = pr(t, T('to the moon'), 0.25)
@@ -438,14 +467,14 @@ def sh_panam(c, t, u):
     bg_fill(c, SKY)
     for i, (x, y, r) in enumerate(((150, 1300, 160), (420, 1360, 200), (760, 1320, 190), (1000, 1380, 170))):
         shape(c, circ(x - 40 * u, y, r), MOONC, 7, False, 60 + i)
-    plane(c, lerp(1300, 520, eo(u * 1.3)), 760, 1.05, -6, 61)
+    plane(c, lerp(1300, 520, eo(u * 1.3)), 830 + 14 * math.sin(t * 3), 1.0, -6 + 2 * math.sin(t * 2), 61)
     k = eback(pr(t, T('pan am') - 0.1, 0.35))
-    c.save(); c.translate(W / 2, 470); c.scale(k, k)
+    c.save(); c.translate(W / 2 - 20, 560); c.scale(k, k)
     otext(c, 'PAN AM', 0, 0, 'lg', 150, MOONC, 16)
     c.restore()
     kk = pr(t, T('americas'), 0.3)
-    shape(c, rect(170, 1500 - 1500 + 1130 - 40, 740, 80), RED, 7, False, 64, a=kk)
-    text(c, "AMERICA'S BIGGEST INTERNATIONAL AIRLINE", 540, 1105, 'cond', 38, MOONC, a=kk)
+    shape(c, rect(150, 1035, 740, 130), RED, 7, False, 64, a=kk)
+    text(c, "AMERICA'S BIGGEST", 520, 1092, 'disp', 52, MOONC, a=kk, maxw=680); text(c, 'INTERNATIONAL AIRLINE', 520, 1150, 'disp', 52, SUN, a=kk, maxw=680)
 
 
 @shot('four years')                # 6 CU: calendar flips 1964 -> 1968, banner unfurls
@@ -458,8 +487,8 @@ def sh_years(c, t, u):
     k = eback(pr(t, T('first moon') - 0.15, 0.4))
     if k > 0:
         c.save(); c.translate(W / 2, 1150); c.scale(k, 1)
-        shape(c, poly([(-470, -90), (470, -90), (430, 0), (470, 90), (-470, 90), (-430, 0)]), RED, 9, salt=70)
-        text(c, 'FIRST MOON FLIGHTS CLUB', 0, 24, 'disp', 74, MOONC)
+        shape(c, poly([(-400, -90), (400, -90), (365, 0), (400, 90), (-400, 90), (-365, 0)]), RED, 9, salt=70)
+        text(c, 'FIRST MOON FLIGHTS CLUB', 0, 24, 'disp', 74, MOONC, maxw=640)
         c.restore()
 
 
@@ -471,7 +500,7 @@ def sh_card(c, t, u):
         p = skia.Path(); p.moveTo(W / 2, 760); p.arcTo(skia.Rect.MakeXYWH(W / 2 - 1400, 760 - 1400, 2800, 2800), a0, 360 / 28, False); p.close()
         c.drawPath(p, P(SUN, 0.7))
     n = int(1 + 1041 * eo(pr(t, T('your number') - 0.2, 0.8)))
-    member_card(c, W / 2, lerp(1700, 760, eback(u * 2.2, 1.2)), 1.45, 'No. %s' % format(n, ','), None, -4 + 2 * math.sin(t * 2), 80)
+    member_card(c, 520, lerp(1700, 760, eback(u * 2.2, 1.2)), 1.28, 'No. %s' % format(n, ','), None, -4 + 2 * math.sin(t * 2), 80)
 
 
 @shot('price')                     # 8 ECU: price tag -> FREE
@@ -496,7 +525,7 @@ def sh_2000(c, t, u):
     for i in range(8): line(c, 340, 760 + i * 75, 380, 790 + i * 75, 5, 110 + i)
     rocket(c, 560, 1160, 1.1, flame=0.25 + 0.15 * math.sin(t * 7), t=t, salt=103)
     k = eback(pr(t, T('2000') - 0.1, 0.4))
-    c.save(); c.translate(840, 900); c.scale(0.7 * k, 0.7 * k); calendar(c, 0, 0, 1, 2000, 120); c.restore()
+    c.save(); c.translate(770, 900); c.scale(0.62 * k, 0.62 * k); calendar(c, 0, 0, 1, 2000, 120); c.restore()
 
 
 @shot('93000')                     # 10 WS: endless queue + counter
@@ -518,8 +547,8 @@ def sh_crowd(c, t, u):
 def sh_names(c, t, u):
     bg_fill(c, (214, 230, 238))
     k1 = eback(pr(t, T('ronald') - 0.15, 0.4)); k2 = eback(pr(t, T('walter') - 0.15, 0.4))
-    if k1 > 0: member_card(c, W / 2 - 40, lerp(1600, 600, k1), 1.2, 'No. 1043', 'RONALD REAGAN', -7, 160)
-    if k2 > 0: member_card(c, W / 2 + 40, lerp(1700, 1060, k2), 1.2, 'No. 1044', 'WALTER CRONKITE', 6, 170)
+    if k1 > 0: member_card(c, 510, lerp(1600, 600, k1), 1.12, 'No. 1043', 'RONALD REAGAN', -7, 160)
+    if k2 > 0: member_card(c, 530, lerp(1700, 1060, k2), 1.12, 'No. 1044', 'WALTER CRONKITE', 6, 170)
 
 
 @shot('heres the crazy')           # 12 MS: hangar - planes yes, rockets: zero
@@ -625,7 +654,7 @@ def sh_museum(c, t, u):
 def sh_end(c, t, u):
     bg_fill(c, BLUE); stars(c, t, 40, 19, 1500)
     moon(c, 820, 420, 120, 260)
-    member_card(c, 520, 1050, 1.05, 'No. 1042', 'YOU?', -5 + 2 * math.sin(t * 2), 261)
+    member_card(c, 510, 1050, 1.0, 'No. 1042', 'YOU?', -5 + 2 * math.sin(t * 2), 261)
     k1 = eback(pr(t, T('the best') - 0.1, 0.35)); k2 = eback(pr(t, T('had no') - 0.1, 0.35))
     c.save(); c.translate(W / 2, 520); c.scale(k1, k1); otext(c, 'BEST WAITLIST EVER', 0, 0, 'disp', 104, MOONC, 13); c.restore()
     c.save(); c.translate(W / 2, 650); c.scale(k2, k2); otext(c, 'NO PRODUCT.', 0, 0, 'disp', 124, SUN, 14); c.restore()
@@ -664,22 +693,76 @@ def cover(c):
     brand_badge(c, 880, 330, 56)
 
 
+IMPACTS = []
+
+
+def build_impacts():
+    for key, amp in (('yes', 22), ('free', 26), ('first moon', 14), ('single rocket', 18), ('1991', 26), ('bankrupt', 30),
+                     ('tiny ad', 12), ('had no', 20), ('ronald', 10), ('walter', 10), ('2000', 12)):
+        try: IMPACTS.append((ph(key), amp))
+        except KeyError: pass
+
+
+build_impacts()
+_dr = np.random.default_rng(21)
+DUST = [(_dr.uniform(80, W - 140), _dr.uniform(300, 1500), _dr.uniform(2, 5), _dr.uniform(0, 6.28)) for _ in range(22)]
+
+
+def camera(c, i, u):
+    """a different camera move per shot (cycled): push, pan, pull, tilt, dutch"""
+    m = i % 5; e = eio(u)
+    c.translate(W / 2, 900)
+    if m == 0: sc = 1.0 + 0.07 * e; c.scale(sc, sc)
+    elif m == 1: c.scale(1.07, 1.07); c.translate(lerp(32, -32, e), 0)
+    elif m == 2: sc = 1.09 - 0.08 * e; c.scale(sc, sc)
+    elif m == 3: c.scale(1.07, 1.07); c.translate(0, lerp(40, -30, e))
+    else: c.scale(1.05 + 0.03 * e, 1.05 + 0.03 * e); c.rotate(lerp(-1.6, 1.6, e))
+    c.translate(-W / 2, -900)
+
+
+def draw_shot(c, i, td):
+    a, b, fn, k = CUTS[i]
+    u = cl((td - a) / max(0.4, b - a))
+    c.save(); camera(c, i, u)
+    pop = eback(pr(td, a, 0.25), 2.2)                 # squash-stretch 'pop' on every cut
+    c.translate(W / 2, 900); c.scale(lerp(1.04, 1.0, pop), lerp(0.96, 1.0, pop)); c.translate(-W / 2, -900)
+    fn(c, td, u); c.restore()
+
+
 def frame(t):
     surf = skia.Surface(W, H); c = surf.getCanvas()
     if t < 0.1:
+        TNOW[0] = 0
         cover(c); finish(c, 0); return surf.makeImageSnapshot()
     td = math.floor(t * 12) / 12.0          # animate on twos (12 drawings / s)
-    SEED[0] = int(t * 12)
-    for (a, b, fn, k) in CUTS:
-        if a <= t < b or (fn is CUTS[-1][2] and t >= a):
-            u = cl((td - a) / max(0.4, b - a))
-            c.save()
-            sc = 1.0 + 0.06 * eio(u)                       # slow push-in per shot
-            c.translate(W / 2, 900); c.scale(sc, sc); c.translate(-W / 2, -900)
-            sk = max(0.0, 1 - (td - a) / 0.25)             # tiny ink 'pop' on every cut
-            c.translate(0, -14 * sk)
-            fn(c, td, u); c.restore()
-            break
+    SEED[0] = int(t * 12); TNOW[0] = td
+    i = max(j for j, cut in enumerate(CUTS) if cut[0] <= t) if t >= CUTS[0][0] else 0
+    a = CUTS[i][0]
+    # screen shake on impacts
+    c.save()
+    for ti, amp in IMPACTS:
+        if 0 <= td - ti < 0.35:
+            d = amp * (1 - (td - ti) / 0.35)
+            c.translate(d * math.sin(td * 97), d * math.cos(td * 71))
+    k = pr(td, a, 0.25)
+    if i > 0 and k < 1:
+        draw_shot(c, i - 1, a - 1 / 12)              # outgoing shot under the transition
+        if i % 2:                                     # ink iris reveal
+            r = 60 + eo(k) * 1250
+            pth = circ(W / 2, 900, r)
+            c.save(); c.clipPath(pth, doAntiAlias=True); draw_shot(c, i, td); c.restore()
+            c.drawPath(pth, inkp(18, 555))
+        else:                                         # slide-in from the right with an ink edge
+            x0 = W * (1 - eo(k))
+            c.save(); c.clipRect(skia.Rect.MakeXYWH(x0, 0, W, H)); c.translate(x0 * 0.35, 0); draw_shot(c, i, td); c.restore()
+            line(c, x0, -20, x0, H + 20, 16, 556)
+            for j in range(5): line(c, x0 + 30 + j * 26, 300 + j * 260, x0 + 160 + j * 26, 300 + j * 260, 5, 560 + j)
+    else:
+        draw_shot(c, i, td)
+    for (x, y, r, p) in DUST:                         # drifting ink specks
+        yy_ = (y - td * 18 + 40 * math.sin(td * 0.7 + p)) % 1300 + 260
+        c.drawCircle(x + 14 * math.sin(td * 0.9 + p), yy_, r, P(INK, 0.22))
+    c.restore()
     finish(c, t)
     subtitles(c, t)
     brand_badge(c, 880, 330, 56)
@@ -717,6 +800,10 @@ def main(argv):
     if mode == 'still':
         for v in argv[2:]: frame(float(v)).save(os.path.join(od, 'f_%06.2f.png' % float(v)), skia.kPNG)
         return
+    if mode == 'check':
+        n = 0
+        for f in range(0, int(DURATION * FPS), 5): frame(f / FPS)
+        print('overflow strings:', sorted(set(OVER))); return
     if mode == 'nframes': print(int(round(DURATION * FPS))); return
     f0, f1, out = int(argv[2]), int(argv[3]), argv[4]
     cmd = ['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgra', '-s', '%dx%d' % (W, H), '-r', str(FPS),
