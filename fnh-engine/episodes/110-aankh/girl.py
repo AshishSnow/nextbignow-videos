@@ -14,6 +14,7 @@ STARTS = Rm.STARTS
 def lerp(a, b, k): return a + (b - a) * k
 def sw(a=1.0, sp=1.0, ph=0.0): return a * math.sin(E.TT * sp * 2 * math.pi + ph)
 HAIR = dk(INK, 1.4)
+STYLE = dict(kurta=RED, dupatta=YEL, pants=TEAL, hair='pony', skin=SKIN, dots=False, bindi=False, earrings=False)
 
 # ---------- the girl (feet at origin, height ~820)
 def g_eye(c, x, y, s, closed=False, twitch=0.0, look=0.0, seed=1):
@@ -28,8 +29,11 @@ def g_head(c, s, mood='happy', closed=False, twitch=0.0, look=0.0, glow=0.0, til
     c.save(); c.translate(0, -690 * s); c.rotate(tilt)
     # ponytail swinging behind
     sway = 6 * math.sin(E.TT * 1.4)
-    shp(c, [(-60 * s, -60 * s), (-130 * s + sway, -10 * s), (-150 * s + sway, 110 * s), (-95 * s + sway, 60 * s), (-70 * s, 0)], HAIR, 30, 7 * s, amp=.8)
-    shp(c, [(-75 * s, -80 * s), (75 * s, -90 * s), (85 * s, 20 * s), (40 * s, 90 * s), (-40 * s, 90 * s), (-85 * s, 20 * s)], SKIN, 31, 8 * s, amp=.8)
+    if STYLE['hair'] == 'long':
+        pass   # long hair is drawn behind the body in girl()
+    else:
+        shp(c, [(-60 * s, -60 * s), (-130 * s + sway, -10 * s), (-150 * s + sway, 110 * s), (-95 * s + sway, 60 * s), (-70 * s, 0)], HAIR, 30, 7 * s, amp=.8)
+    shp(c, [(-75 * s, -80 * s), (75 * s, -90 * s), (85 * s, 20 * s), (40 * s, 90 * s), (-40 * s, 90 * s), (-85 * s, 20 * s)], STYLE['skin'], 31, 8 * s, amp=.8)
     if glow > 0:
         poly(c, [(-75 * s, -80 * s), (75 * s, -90 * s), (85 * s, 20 * s), (40 * s, 90 * s), (-40 * s, 90 * s), (-85 * s, 20 * s)]); c.set_source_rgba(*YEL, .35 * glow); c.fill()
     shp(c, [(-88 * s, -40 * s), (-80 * s, -105 * s), (0, -125 * s), (80 * s, -110 * s), (90 * s, -35 * s), (40 * s, -70 * s), (-20 * s, -55 * s)], HAIR, 32, 7 * s, amp=.8)
@@ -42,14 +46,18 @@ def g_head(c, s, mood='happy', closed=False, twitch=0.0, look=0.0, glow=0.0, til
     elif mood == 'wow': shp(c, ell(0, 52 * s, 9 * s, 12 * s, 8), RED, 39, 4 * s, amp=.4)
     else: shp(c, [(-20 * s, 44 * s), (20 * s, 42 * s), (2 * s, 60 * s)], RED, 40, 4 * s, amp=.4)
     dot(c, -55 * s, 30 * s, 9 * s, (0.93, 0.6, 0.55)); dot(c, 55 * s, 30 * s, 9 * s, (0.93, 0.6, 0.55))
+    if STYLE.get('bindi'): dot(c, 0, -42 * s, 6 * s, RED)
+    if STYLE.get('earrings'):
+        for sx in (-1, 1): line(c, [(sx * 86 * s, 10 * s), (sx * 88 * s, 34 * s)], 3 * s, 41, YEL, amp=.2); dot(c, sx * 88 * s, 40 * s, 8 * s, YEL)
     c.restore()
 
-def arm(c, s, sx, hand, seed, sleeve=RED):
+def arm(c, s, sx, hand, seed, sleeve=None):
+    sleeve = sleeve or STYLE['kurta']
     shx, shy = sx * 68 * s, -545 * s
     ex, ey = (shx + hand[0]) / 2 + sx * 22 * s, (shy + hand[1]) / 2 + 20 * s
     line(c, [(shx, shy), (ex, ey)], 30 * s, seed, sleeve, amp=.6); line(c, [(shx, shy), (ex, ey)], 6 * s, seed + 1, amp=.6)
-    line(c, [(ex, ey), hand], 22 * s, seed + 2, SKIN, amp=.6)
-    dot(c, hand[0], hand[1], 18 * s, SKIN)
+    line(c, [(ex, ey), hand], 22 * s, seed + 2, STYLE['skin'], amp=.6)
+    dot(c, hand[0], hand[1], 18 * s, STYLE['skin'])
 
 def girl(c, x, y, s, pose='stand', face=1, mood='happy', closed=False, twitch=0.0, look=0.3, hold=None, step=0.0, glow=0.0, yawn=0.0, hand_to_eye=0.0, point=0.0, tilt=0.0):
     c.save(); c.translate(x, y); c.scale(face, 1)
@@ -65,13 +73,21 @@ def girl(c, x, y, s, pose='stand', face=1, mood='happy', closed=False, twitch=0.
         for sx, ph in ((-1, 0), (1, math.pi)):
             lift = max(0, math.sin(step * 2 * math.pi + ph)) * 30 * s
             lx = sx * 34 * s + math.sin(step * 2 * math.pi + ph) * 20 * s
-            shp(c, [(lx - 26 * s, -260 * s), (lx + 26 * s, -260 * s), (lx + 22 * s, -30 * s - lift), (lx - 22 * s, -30 * s - lift)], TEAL, 60 + sx, 6 * s, amp=.5)
+            shp(c, [(lx - 26 * s, -260 * s), (lx + 26 * s, -260 * s), (lx + 22 * s, -30 * s - lift), (lx - 22 * s, -30 * s - lift)], STYLE['pants'], 60 + sx, 6 * s, amp=.5)
             shp(c, [(lx - 26 * s, -34 * s - lift), (lx + 40 * s, -34 * s - lift), (lx + 44 * s, -lift), (lx - 26 * s, -lift)], INK, 62 + sx, 4 * s, amp=.4)
+    if STYLE['hair'] == 'long':   # long open hair falls behind the shoulders
+        sway = 6 * math.sin(E.TT * 1.4)
+        shp(c, [(-92 * s, -760 * s), (92 * s, -765 * s), (125 * s + sway, -470 * s), (60 * s + sway, -440 * s), (-60 * s + sway, -440 * s), (-125 * s + sway, -470 * s)], HAIR, 29, 7 * s, amp=.8)
     breathe = 1 + .012 * math.sin(E.TT * 1.6)
     c.save(); c.translate(0, -560 * s); c.scale(1, breathe); c.translate(0, 560 * s)
-    shp(c, [(-72 * s, -575 * s), (72 * s, -580 * s), (115 * s, -240 * s), (-115 * s, -235 * s)], RED, 70, 8 * s, amp=.6)
-    shp(c, [(-72 * s, -575 * s), (-30 * s, -578 * s), (60 * s, -250 * s), (20 * s, -248 * s)], YEL, 71, 5 * s, amp=.5)   # dupatta
-    shp(c, [(-22 * s, -610 * s), (22 * s, -610 * s), (22 * s, -570 * s), (-22 * s, -570 * s)], SKIN, 72, 5 * s, amp=.3)
+    shp(c, [(-72 * s, -575 * s), (72 * s, -580 * s), (115 * s, -240 * s), (-115 * s, -235 * s)], STYLE['kurta'], 70, 8 * s, amp=.6)
+    if STYLE['dots']:
+        for j in range(14):
+            px = (-80 + (j % 4) * 50 + (25 if (j // 4) % 2 else 0)) * s; py = (-540 + (j // 4) * 80) * s
+            if abs(px) < (72 + (-(py / s) - 575) * -0.13) * s + 30 * s: dot(c, px, py, 7 * s, CREAM)
+    if STYLE['dupatta'] is not None:
+        shp(c, [(-72 * s, -575 * s), (-30 * s, -578 * s), (60 * s, -250 * s), (20 * s, -248 * s)], STYLE['dupatta'], 71, 5 * s, amp=.5)   # dupatta
+    shp(c, [(-22 * s, -610 * s), (22 * s, -610 * s), (22 * s, -570 * s), (-22 * s, -570 * s)], STYLE['skin'], 72, 5 * s, amp=.3)
     # arms + held items
     if hold == 'cup':
         hx, hy = 60 * s, -560 * s + (-40 * s if (E.TT % 3) < 1 else 40 * s) * 1
@@ -85,6 +101,18 @@ def girl(c, x, y, s, pose='stand', face=1, mood='happy', closed=False, twitch=0.
     elif hold == 'cloth':
         k = hand_to_eye
         arm(c, s, -1, (-95 * s, -300 * s), 80); arm(c, s, 1, (lerp(95, 40, k) * s, lerp(-300, -700, k) * s), 82)
+    elif hold == 'comb':
+        k = hand_to_eye; yy = -700 * s - 40 * s * math.sin(E.TT * 3) * k
+        arm(c, s, -1, (-95 * s, -300 * s), 80); arm(c, s, 1, (lerp(95, 70, k) * s, lerp(-300, -760, k) * s + (yy + 760 * s) * k), 82)
+        hx, hy = lerp(95, 70, k) * s, lerp(-300, -760, k) * s + (yy + 760 * s) * k
+        shp(c, [(hx - 10 * s, hy - 60 * s), (hx + 10 * s, hy - 60 * s), (hx + 10 * s, hy + 60 * s), (hx - 10 * s, hy + 60 * s)], YEL, 85, 4 * s, amp=.3)
+        for j in range(6): line(c, [(hx + 10 * s, hy - 50 * s + j * 20 * s), (hx + 30 * s, hy - 50 * s + j * 20 * s)], 3 * s, 86 + j, INK, amp=.2)
+    elif hold == 'ear':
+        k = hand_to_eye
+        arm(c, s, -1, (-95 * s, -300 * s), 80); arm(c, s, 1, (lerp(95, 92, k) * s, lerp(-300, -690, k) * s), 82)
+    elif hold == 'head':
+        k = hand_to_eye
+        arm(c, s, -1, (lerp(-95, -70, k) * s, lerp(-300, -800, k) * s), 80); arm(c, s, 1, (lerp(95, 70, k) * s, lerp(-300, -800, k) * s), 82)
     elif point > 0:
         arm(c, s, -1, (-95 * s, -300 * s), 80); arm(c, s, 1, (lerp(95, 230, point) * s, lerp(-300, -650, point) * s), 82)
     else:
