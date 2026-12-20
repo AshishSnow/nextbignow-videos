@@ -91,11 +91,53 @@ def seg_at(t):
     return max(i for i, s in enumerate(SEGS) if s[0] <= t + 1e-6)
 
 
+_FC = {}
+
+
+def clip_frame(t):
+    i = seg_at(t); t0 = SEGS[i][0]; n = int(round((t - t0) * FPS))
+    if (i, n) not in _FC:
+        if i not in _R: _R[i] = Reader(i)
+        _FC.clear(); _FC[(i, n)] = _R[i].get(n)
+    return _FC[(i, n)]
+
+
+WORDS = ['₹999', 'LAST DIGIT 9', 'DISCOUNT?', 'BATA PRICING', 'LEFT → RIGHT', '₹1000', '999 999', '₹1 = ₹100?', 'SALE SALE', 'ROUND UP', 'SHARE']
+
+
+def backdrop(c, t, bi):
+    """behind the card: the same shot, huge + blurred + warm-dark (moves with the footage), an orange glow
+    rising from the bottom, and one giant beat word drifting slowly through the lower third"""
+    im = clip_frame(t)
+    small = skia.Surface(216, 384); sc_ = small.getCanvas()
+    z = 1.15 + 0.05 * math.sin(t * 0.25)
+    sw = CH * 216 / 384 / z; src = skia.Rect.MakeXYWH((CW - sw) / 2, (CH - CH / z) / 2, sw, CH / z)
+    sc_.drawImageRect(im, src, skia.Rect.MakeXYWH(0, 0, 216, 384), skia.SamplingOptions(skia.FilterMode.kLinear))
+    snap = small.makeImageSnapshot()
+    blur = skia.Surface(216, 384); bc = blur.getCanvas()
+    bp = skia.Paint(); bp.setImageFilter(skia.ImageFilters.Blur(9, 9, skia.TileMode.kClamp))
+    bc.drawImage(snap, 0, 0, skia.SamplingOptions(), bp)
+    c.drawImageRect(blur.makeImageSnapshot(), skia.Rect.MakeXYWH(0, 0, W, H), skia.SamplingOptions(skia.FilterMode.kLinear))
+    c.drawRect(skia.Rect.MakeXYWH(0, 0, W, H), P((18, 12, 8), 0.55))
+    g = skia.Paint(AntiAlias=True)
+    g.setShader(skia.GradientShader.MakeLinear([skia.Point(0, 1050), skia.Point(0, H)], [skia.Color4f(1, 0.35, 0.12, 0.0), skia.Color4f(1, 0.35, 0.12, 0.92)]))
+    c.drawRect(skia.Rect.MakeXYWH(0, 0, W, H), g)
+    word = WORDS[bi % len(WORDS)] + '   ·   '
+    f = font('xc', 400); w = f.measureText(word)
+    x = -((t * 55) % w)
+    ka = pr(t, CUTS[bi][0], 0.5)
+    for k in range(3):
+        c.drawString(word, x + k * w, 1840 + (1 - eo(ka)) * 60, f, P(PAPER, 0.16 * eo(ka) + 0.0))
+    st = S(PAPER, 2.5, 0.5 * eo(ka))
+    for k in range(3):
+        c.drawString(word, x + k * w, 1840 + (1 - eo(ka)) * 60, f, st)
+    c.drawImageRect(GRAIN, skia.Rect.MakeXYWH(0, 0, W, H), skia.SamplingOptions())
+
+
 def card(c, t, box=None):
     X, Y, Wc, Hc = box or CARD
     i = seg_at(t); t0 = SEGS[i][0]; t1 = SEGS[i + 1][0] if i + 1 < len(SEGS) else DURATION
-    if i not in _R: _R[i] = Reader(i)
-    im = _R[i].get(int(round((t - t0) * FPS)))
+    im = clip_frame(t)
     u = cl((t - t0) / max(0.5, t1 - t0))
     z = 1.0 + 0.07 * eio(u)                                          # slow Ken Burns push
     dxp = (i % 2 * 2 - 1) * 20 * eio(u)
@@ -125,17 +167,20 @@ def reveal_line(c, s, y, k, sz, col, block=None):
         bw = (w + 48) * eo(cl(k * 1.4))
         c.drawPath(rrect(540 - (w + 48) / 2, y - sz * 0.86, bw, sz * 1.04, 10), P(block))
     c.save(); c.clipRect(skia.Rect.MakeXYWH(0, y - sz * 0.95, W, sz * 1.18))
+    if not block:
+        sp = P((0, 0, 0), 0.55); sp.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 10))
+        c.drawString(s, 540 - w / 2, y + (1 - e) * sz * 0.9 + 6, f, sp)
     c.drawString(s, 540 - w / 2, y + (1 - e) * sz * 0.9, f, P(col))
     c.restore()
 
 
 def headline(c, t, l1, l2, t1, t2):
-    reveal_line(c, l1, 478, pr(t, t1, 0.35), 104, INK2)
+    reveal_line(c, l1, 478, pr(t, t1, 0.35), 104, WHITE)
     reveal_line(c, l2, 600, pr(t, t2 - 0.08, 0.4), 104, WHITE, block=ACC)
 
 
 def kicker(c):
-    text(c, 'PRICING TRICK  ·  EP 01', 70, 300, 'as', 26, MUTE, align='l', spacing=3)
+    text(c, 'PRICING TRICK  ·  EP 01', 70, 300, 'as', 26, (235, 225, 210), a=0.8, align='l', spacing=3)
 
 
 def subtitles(c, t):
@@ -315,7 +360,7 @@ def b7(c, t):
     k = pr(t, T('ये', 4) - 0.1, 0.6)                              # giant 9 tucked behind the card
     f = font('xc', 980); w = f.measureText('9')
     c.save(); c.translate(0, (1 - eo(k)) * 120)
-    c.drawString('9', 850 - w / 2, 1310 - 20 * eio(pr(t, T('ये', 4), 2.0)), f, P(INK2, eo(k)))
+    c.drawString('9', 850 - w / 2, 1310 - 20 * eio(pr(t, T('ये', 4), 2.0)), f, P(ACC, eo(k)))
     c.restore()
     headline(c, t, 'YE 9 HAI', 'BADA CHAALAK', T('ये', 4) - 0.1, T('बड़ा'))
     card(c, t, box=(70, 640, 640, 720))
@@ -392,8 +437,8 @@ CUTS = [(s, BEATS[i + 1][0] if i + 1 < len(BEATS) else DURATION + 5, fn) for i, 
 
 
 def cover(c):
-    paper(c, 0)
-    reveal_line(c, '₹999 = ₹1000?', 478, 1, 118, INK2)
+    backdrop(c, 0.6, 0)
+    reveal_line(c, '₹999 = ₹1000?', 478, 1, 118, WHITE)
     reveal_line(c, 'BATA PRICING TRICK', 600, 1, 104, WHITE, block=ACC)
     card(c, 0.6)
     tag(c, 790, 690, '₹999', 0.95, 6)
@@ -405,7 +450,7 @@ def frame(t):
     if t < 0.1:
         cover(c); return surf.makeImageSnapshot()
     i = max(j for j, cut in enumerate(CUTS) if cut[0] <= t)
-    paper(c, t)
+    backdrop(c, t, i)
     CUTS[i][2](c, t)
     subtitles(c, t)
     kicker(c); brand_badge(c, 880, 300, 56)
