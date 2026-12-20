@@ -285,7 +285,7 @@ def s5(c, t, u):
         x = (i * 330 - t * 140) % (W + 330) - 160
         shape(c, rect(x - 140, 560, 280, 600), [(226, 130, 120), (240, 190, 90), (160, 200, 130), (210, 180, 230)][i], 7, False, 100 + i)
         shape(c, rect(x - 50, 900, 100, 260), WOOD, 5, False, 104 + i)
-    c.drawRect(skia.Rect.MakeXYWH(0, 1160, W, H), P((120, 116, 110))); c.drawLine(0, 1160, W, 1160, inkp(6, 110))
+    c.drawRect(skia.Rect.MakeXYWH(0, 1160, W, H), P((255, 196, 120))); c.drawLine(0, 1160, W, 1160, inkp(6, 110))
     bx = 540; by = 1080 + 6 * math.sin(t * 12)
     for wx in (-150, 150):
         c.drawCircle(bx + wx, by + 60, 90, inkp(9, 111 + wx)); c.save(); c.translate(bx + wx, by + 60); c.rotate(t * 300)
@@ -300,7 +300,7 @@ def s5(c, t, u):
 @shot(lambda: T('दाम') - 0.1)                    # 6 price: 3.50 vs 13
 def s6(c, t, u):
     room(c, (246, 222, 170))
-    k1 = eback(pr(t, T('साढ़े') - 0.1, 0.4)); k2 = eback(pr(t, T('तेरह') - 0.2, 0.4))
+    k1 = eback(pr(t, T('दाम') - 0.05, 0.4)); k2 = eback(pr(t, T('तेरह') - 0.2, 0.4))
     if k1 > 0: powder_pack(c, 320, 860, 1.05 * k1, -4, 130, 'देसी पाउडर', '₹3.50')
     if k2 > 0: powder_pack(c, 760, 860, 1.05 * k2, 4, 135, 'बड़ी कंपनी', '₹13', big=True)
     htext(c, 'प्रति किलो', 540, 1260, 56, INK, 'xb', a=pr(t, T('किलो'), 0.3))
@@ -404,11 +404,11 @@ def s14(c, t, u):
 
 @shot(lambda: T('फिर') - 0.1)                    # 15 shopkeepers queue at the factory gate
 def s15(c, t, u):
-    c.drawRect(skia.Rect.MakeXYWH(0, 0, W, H), P((150, 206, 226)))
+    room(c)
     shape(c, poly([(120, 1050), (120, 640), (300, 560), (300, 640), (480, 560), (480, 640), (960, 640), (960, 1050)]), (190, 190, 200), 8, salt=320)
     shape(c, rect(420, 820, 240, 230), WOOD, 7, False, 321)
     htext(c, 'फ़ैक्टरी', 540, 760, 54, INK, 'xb')
-    c.drawRect(skia.Rect.MakeXYWH(0, 1050, W, H), P((170, 160, 150))); c.drawLine(0, 1050, W, 1050, inkp(6, 322))
+    c.drawRect(skia.Rect.MakeXYWH(0, 1150, W, H), P((247, 240, 226)))
     for i in range(5):
         k = pr(t, T('फिर') + i * 0.18, 0.8)
         x = lerp(W + 160, 360 + i * 130, eo(k))
@@ -500,6 +500,99 @@ def frame(t):
     subtitles(c, t)
     brand_badge(c, 880, 300, 56)
     return surf.makeImageSnapshot()
+
+
+# ==================================================================== v2 restyle: bright "$5 chicken" sticker look
+# cream halftone paper, one big colour circle per shot, die-cut white sticker borders, bold sticker titles,
+# yellow tag subtitles; no CRT/vignette, no muddy browns.
+WALL, WOOD, GLASS, ORANGE, TEAL2, CREAM, POWDER, RED2 = (247, 240, 226), (214, 120, 60), (28, 44, 70), (255, 122, 40), (0, 170, 190), (255, 251, 240), (255, 208, 40), (236, 64, 70)
+SKY2, MINT, PURP = (64, 156, 255), (60, 200, 140), (150, 90, 230)
+CIRCLES = [POWDER, SKY2, RED2, MINT, ORANGE, PURP, TEAL2]
+for mod in (K, RC):
+    mod.TEAL, mod.MARI, mod.BRICK, mod.PAPER, mod.SKY, mod.ROSE, mod.LEAF = TEAL2, POWDER, RED2, CREAM, (120, 200, 250), (255, 140, 140), MINT
+CUR = [0]
+_hd = np.zeros((14, 14, 4), np.uint8); _y, _x = np.mgrid[0:14, 0:14]; _hd[((_x - 7) ** 2 + (_y - 7) ** 2) < 6] = (120, 90, 60, 34)
+DOTS = skia.Paint(); DOTS.setShader(skia.Image.fromarray(_hd, colorType=skia.kRGBA_8888_ColorType).makeShader(skia.TileMode.kRepeat, skia.TileMode.kRepeat, skia.SamplingOptions()))
+
+
+def shape(c, path, fill, w=6, shadow=True, salt=0, a=1.0, ink=True, sh_col=None):
+    """die-cut sticker: thick white border + soft shadow, flat bright fill, thin ink line"""
+    if a < 1: c.saveLayer(None, skia.Paint(Alphaf=a))
+    if shadow:
+        p = skia.Paint(AntiAlias=True); p.setColor(skia.Color4f(0.15, 0.1, 0.05, 0.28)); p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 10))
+        p.setStyle(skia.Paint.kStrokeAndFill_Style); p.setStrokeWidth(18)
+        c.save(); c.translate(6, 14); c.drawPath(path, p); c.restore()
+        c.drawPath(path, S((255, 255, 255), 18))
+    if fill is not None: c.drawPath(path, P(fill))
+    if ink: c.drawPath(path, inkp(max(3, w * 0.6), salt, dev=0.8, seg=26))
+    if a < 1: c.restore()
+
+
+K.shape = shape; RC.shape = shape
+
+
+def room(c, col=None, floor=None):
+    c.drawRect(skia.Rect.MakeXYWH(0, 0, W, H), P(WALL))
+    c.drawRect(skia.Rect.MakeXYWH(0, 0, W, H), DOTS)
+    cc = CIRCLES[CUR[0] % len(CIRCLES)]
+    r = 470 + 12 * math.sin(K.TNOW[0] * 1.5)
+    c.drawCircle(540, 900, r + 26, P((255, 255, 255)))
+    c.drawCircle(540, 900, r, P(cc))
+    c.save(); c.clipPath(circ(540, 900, r), doAntiAlias=True)
+    for i in range(12):
+        a0 = i * 30 + K.TNOW[0] * 8
+        p = skia.Path(); p.moveTo(540, 900); p.arcTo(skia.Rect.MakeXYWH(540 - 700, 900 - 700, 1400, 1400), a0, 12, False); p.close()
+        c.drawPath(p, P((255, 255, 255), 0.13))
+    c.restore()
+    c.drawLine(80, 1300, 1000, 1300, S((120, 90, 60), 4, 0.35))
+
+
+def vhs_text(c, s, x, y, sz, col, k='disp', a=1.0, maxw=880):
+    """bold sticker title: white outline + offset ink shadow"""
+    htext(c, s, x + 6, y + 8, sz, INK, k, 16, INK, a=0.9 * a, maxw=maxw)
+    htext(c, s, x, y, sz, col if col != POWDER else POWDER, k, 16, (255, 255, 255), a=a, maxw=maxw)
+    htext(c, s, x, y, sz, col, k, 0, INK, a=a, maxw=maxw)
+
+
+def subtitles(c, t):
+    for s_, a, b in SUBS:
+        if a - 0.05 <= t < b:
+            k = eback(pr(t, a - 0.05, 0.12), 2.0)
+            img, wv, hv, base = himg(s_, 'xb', 56, INK)
+            sc = min(1.0, 800 / wv) * (0.85 + 0.15 * k)
+            c.save(); c.translate(W / 2, 1400); c.scale(sc, sc); c.rotate(-1.5)
+            r = skia.Rect.MakeXYWH(-wv / 2 - 28, -base - 16, wv + 56, hv + 24)
+            c.drawRect(r.makeOffset(6, 8), P(INK)); c.drawRect(r, P(POWDER)); c.drawRect(r, S(INK, 4))
+            htext(c, s_, 0, 0, 56, INK, 'xb', maxw=4000)
+            c.restore(); return
+
+
+_draw_shot0 = draw_shot
+
+
+def draw_shot(c, i, td):
+    CUR[0] = i
+    _draw_shot0(c, i, td)
+
+
+def finish(c, t):
+    c.drawImageRect(K.GRAIN[int(t * 12) % 3], skia.Rect.MakeXYWH(0, 0, W, H), K.LINS, skia.Paint(Alphaf=0.35))
+
+
+CRT = skia.Image.fromarray(np.zeros((4, 4, 4), np.uint8), colorType=skia.kRGBA_8888_ColorType)   # disabled
+
+
+def cover(c):
+    K.SEED[0] = 3; K.TNOW[0] = 0.4; CUR[0] = 0
+    room(c)
+    def scr(cc, tt):
+        cc.drawRect(skia.Rect.MakeXYWH(-300, -240, 600, 460), P((28, 44, 70)))
+        htext(cc, 'स्टॉक खत्म', 0, 40, 100, POWDER, 'disp', 5, INK, maxw=470)
+    tv(c, 520, 1120, 0.95, 0.4, 900, scr)
+    powder_pack(c, 840, 1290, 0.62, 10, 905, price='₹3.50')
+    vhs_text(c, 'माल छुपाया...', 540, 500, 110, INK, maxw=860)
+    vhs_text(c, 'बाज़ार जीत लिया!', 540, 650, 110, RED2, maxw=860)
+    brand_badge(c, 880, 300, 56)
 
 
 def main(argv):
