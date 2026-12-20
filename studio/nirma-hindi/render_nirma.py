@@ -259,7 +259,6 @@ def s3(c, t, u):
         cc.drawRect(skia.Rect.MakeXYWH(-300, -240, 600, 460), P((20, 30, 50)))
         vhs_text(cc, 'जानबूझकर!', 0, 40, 110, POWDER, maxw=480)
     tv(c, 540, 860, 1.35, t, 80, scr)
-    htext(c, 'और ये... जानबूझकर किया गया था', 540, 470, 50, CREAM, 'xb', a=pr(t, T('और') + 0.2, 0.4), maxw=820)
 
 
 @shot(lambda: T('1969') - 0.1)                    # 4 1969 Gujarat: hands mixing powder (founder never shown)
@@ -326,7 +325,7 @@ def s7(c, t, u):
 def s8(c, t, u):
     room(c, (230, 210, 180))
     amt = 1500 + 98500 * eo(pr(t, T('दुकानदार', 2), 5.0))
-    ledger(c, 540, 860, 1.05, amt, 160)
+    ledger(c, 540, 930, 1.0, amt, 160)
     htext(c, 'एक दिक्कत', 540, 460, 76, RED2, 'disp', 5, CREAM, a=pr(t, T('दिक्कत') - 0.1, 0.3))
 
 
@@ -592,6 +591,71 @@ def cover(c):
     powder_pack(c, 840, 1290, 0.62, 10, 905, price='₹3.50')
     vhs_text(c, 'माल छुपाया...', 540, 500, 110, INK, maxw=860)
     vhs_text(c, 'बाज़ार जीत लिया!', 540, 650, 110, RED2, maxw=860)
+    brand_badge(c, 880, 300, 56)
+
+
+# ==================================================================== v3 type: Rozha One titles + Poppins text, highlighter swipe, keyword colour
+K.HF['disp'] = '/home/claude/studio/fonts/hindi/RozhaOne-Regular.ttf'
+K.HF['xb'] = '/home/claude/studio/fonts/hindi/Poppins-ExtraBold.ttf'
+K.HF['b'] = '/home/claude/studio/fonts/hindi/Poppins-SemiBold.ttf'
+K._HC.clear()
+INK2 = (34, 18, 52)          # deep plum ink for type
+KEYS = {'निरमा', 'खत्म', 'जानबूझकर', 'नब्बे', 'परसेंट', 'उधार', 'चाल', 'ऐड', 'महीने', 'शर्तें', 'सबक', 'खाली', 'तेरह', 'साढ़े', 'तीन', '1969', 'सिर्फ़', 'टीवी', 'वापस', 'आपकी'}
+
+
+LIGHT_TITLES = {'जानबूझकर!', 'एक चाल', 'हर घर में ऐड'}
+
+
+def vhs_text(c, s_, x, y, sz, col, k='disp', a=1.0, maxw=860):
+    """editorial title: Rozha One. On light paper: deep ink over a marker swipe. On TV screens / night: bright yellow."""
+    sz = sz * 1.15
+    light = s_ in LIGHT_TITLES
+    img, wv, hv, base = himg(s_, 'disp', sz, INK2)
+    sc = min(1.0, maxw / wv)
+    m = c.getTotalMatrix(); g = m.mapXY(x, 0); gsx = abs(m.getScaleX()) or 1
+    sc = min(sc, max(0.2, 2 * min(g.x() - K.SAFE_L, K.SAFE_R - g.x()) / gsx / wv))
+    if light:
+        htext(c, s_, x + 4, y + 6, sz * sc, INK, 'disp', a=0.8 * a, maxw=4000)
+        htext(c, s_, x, y, sz * sc, POWDER, 'disp', a=a, maxw=4000); return
+    w2 = wv * sc; kk = cl(a)
+    sw = POWDER if CIRCLES[CUR[0] % len(CIRCLES)] != POWDER else (255, 255, 255)
+    c.save(); c.translate(x, y); c.rotate(-1.5)
+    pth = skia.Path(); pth.addRoundRect(skia.Rect.MakeXYWH(-w2 / 2 - 24, -sz * sc * 0.48, (w2 + 48) * eo(kk), sz * sc * 0.58), 20, 20)
+    c.save(); c.translate(5, 7); c.drawPath(pth, P(INK2, 0.9 * kk)); c.restore(); c.drawPath(pth, P(sw, kk))
+    c.restore()
+    htext(c, s_, x, y, sz * sc, INK2, 'disp', a=a, maxw=4000)
+
+
+def subtitles(c, t):
+    for s_, a, b in SUBS:
+        if a - 0.05 <= t < b:
+            k = eback(pr(t, a - 0.05, 0.12), 2.0)
+            words = s_.split(); imgs = []
+            for w in words:
+                key = any(w.strip('.,।?!"').startswith(q) or q in w for q in KEYS)
+                imgs.append(himg(w, 'b', 54, POWDER if key else CREAM))
+            gap = 16; tot = sum(i[1] for i in imgs) + gap * (len(imgs) - 1)
+            hv = max(i[2] for i in imgs); base = max(i[3] for i in imgs)
+            sc = min(1.0, 820 / tot) * (0.88 + 0.12 * k)
+            c.save(); c.translate(W / 2, 1400); c.scale(sc, sc)
+            c.drawRoundRect(skia.Rect.MakeXYWH(-tot / 2 - 30, -base - 14, tot + 60, hv + 22), 40, 40, P(INK2, 0.9))
+            xx = -tot / 2
+            for (img, wv, hh, bb) in imgs:
+                c.drawImage(img, xx, -bb); xx += wv + gap
+            c.restore(); return
+
+
+def cover(c):
+    K.SEED[0] = 3; K.TNOW[0] = 0.4; CUR[0] = 0
+    room(c)
+    def scr(cc, tt):
+        cc.drawRect(skia.Rect.MakeXYWH(-300, -240, 600, 460), P((28, 44, 70)))
+        htext(cc, 'स्टॉक खत्म', 0, 40, 96, POWDER, 'xb', maxw=470)
+    tv(c, 520, 1140, 0.95, 0.4, 900, scr)
+    powder_pack(c, 840, 1300, 0.62, 10, 905, price='₹3.50')
+    CUR[0] = 1
+    vhs_text(c, 'माल छुपाया...', 540, 500, 120, INK2, maxw=820)
+    vhs_text(c, 'बाज़ार जीत लिया!', 540, 660, 120, INK2, maxw=860)
     brand_badge(c, 880, 300, 56)
 
 
