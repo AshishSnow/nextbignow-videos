@@ -25,4 +25,12 @@ mixin(fx, A.click(), T('फ़ील') - 0.1, 0.16); mixin(fx, A.ding(1760), T('
 mixin(fx, A.zap(), T('का', 3) - 0.1, 0.12); mixin(fx, A.thump(), T('नौ', 3) - 0.1, 0.28)
 mixin(fx, A.click(), T('राउंड') - 0.05, 0.2); mixin(fx, A.ding(2093), T('हज़ार', 2), 0.14)
 mixin(fx, A.pop(900, 450), T('भेजो') - 0.1, 0.18); mixin(fx, A.pop(1000, 500), T('तुमने') - 0.1, 0.16); mixin(fx, A.shimmer(1.0), T('कमेंट'), 0.1)
+# v2 motion cues: landings, spins, slides
+L = 0.6 * 0.364
+mixin(fx, A.thump(), T('एक') - 0.1 + L, 0.18); mixin(fx, A.click(), T('एक') - 0.1 + 0.6 * 0.73, 0.08)
+mixin(fx, A.thump(), T('ये', 4) - 0.1 + L, 0.3); mixin(fx, A.thump(), T('ये', 4) - 0.1 + 0.6 * 0.73, 0.14)
+mixin(fx, A.thump(), T('एक', 2) - 0.1 + 0.15 + L, 0.16)
+mixin(fx, A.whoosh(0.6), T('ये', 3) - 0.05, 0.14)
+mixin(fx, A.whoosh(0.35), T('टिप') + 0.0, 0.1); mixin(fx, A.whoosh(0.35), T('उस') - 0.1, 0.1)
+mixin(fx, A.pop(1200, 600), T('तुमने') + 0.2, 0.12)
 print(A.mixdown(os.path.join(HERE, 'work'), mus, fx, os.path.join(HERE, 'work', 'vo.wav'), music_lufs=None))
