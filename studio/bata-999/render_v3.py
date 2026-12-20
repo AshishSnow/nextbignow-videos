@@ -122,15 +122,6 @@ def backdrop(c, t, bi):
     g = skia.Paint(AntiAlias=True)
     g.setShader(skia.GradientShader.MakeLinear([skia.Point(0, 1050), skia.Point(0, H)], [skia.Color4f(1, 0.35, 0.12, 0.0), skia.Color4f(1, 0.35, 0.12, 0.92)]))
     c.drawRect(skia.Rect.MakeXYWH(0, 0, W, H), g)
-    word = WORDS[bi % len(WORDS)] + '   ·   '
-    f = font('xc', 400); w = f.measureText(word)
-    x = -((t * 55) % w)
-    ka = pr(t, CUTS[bi][0], 0.5)
-    for k in range(3):
-        c.drawString(word, x + k * w, 1840 + (1 - eo(ka)) * 60, f, P(PAPER, 0.16 * eo(ka) + 0.0))
-    st = S(PAPER, 2.5, 0.5 * eo(ka))
-    for k in range(3):
-        c.drawString(word, x + k * w, 1840 + (1 - eo(ka)) * 60, f, st)
     c.drawImageRect(GRAIN, skia.Rect.MakeXYWH(0, 0, W, H), skia.SamplingOptions())
 
 
@@ -403,7 +394,6 @@ def b9(c, t):
 def b10(c, t):
     headline(c, t, 'TIP: 9 DIKHE TOH', 'UPAR ROUND KARO', T('टिप') - 0.1, T('ऊपर'))
     card(c, t)
-    chip(c, 210, 720, 'TIP', pr(t, T('टिप') - 0.05, 0.3), ACC, WHITE, 44)
     k = pr(t, T('हज़ार', 2) - 1.6, 0.4)
     if k > 0:
         c.save(); c.translate(0, (1 - eo(k)) * 40)
@@ -433,6 +423,82 @@ def b11(c, t):
         c.restore()
 
 
+
+# ==================================================================== explanation ON the image
+def pill(c, x, y, s_, k, bg=WHITE, fg=INK2, sz=34, num=None, align='c'):
+    sz = sz * 1.1
+    if k <= 0: return
+    e = eo(k); f = font('pb', sz); tw = f.measureText(s_); nw = sz * 1.25 if num else 0
+    w = tw + 48 + nw; x0 = x - w / 2 if align == 'c' else x
+    c.save(); c.translate(0, (1 - e) * 18)
+    pth = rrect(x0, y - sz * 0.95, w, sz * 1.6, sz * 0.8)
+    shadow(c, pth, 10, 8, 0.3 * e); c.drawPath(pth, P(bg, e))
+    if num:
+        c.drawCircle(x0 + 14 + nw / 2, y - sz * 0.15, sz * 0.58, P(ACC, e))
+        text(c, num, x0 + 14 + nw / 2, y + sz * 0.16, 'pb', sz * 0.8, WHITE, a=e)
+    text(c, s_, x0 + 24 + nw + tw / 2, y + sz * 0.3, 'pb', sz, fg, a=e, maxw=4000)
+    c.restore()
+
+
+def callout(c, t, px, py, lx, ly, s_, k, bg=WHITE, fg=INK2, sz=34):
+    """dot on the thing in the footage -> line -> label"""
+    if k <= 0: return
+    e = eo(k); pu = 1 + 0.18 * math.sin(t * 5)
+    c.drawCircle(px, py, 28 * pu * e, S(WHITE, 4, 0.55 * e))
+    c.drawCircle(px, py, 12 * e, P(WHITE, e)); c.drawCircle(px, py, 6 * e, P(ACC, e))
+    kl = eo(pr(k, 0.15, 0.45))
+    if kl > 0: c.drawLine(px, py, lerp(px, lx, kl), lerp(py, ly, kl), S(WHITE, 4, e))
+    pill(c, lx, ly + sz * 0.3, s_, pr(k, 0.45, 0.55), bg, fg, sz)
+
+
+def arrow_down(c, x, y, k, col=WHITE):
+    if k <= 0: return
+    e = eo(k); c.drawLine(x, y, x, y + 46 * e, S(col, 6, e))
+    c.drawPath(poly([(x - 14, y + 34 * e), (x + 14, y + 34 * e), (x, y + 56 * e)]), P(col, e))
+
+
+def ann(c, t, i):
+    if i == 0:
+        callout(c, t, 300, 1130, 300, 1270, 'price tag kahan hai?', pr(t, 0.5, 0.6))
+    elif i == 1:
+        f = font('pxb', 170); w = f.measureText('₹999'); x9 = 540 - w / 2 + f.measureText('₹99') + f.measureText('9') / 2
+        k = pr(t, T('नाइन') + 0.15, 0.35)
+        pill(c, x9 - 40, 1010, 'LAST DIGIT', k, ACC, WHITE, 32); arrow_down(c, x9, 1040, k)
+    elif i == 2:
+        pill(c, 330, 735, 'DISCOUNT? NAHI', pr(t, T('नहीं') - 0.05, 0.3), WHITE, ACC, 36)
+        k = pr(t, T('एक') - 0.05, 0.4)
+        if k > 0:
+            e = eo(k); c.save(); c.translate(0, (1 - e) * 30)
+            plate(c, 540, 1250, 700, 160, e)
+            f = font('pxb', 72); parts = [('₹1000 ', INK2), ('− ₹1', ACC), (' = ₹999', INK2)]
+            tw = sum(f.measureText(p) for p, _ in parts); x = 540 - tw / 2
+            for p, col in parts: c.drawString(p, x, 1276, f, P(col, e)); x += f.measureText(p)
+            c.restore()
+    elif i == 3:
+        if t < SEGS[4][0]:
+            for j, (px, py, lab) in enumerate(((240, 880, '₹1,999'), (560, 800, '₹999'), (800, 960, '₹2,999'))):
+                callout(c, t, px, py, px, py - 95, lab, pr(t, T('ट्रिक') + j * 0.3, 0.6), WHITE, INK2, 36)
+            pill(c, 510, 1290, 'har price ke end mein 99', pr(t, T('पुरानी'), 0.4), INK2, WHITE, 36)
+    elif i == 4:
+        f = font('pxb', 170); w = f.measureText('₹999'); x0 = 540 - w / 2; wf = f.measureText('₹9')
+        k1 = pr(t, T('लेफ्ट') + 0.3, 0.35); k2 = pr(t, T('नौ', 2) - 0.2, 0.35)
+        pill(c, x0 + wf / 2, 1080, 'PADHA', k1, ACC, WHITE, 30); arrow_down(c, x0 + wf / 2, 1100, k1)
+        pill(c, x0 + wf + (w - wf) / 2, 1080, 'SKIP', k2, (90, 86, 80), WHITE, 30); arrow_down(c, x0 + wf + (w - wf) / 2, 1100, k2, (200, 195, 188))
+    elif i == 5:
+        pill(c, 760, 1100, '+ sirf ₹1', pr(t, T('हज़ार') + 0.35, 0.35), ACC, WHITE, 36)
+    elif i == 6:
+        pill(c, 390, 1300, '9 = "sasta hai" signal', pr(t, T('चालाक'), 0.4), WHITE, INK2, 34)
+    elif i == 7:
+        callout(c, t, 470, 1060, 300, 740, 'asli bachat: sirf ₹1', pr(t, T('एक', 2) + 0.4, 0.7))
+    elif i == 8:
+        pill(c, 120, 720, 'TRICK 1: SALE', pr(t, T('सेल'), 0.35), WHITE, INK2, 34, align='l')
+        pill(c, 120, 800, 'TRICK 2: ₹999', pr(t, T('नौ', 3) - 0.1, 0.35), ACC, WHITE, 34, align='l')
+    elif i == 9:
+        pill(c, 110, 720, '9 dikha?', pr(t, T('अगला') - 0.05, 0.35), WHITE, INK2, 34, num='1', align='l')
+        pill(c, 110, 800, '+₹1 jodo', pr(t, T('ऊपर') - 0.05, 0.35), WHITE, INK2, 34, num='2', align='l')
+        pill(c, 110, 880, 'asli price: ₹1000', pr(t, T('राउंड') + 0.2, 0.35), WHITE, INK2, 34, num='3', align='l')
+
+
 CUTS = [(s, BEATS[i + 1][0] if i + 1 < len(BEATS) else DURATION + 5, fn) for i, (s, fn) in enumerate(BEATS)]
 
 
@@ -452,6 +518,7 @@ def frame(t):
     i = max(j for j, cut in enumerate(CUTS) if cut[0] <= t)
     backdrop(c, t, i)
     CUTS[i][2](c, t)
+    ann(c, t, i)
     subtitles(c, t)
     kicker(c); brand_badge(c, 880, 300, 56)
     return surf.makeImageSnapshot()
