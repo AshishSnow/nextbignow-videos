@@ -195,4 +195,4 @@ The owner sometimes uploads videos manually, so this list alone is not enough.
 | 17 Dec | Ink-cartoon story reel (IG + YT Short) | The airline that sold Moon tickets: Pan Am First Moon Flights Club, 93,000 members, bankrupt 1991 (code-drawn ink cartoon, 19 shots, yellow subs; Austin voice) | 471291512 | 06:30 |
 | 18 Dec | Hindi riso-poster case study (OMB IG + YT Short) | 50-paise shampoo sachet trick: Chik/CavinKare 1983, Rs 15,000 start, 5 empty = 1 free, ~10 lakh packs in a year (Niraj Hindi voice) | 474766030 | 22:10 |
 | 20 Dec | Hindi bright sticker case study (OMB IG + YT Short) | Nirma out-of-stock trick: 1969 backyard detergent Rs 3.50/kg vs Rs 13, retailer credit, TV ad + ~90% stock pulled for ~a month (Niraj Hindi voice) | 476700670 | 12:40 |
-| 20 Dec | Hinglish sunburst + 3D headline reel (OMB IG + YT Short) | 999 wala dhokha: Bata pricing / left-digit, tip round up (Aryaman voice, 43 s) | 476814876 | 20:30 |
+| 20 Dec | Hinglish sunburst + 3D headline reel (OMB IG + YT Short) | 999 wala dhokha: Bata pricing / left-digit, tip round up (Aryaman voice, 43 s) | 476932934 | 20:30 | v2 motion
