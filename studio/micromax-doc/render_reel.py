@@ -7,6 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import doc_kit as K
 K.W, K.H = 1080, 1920
 from doc_kit import *
+from objects import *
 W, H = 1080, 1920
 WORDS = json.load(open(os.path.join(HERE, 'work', 'align.json')))
 PUNCT = '.,।?!"…:;\'’‘“”-'
@@ -65,91 +66,113 @@ def title_block(c, k, y=330):
 
 
 def cover(c):
-    im = clip('14785', 3.0); backdrop(c, im, 0.0, dark=0.45, sat=0.7)
-    card_image(c, im, 90, 620, 900, 620, 1.0, 0.0)
+    dark_bg(c, 0.0, (40, 90, 60)); bokeh(c, 0.0, (120, 255, 170), 0.9)
     title_block(c, 1.0, 400)
-    chip(c, 'MICROMAX', W / 2, 1330, 1.0, GREEN, INK, 40)
+    smartphone(c, W / 2, 950, 620, 0.0, screen_text([('MICROMAX', 0.07, GREEN, 'xb'), ('2014: #1', 0.06, WHITE, 'xb')] if REEL == 'A' else [('4G', 0.14, YEL, 'xb'), ('FREE DATA', 0.06, WHITE, 'xb')], (10, 40, 30) if REEL == 'A' else (14, 30, 90)), glow=GREEN if REEL == 'A' else BLUE)
     brand_reel(c)
 
 
 def brand_reel(c):
-    text(c, 'OOPS', W / 2, 1520, 'xb', 26, WHITE, a=0.9, track=4)
-    text(c, 'MY BUSINESS', W / 2, 1552, 'b', 18, WHITE, a=0.7, track=4)
-
-
-def bars(c, items, x, y, w, h, t, title):
-    bar_chart(c, items, x, y, w, h, 1.0, t, title=title, vmax=max(v for _, v, _, _, _ in items) * 1.15)
+    text(c, 'OOPS', W / 2, 1480, 'xb', 26, WHITE, a=0.9, track=4)
+    text(c, 'MY BUSINESS', W / 2, 1512, 'b', 18, WHITE, a=0.7, track=4)
 
 
 def scene_A(c, t, k, lt):
     if k == 0:
-        backdrop(c, clip('4401', lt), t, dark=0.45, sat=0.5)
+        dark_bg(c, t, (40, 60, 110)); bokeh(c, t, (120, 200, 255), 0.8)
         title_block(c, pr(t, 0, 0.3))
         tp = T('पीछे', 0) - 0.3
-        sam = 0.75 * eio(pr(t, 0.0, 4.0)); mic = 0.5 * eio(pr(t, 0.2, 4.0)) + 0.33 * eio(pr(t, tp, 1.0))
-        for i, (nm, v, col) in enumerate((('SAMSUNG', sam, WHITE), ('MICROMAX', mic, GREEN))):
-            yy = 760 + i * 190
-            text(c, nm, 120, yy - 40, 'xb', 40, col, align='l')
-            c.drawPath(rrect(120, yy - 10, 840, 56, 28), P(WHITE, 0.08)); c.drawPath(rrect(120, yy - 10, max(56, 840 * v), 56, 28), P(col))
-        chip(c, '2014 · INDIA', W / 2, 1200, pr(t, 0.3, 0.4), WHITE, INK, 30)
+        hs = 520; hm = 400 + 240 * eio(pr(t, tp, 1.2))
+        for (x, h, nm, col, scrc) in ((330, hs, 'SAMSUNG', WHITE, (20, 40, 110)), (750, hm, 'MICROMAX', GREEN, (10, 60, 40))):
+            smartphone(c, x, 1180 - h / 2, h, t, screen_text([(nm, 0.06, col, 'xb')], scrc), glow=GREEN if (nm == 'MICROMAX' and t > tp) else None)
+        if t > tp + 0.4: trophy(c, 525, 640, 0.8, eo(pr(t, tp + 0.4, 0.5)))
+        chip(c, '2014 · INDIA', W / 2, 1300, pr(t, 0.3, 0.4), WHITE, INK, 30)
     elif k == 1:
-        backdrop(c, clip('9607', lt), t, dark=0.7)
-        text(c, '16%', W / 2, 760, 'xb', 190, GREEN, a=eo(pr(lt, 0, 0.5)), glow=GREEN)
-        c.drawLine(W / 2, 800, W / 2, lerp(800, 960, eo(pr(lt, 0.4, 0.6))), S(WHITE, 5))
-        text(c, '1%', W / 2, 1150, 'xb', 190, RED, a=eo(pr(t, T('एक', 1) - 0.2, 0.5)), glow=RED)
-        chip(c, 'SIRF 4 SAAL MEIN', W / 2, 1300, pr(lt, 0.8, 0.4), WHITE, INK, 34)
+        dark_bg(c, t, (110, 25, 25)); bokeh(c, t, (255, 90, 90), 0.8)
+        kk = pr(lt, 0.2, SEGS[1][1] - SEGS[1][0] - 0.8); frac = lerp(0.16, 0.01, eio(kk))
+        text(c, 'MARKET SHARE', W / 2, 520, 'b', 32, GREY, track=6)
+        battery(c, W / 2, 860, 760, frac / 0.16 * 0.95, GREEN if frac > 0.06 else RED, '%d%%' % max(1, round(frac * 100)), t)
+        chip(c, 'SIRF 4 SAAL MEIN', W / 2, 1160, pr(lt, 0.6, 0.4), WHITE, INK, 36)
     elif k == 2:
-        im = clip('14785', lt); backdrop(c, im, t)
-        text(c, 'AUR AAJ?', W / 2, 400, 'xb', 80, YEL, a=eo(pr(lt, 0, 0.4)), glow=YEL)
-        card_image(c, im, 90, 520, 900, 600, pr(lt, 0.2, 0.5), lt, label='MICROMAX SE JUDI FACTORY')
-        for i, b in enumerate(('CHINESE BRANDS KE PHONE',)):
-            chip(c, b, W / 2, 1300, pr(t, T('chinese', 2) - 0.1, 0.4), RED, WHITE, 36)
+        dark_bg(c, t, (110, 40, 30)); bokeh(c, t, (255, 120, 90), 0.8)
+        text(c, 'AUR AAJ?', W / 2, 460, 'xb', 90, YEL, a=eo(pr(lt, 0, 0.4)), glow=YEL)
+        cur = 0 if t < T('chinese', 2) else 1
+        conveyor(c, t, 880, ['MICROMAX', 'OPPO·VIVO'], cur=cur, colour=GREEN if cur == 0 else RED)
+        chip(c, 'UNHI CHINESE BRANDS KE PHONE', W / 2, 1220, pr(t, T('chinese', 2) + 0.2, 0.4), RED, WHITE, 34)
     elif k == 3:
-        im = clip('47258', lt); backdrop(c, im, t)
-        card_image(c, im, 90, 420, 900, 600, pr(lt, 0, 0.5), lt, label='AAJ YE FACTORY BANATI HAI')
-        for i, b in enumerate(('OPPO', 'VIVO', 'LENOVO')):
-            chip(c, b, W / 2, 1180 + i * 100, pr(t, T(b.lower(), 3) - 0.1, 0.4), WHITE, INK, 44)
+        dark_bg(c, t, (60, 40, 120)); bokeh(c, t, (200, 160, 255), 0.8)
+        text(c, 'AAJ YE FACTORY', W / 2, 420, 'xb', 76, WHITE, a=eo(pr(lt, 0, 0.4)))
+        text(c, 'BANATI HAI', W / 2, 510, 'xb', 76, YEL, a=eo(pr(lt, 0.2, 0.4)), glow=YEL)
+        cur = 0 if t < T('vivo', 3) else (1 if t < T('lenovo', 3) else 2)
+        conveyor(c, t, 900, ['OPPO', 'VIVO', 'LENOVO'], cur=cur, colour=[GREEN, BLUE, RED][cur])
     else:
-        dark_bg(c, t, (90, 40, 140))
-        text(c, 'AAPKA PEHLA PHONE', W / 2, 820, 'xb', 76, WHITE, a=eo(pr(lt, 0, 0.4)))
-        text(c, 'KAUNSA THA?', W / 2, 920, 'xb', 76, YEL, a=eo(pr(lt, 0.3, 0.4)), glow=YEL)
-        chip(c, 'COMMENT KARO', W / 2, 1100, pr(lt, 0.6, 0.4), RED, WHITE, 40)
+        dark_bg(c, t, (90, 40, 140)); bokeh(c, t, (200, 160, 255), 0.8)
+        text(c, 'AAPKA PEHLA PHONE', W / 2, 520, 'xb', 76, WHITE, a=eo(pr(lt, 0, 0.4)))
+        text(c, 'KAUNSA THA?', W / 2, 620, 'xb', 76, YEL, a=eo(pr(lt, 0.3, 0.4)), glow=YEL)
+        for i, (lab, col) in enumerate((('NOKIA?', GREY), ('MICROMAX?', GREEN), ('SAMSUNG?', BLUE))):
+            smartphone(c, 250 + i * 290, 980, 400, t, screen_text([(lab, 0.06, col, 'xb')]), a=eo(pr(lt, 0.3 + i * 0.2, 0.4)), tilt_deg=(i - 1) * 10)
+        chip(c, 'COMMENT KARO', W / 2, 1300, pr(lt, 0.9, 0.4), RED, WHITE, 40)
 
 
 def scene_B(c, t, k, lt):
     if k == 0:
-        c.drawRect(skia.Rect.MakeXYWH(0, 0, W, H), P(BLACK))
+        c.drawRect(skia.Rect.MakeXYWH(0, 0, W, H), P(BLACK)); bokeh(c, t, (255, 90, 90), 0.5)
         title_block(c, 1.0)
-        text(c, '2016', W / 2, 900, 'xb', 200, WHITE, a=eo(pr(lt, 0.2, 0.6)), glow=WHITE)
-        chip(c, 'DO JHATKE', W / 2, 1060, pr(t, T('झटके', 0) - 0.1, 0.4), RED, WHITE, 44)
+        text(c, '2016', W / 2, 900, 'xb', 220, WHITE, a=eo(pr(lt, 0.2, 0.6)), glow=WHITE)
+        chip(c, 'DO JHATKE', W / 2, 1060, pr(t, T('झटके', 0) - 0.1, 0.4), RED, WHITE, 48)
     elif k == 1:
-        im = clip('14669', lt); backdrop(c, im, t)
-        chip(c, 'JHATKA #1: JIO', W / 2, 330, pr(lt, 0, 0.4), RED, WHITE, 40)
-        text(c, 'SEPTEMBER 2016', W / 2, 430, 'xb', 50, WHITE, a=eo(pr(lt, 0.1, 0.4)))
-        card_image(c, im, 140, 500, 800, 450, pr(lt, 0.2, 0.5), lt, label='FREE 4G DATA · FREE CALLS')
-        kg = pr(t, T('चालीस', 1) - 0.2, 1.0)
-        if kg > 0:
+        dark_bg(c, t, (30, 60, 160)); bokeh(c, t, (120, 170, 255), 0.8)
+        chip(c, 'JHATKA #1: JIO · SEPT 2016', W / 2, 330, pr(lt, 0, 0.4), RED, WHITE, 36)
+        if t < T('problem', 1) - 0.2:
+            def scr(cc, sx, sy, sw, sh):
+                cc.drawRect(skia.Rect.MakeXYWH(sx, sy, sw, sh), P((14, 30, 90)))
+                signal(cc, sx + sw * 0.25, sy + sh * 0.35, sw * 0.22, min(4, int(lt * 2)), WHITE, '4G', YEL)
+                text(cc, 'FREE DATA', sx + sw / 2, sy + sh * 0.58, 'xb', sw * 0.13, WHITE)
+                text(cc, 'FREE CALLS', sx + sw / 2, sy + sh * 0.7, 'xb', sw * 0.11, YEL)
+            smartphone(c, W / 2, 850, 760, t, scr, glow=BLUE)
+            text(c, 'POORA DESH 4G DHOONDHNE LAGA', W / 2, 1340, 'xb', 44, YEL, a=eo(pr(t, T('पूरा', 1) - 0.2, 0.5)), glow=YEL)
+        else:
+            t1 = T('problem', 1) - 0.2
+            text(c, 'MICROMAX: ~40 MODELS', W / 2, 470, 'xb', 54, WHITE, a=eo(pr(t, t1, 0.5)))
+            flip = pr(t, T('2g', 1) - 0.2, 1.0)
             for i in range(40):
-                ki = pr(kg, i / 40 * 0.6, 0.3); x = 150 + (i % 10) * 80; y = 1080 + (i // 10) * 70
-                c.drawPath(rrect(x, y, 50, 58, 6), P(DIM, eo(ki)))
-            chip(c, '~40 MODELS · ZYADATAR 2G/3G', W / 2, 1420, pr(t, T('2g', 1) - 0.2, 0.4), RED, WHITE, 32)
+                ki = pr(t, t1 + 0.2 + i * 0.03, 0.3)
+                if ki <= 0: continue
+                x = 150 + (i % 8) * 112; y = 600 + (i // 8) * 140; red = flip > i / 40
+                def sc2(cc, sx, sy, sw, sh, red=red):
+                    cc.drawRect(skia.Rect.MakeXYWH(sx, sy, sw, sh), P((60, 14, 14) if red else (20, 24, 30)))
+                    if red: text(cc, '3G', sx + sw / 2, sy + sh * 0.6, 'xb', sw * 0.38, RED)
+                smartphone(c, x, y + 50, 120, t, sc2, a=eo(ki))
+            chip(c, 'ZYADATAR SIRF 2G / 3G', W / 2, 1380, pr(t, T('2g', 1) + 0.3, 0.4), RED, WHITE, 34)
     elif k == 2:
-        im = clip('21946', lt); backdrop(c, im, t)
-        text(c, 'GODAAM BHARE', W / 2, 400, 'xb', 76, WHITE, a=eo(pr(lt, 0, 0.4)))
-        card_image(c, im, 90, 500, 900, 640, pr(lt, 0.2, 0.5), lt, label='3G PHONES · KOI LENA NAHI CHAHTA')
-        chip(c, 'NAYE PHONE KA PAISA = PURANE KI BIKRI', W / 2, 1320, pr(t, T('पैसा', 2) - 0.2, 0.4), YEL, INK, 30)
+        dark_bg(c, t, (90, 70, 20)); bokeh(c, t, (255, 200, 120), 0.8)
+        text(c, 'GODAAM BHARE', W / 2, 420, 'xb', 80, WHITE, a=eo(pr(lt, 0, 0.4)))
+        stack_boxes(c, t, SEGS[2][2], W / 2, 1200, cols=5, rows=5, w=170)
+        ku = pr(t, T('चाहता', 2) - 0.3, 0.3)
+        if ku > 0:
+            c.save(); c.translate(W / 2, 820); c.rotate(-12); sc_ = lerp(2.2, 1.0, eo(ku)); c.scale(sc_, sc_)
+            c.drawPath(rrect(-250, -70, 500, 140, 14), S(RED, 12)); text(c, 'UNSOLD', 0, 40, 'xb', 104, RED); c.restore()
+        chip(c, 'NAYE PHONE KA PAISA = PURANE KI BIKRI', W / 2, 1360, pr(t, T('पैसा', 2) - 0.2, 0.4), YEL, INK, 30)
     elif k == 3:
-        im = clip('15914', lt); backdrop(c, im, t)
-        chip(c, 'JHATKA #2: NOTEBANDI', W / 2, 330, pr(lt, 0, 0.4), RED, WHITE, 40)
-        text(c, 'NOVEMBER 2016', W / 2, 430, 'xb', 50, WHITE, a=eo(pr(lt, 0.1, 0.4)))
-        card_image(c, im, 90, 500, 900, 640, pr(lt, 0.2, 0.5), lt, label='SASTE PHONE · CASH MEIN BIKTE THE')
-        chip(c, 'CASH GAYAB = CUSTOMER GAYAB', W / 2, 1320, pr(t, T('cash', 3) - 0.1, 0.4), YEL, INK, 34)
+        dark_bg(c, t, (90, 30, 30)); bokeh(c, t, (255, 120, 90), 0.8)
+        kn = pr(t, T('नोटबंदी', 3) - 0.2, 0.5)
+        chip(c, 'JHATKA #2: NOTEBANDI · NOV 2016', W / 2, 330, kn, RED, WHITE, 34)
+        for i, (val, x, y, r) in enumerate((('500', 380, 760, -8), ('1000', 640, 860, 6), ('500', 520, 1000, -4))):
+            fall = pr(t, T('cash', 3) + 1.5 + i * 0.15, 1.2)
+            note(c, x, y + 700 * eio(fall) ** 2, 420, val, r + 40 * fall, (150, 170, 130) if val == '500' else (190, 150, 170), a=max(0.2, eo(kn)))
+        if kn >= 1:
+            c.drawLine(180, 640, 900, 1140, S(RED, 18)); c.drawLine(900, 640, 180, 1140, S(RED, 18))
+        chip(c, 'CASH GAYAB = CUSTOMER GAYAB', W / 2, 1360, pr(t, T('cash', 3) + 1.4, 0.4), YEL, INK, 34)
     else:
-        dark_bg(c, t, (110, 30, 30))
-        o = SEGS[4][2]
-        bar_chart(c, [('2015', 16.2, GREEN, '16.2%', T('सोलह', 4) - 0.3), ('KUCH SAAL BAAD', 1.0, RED, '~1%', T('idc', 5) - 0.2)],
-                  160, 560, 760, 700, 1.0, t, title='MICROMAX · MARKET SHARE', vmax=19)
-        chip(c, 'SOURCE: IDC', W / 2, 1420, pr(t, T('idc', 5), 0.4), WHITE, INK, 26)
+        dark_bg(c, t, (110, 25, 25)); bokeh(c, t, (255, 90, 90), 0.8)
+        text(c, 'MICROMAX · MARKET SHARE', W / 2, 420, 'b', 30, GREY, track=5)
+        k1 = pr(t, T('सोलह', 4) - 0.3, 0.8)
+        battery(c, W / 2, 680, 640, 0.95 * eio(k1), GREEN, '16.2%', t)
+        text(c, '2015', W / 2, 860, 'b', 28, GREY, track=4, a=eo(k1))
+        if k >= 5:
+            k2 = pr(t, T('idc', 5) - 0.2, 0.8)
+            battery(c, W / 2, 1100, 640, 0.06 * eio(k2), RED, '~1%', t)
+            text(c, 'KUCH SAAL BAAD · IDC', W / 2, 1280, 'b', 28, GREY, track=4, a=eo(k2))
 
 
 def frame(t):
