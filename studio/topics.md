@@ -199,3 +199,4 @@ The owner sometimes uploads videos manually, so this list alone is not enough.
 | 21 Dec | Brandwise-style Hinglish long-form doc (YT 7:52, 16:9) + 2 reels | Micromax rise and fall (Amrut voice, 2 parts) | v2 drawn objects (no photos): YT 478374100 21 Dec 17:22 (posted now, cover); Reel A 478374229 21 Dec 17:22; Reel B 478107769 23 Dec 20:30 |
 - 2026-12-22 | CLAIMED (OMB Hinglish long + 2 reels) — Freedom 251: the ₹251 smartphone, 7 crore registrations, then gone. Script v1 sent, waiting for owner's OK.
 - 2026-12-22 | BUILT (awaiting owner's OK to post) — Freedom 251 Hinglish long (6:59, 16:9) + Reel A whitener (38 s) + Reel B maths (48 s) + thumbnail; Amrut voice; vibrant stages, drawn objects + 3 owner-supplied photos. Code: studio/freedom-251.
+- 2026-12-22 | SCHEDULED Freedom 251 — YT long 479874683 (22 Dec 18:30, cover) + Reel A whitener 479874694 (22 Dec 19:30 IG+YT) + Reel B maths 479874731 (24 Dec 18:30 IG+YT).
