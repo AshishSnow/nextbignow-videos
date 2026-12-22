@@ -200,3 +200,4 @@ The owner sometimes uploads videos manually, so this list alone is not enough.
 - 2026-12-22 | CLAIMED (OMB Hinglish long + 2 reels) — Freedom 251: the ₹251 smartphone, 7 crore registrations, then gone. Script v1 sent, waiting for owner's OK.
 - 2026-12-22 | BUILT (awaiting owner's OK to post) — Freedom 251 Hinglish long (6:59, 16:9) + Reel A whitener (38 s) + Reel B maths (48 s) + thumbnail; Amrut voice; vibrant stages, drawn objects + 3 owner-supplied photos. Code: studio/freedom-251.
 - 2026-12-22 | SCHEDULED Freedom 251 — YT long 479874683 (22 Dec 18:30, cover) + Reel A whitener 479874694 (22 Dec 19:30 IG+YT) + Reel B maths 479874731 (24 Dec 18:30 IG+YT).
+- 2026-12-22 | CLAIMED (OMB Hinglish long + 2 reels) — BluSmart: 1,696 taxis never bought, every amount counted in taxis; real stock footage + callouts. Script v1 + style frames sent, waiting for owner's OK.
