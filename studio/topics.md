@@ -202,3 +202,4 @@ The owner sometimes uploads videos manually, so this list alone is not enough.
 - 2026-12-22 | SCHEDULED Freedom 251 — YT long 479874683 (22 Dec 18:30, cover) + Reel A whitener 479874694 (22 Dec 19:30 IG+YT) + Reel B maths 479874731 (24 Dec 18:30 IG+YT).
 - 2026-12-22 | CLAIMED (OMB Hinglish long + 2 reels) — BluSmart: 1,696 taxis never bought, every amount counted in taxis; real stock footage + callouts. Script v1 + style frames sent, waiting for owner's OK.
 - 2026-12-22 | CLAIMED (OMB Hinglish long + 2 reels) — Prime drink: craze to 31p, direct storytelling (owner's own style), owner photos + stock footage. Script v1 sent, waiting for OK. BluSmart (script v2) parked as next topic.
+- 2026-12-23 | SCHEDULED Prime drink — YT long 481738808 (23 Dec 12:30, shatter cover v2) + Reel A 481738867 (23 Dec 18:00 IG+YT) + Reel B India 481738902 (25 Dec 18:30 IG+YT). Amrut voice, 5:31, owner photos + Mixkit footage. Code: studio/prime. Next: BluSmart (script v2).
