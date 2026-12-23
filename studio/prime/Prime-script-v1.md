@@ -78,7 +78,7 @@ UFC की official drink बन गई। Football में Arsenal, Barcelona
 
 10 नवंबर 2024। Mumbai का Jio World Drive mall। KSI, Logan Paul, और साथ में MrBeast। भीड़ इतनी हो गई कि event time से पहले बंद करना पड़ा।
 
-Fans ने प्यार बहुत दिया। लेकिन bottle का दाम था तीन सौ निन्यानवे रुपये। और उसी के बगल में दूसरी sports drink पचास रुपये के आसपास मिल रही थी।
+Fans ने प्यार बहुत दिया। लेकिन bottle का दाम था तीन सौ निन्यानवे रुपये। और उसी जैसी दूसरी sports drink पचास रुपये के आसपास मिल रही थी।
 
 YouTuber से मिलने हज़ारों लोग आ गए। पर हर हफ़्ते चार सौ रुपये की drink कितने लोग ख़रीदेंगे?
 
