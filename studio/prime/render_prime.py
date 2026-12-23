@@ -46,7 +46,7 @@ def s_fame(c,t,s):
     a=s.w('arsenal')-.3; b=s.w('दूसरे')-.3
     if t<a: vid(c,9585,t,s.t0,2,.28); ph(c,'duo',W/2,470,1180,pr(t,s.t0,.4),-2); pin(c,'KSI + LOGAN PAUL',W/2,955,pr(t,s.w('popular')-.3,.35),YEL,INK,64)
     elif t<b:
-        vid(c,4262,t,a,0,.3)
+        vid(c,43481,t,a,3,.42)
         for i,(l,tk) in enumerate((('ARSENAL','arsenal'),('BARCELONA','barcelona'),('BAYERN MUNICH','bayern'),('UFC','ufc'))): big(c,l,W/2,260+i*170,pr(t,s.w(tk)-.12,.3),140,WHITE if i<3 else YEL)
         pin(c,'SAB KE SAATH PRIME',W/2,960,pr(t,s.w('सबके')-.1,.35),YEL,INK,52)
     else: vid(c,45703,t,b,1,.42); v=10000*eio(pr(t,s.w('दस')-.4,1.1)); big(c,f'₹{int(v):,} CR',W/2,560,pr(t,s.w('दस')-.4,.3),270,YEL,SAF); pin(c,'DOOSRE HI SAAL KI SALE',W/2,740,pr(t,b,.4),WHITE,INK,54)
@@ -64,7 +64,7 @@ def s_box(c,t,s):
     a=s.w('2019')-.2; b=s.w('करोड़ों')-.5
     if t<a: vid(c,40957,t,s.t0,0,.12,'b'); big(c,'2018',W/2,900,pr(t,s.t0,.3),170); big(c,'DRAW',W/2,1020,pr(t,s.w('draw')-.1,.3),110,YEL)
     elif t<b: vid(c,40954,t,a,0,.12,'b'); big(c,'2019',W/2,900,pr(t,a,.3),170); big(c,'KSI JEET GAYA',W/2,1020,pr(t,s.w('ksi')-.1,.3),110,YEL)
-    else: vid(c,48509,t,b,1,.25); big(c,'CRORE-ON LOGON NE DEKHA',W/2,570,pr(t,b,.35),120,WHITE,BLUE)
+    else: vid(c,48509,t,b,1,.25); big(c,'KARODON LOGON NE DEKHA',W/2,570,pr(t,b,.35),120,WHITE,BLUE)
 @scene('फिर',2)
 def s_live(c,t,s):
     a=s.w('drink')-.6
@@ -75,7 +75,7 @@ def s_live(c,t,s):
 def s_fans(c,t,s):
     a=s.w('शुरू')-.2
     if t<a:
-        stage(c,t,ORG); crowd(c,t,560,1060,pr(t,s.t0+.3,1.2)); ph(c,'duo',W/2,330,820,pr(t,s.t0,.4),-2); big(c,'CRORE-ON FANS',W/2,750,pr(t,s.w('करोड़ों')-.2,.35),150,WHITE,RED); bt(c,0,210,540,560,-10,eo(pr(t,s.w('चीज़')-.4,.4))); bt(c,1,1710,540,560,10,eo(pr(t,s.w('चीज़')-.4,.4)))
+        stage(c,t,ORG); crowd(c,t,560,1060,pr(t,s.t0+.3,1.2)); ph(c,'duo',W/2,330,820,pr(t,s.t0,.4),-2); big(c,'KARODON FANS',W/2,750,pr(t,s.w('करोड़ों')-.2,.35),120,WHITE,RED); bt(c,0,210,540,560,-10,eo(pr(t,s.w('चीज़')-.4,.4))); bt(c,1,1710,540,560,10,eo(pr(t,s.w('चीज़')-.4,.4)))
     else:
         b=s.w('हर')-.2; vid(c,22998,t,a,0,.35)
         if t<b: big(c,'AD KI ZAROORAT NAHI',W/2,570,pr(t,s.w('ad')-.2,.35),140,WHITE)
@@ -103,10 +103,10 @@ def s_resale(c,t,s):
     a=s.w('दो')-.2; b=s.w('wakefield')-.3; d=s.w('सौ')-.2; e=s.w('यानी')-.1
     if t<b:
         stage(c,t,BLU)
-        if t<a: big(c,'MAAL KAM',620,560,pr(t,s.t0+.2,.35),130); big(c,'DAAM ZYADA',1300,560,pr(t,s.w('दाम')-.2,.35),130,YEL,SAF); arrow_line(c,1300,1300.1,700,0)
+        if t<a: shelf(c,t,W/2,330,1640,2,11,330,.14); big(c,'MAAL KAM',W/2,430,pr(t,s.t0,.25),170); big(c,'DAAM ZYADA',W/2,1035,pr(t,s.w('दाम')-.2,.35),130,YEL,SAF); pass
         else:
             for i,(l,su,tt,hh,col) in enumerate((('£2','DUKAAN MEIN',a,110,WHITE),('£20','ONLINE',s.w('बीस')-.25,620,YEL))):
-                k=eio(pr(t,tt,.5)); x=640+i*640; c.drawRect(skia.Rect.MakeXYWH(x-150,930-hh*k,300,hh*k),P(col)); bt(c,i,x,930-hh*k-70-(0 if i else 60),220 if i else 260,0,k); text(c,su,x,1000,'b',40,WHITE,a=k); text(c,l,x,(930-hh/2+30) if i else 895,'xb',120 if i else 80,INK,a=k)
+                k=eio(pr(t,tt,.3)); x=640+i*640; c.drawRect(skia.Rect.MakeXYWH(x-150,930-hh*k,300,hh*k),P(col)); bt(c,i,x,930-hh*k-70-(0 if i else 60),220 if i else 260,0,k); text(c,su,x,1000,'b',40,WHITE,a=k); text(c,l,x,(930-hh/2+30) if i else 895,'xb',120 if i else 80,INK,a=k)
     else:
         stage(c,t,NIG,(140,180,255)); vendor(c,540,960,820,'WAKEFIELD, UK'); bt(c,0,1420,430,560,5*math.sin(t*1.5),eo(pr(t,b+.4,.4)),YEL)
         if t<e: big(c,'£100',1420,930,pr(t,d,.3),260,WHITE)
@@ -127,9 +127,9 @@ def s_deals(c,t,s):
     a=s.w('football')-.25; b=s.w('america')-.2
     if t<a: vid(c,40967,t,s.t0,5,.25,'l'); big(c,'UFC',120,560,pr(t,s.t0,.3),330,WHITE,RED,'l'); chip(c,'OFFICIAL DRINK',125,720,pr(t,s.w('official')-.1,.3),YEL,INK,60,align='l'); bt(c,0,1560,560,820,4*math.sin(t),1)
     elif t<b:
-        vid(c,43481,t,a,0,.32)
+        vid(c,9585,t,a,6,.42)
         for i,(l,tk,q) in enumerate((('ARSENAL','arsenal',1),('BARCELONA','barcelona',3),('BAYERN MUNICH','bayern',4))): big(c,l,830,330+i*220,pr(t,s.w(tk)-.12,.3),130); bt(c,q,1640,290+i*220,200,0,eo(pr(t,s.w(tk),.3)))
-    else: vid(c,43619,t,b,0,.35); (big(c,'AMERICA',W/2,570,pr(t,b,.3),220) if t<s.w('super')-.25 else None); big(c,'SUPER BOWL',W/2,430,pr(t,s.w('super')-.2,.3),190); big(c,'AD',W/2,680,pr(t,s.w('ad')-.15,.3),260,YEL,SAF); pin(c,'KUCH SECOND = CRORE-ON RUPAYE',W/2,850,pr(t,s.w('second')-.3,.35),WHITE,INK,52)
+    else: vid(c,43619,t,b,0,.35); (big(c,'AMERICA',W/2,570,pr(t,b,.3),220) if t<s.w('super')-.25 else None); big(c,'SUPER BOWL',W/2,430,pr(t,s.w('super')-.2,.3),190); big(c,'AD',W/2,680,pr(t,s.w('ad')-.15,.3),260,YEL,SAF); pin(c,'KUCH SECOND = KARODON RUPAYE',W/2,850,pr(t,s.w('second')-.3,.35),WHITE,INK,52)
 @scene('एक')
 def s_bn(c,t,s):
     a=s.w('सोने')-.4
@@ -139,7 +139,7 @@ def s_bn(c,t,s):
 def s_race(c,t,s):
     stage(c,t,BLU); k=eio(pr(t,s.w('पीछे')-.6,1.4))
     for i,(l,tk,col) in enumerate((('GATORADE','gatorade',(255,140,30)),('POWERADE','powerade',(90,150,255)),('PRIME','prime',YEL))):
-        q=eo(pr(t,s.w(tk)-.2,.35)); y=170+i*270; c.drawPath(rrect(120,y,1680,210,20),P(BLACK,.22*q)); x=(900 if i<2 else 420)+(-60*k if i<2 else 1130*k); text(c,l,170,y+130,'xb',70,WHITE,a=q*.9,align='l')
+        q=eo(pr(t,s.t0+i*.1-.15,.25)); y=170+i*270; c.drawPath(rrect(120,y,1680,210,20),P(BLACK,.22*q)); x=(900 if i<2 else 560)+(-60*k if i<2 else 990*k); text(c,l,170,y+130,'xb',70,WHITE,a=q*.9,align='l')
         if i==2: bt(c,0,x,y+100,250,12*k,q,YEL)
         else: p=rrect(x-44,y+22,88,170,20); c.drawPath(p,P(col,q)); c.drawPath(rrect(x-26,y+4,52,24,6),P(WHITE,q))
     for q in range(8): c.drawRect(skia.Rect.MakeXYWH(1740+(q%2)*24,170+q*94,24,49),P(WHITE,.8)); c.drawRect(skia.Rect.MakeXYWH(1764-(q%2)*24,170+q*94+49,24,49),P(WHITE,.8))
@@ -149,8 +149,8 @@ def s_turn(c,t,s): black_slide(c,'YAHIN SE CHEEZEIN BADALNE LAGI.',t,s.t0,64)
 @scene('पहली')
 def s_w1(c,t,s):
     stage(c,t,GRN_); a=s.w('लोग')-.2; b=s.w('जब')-.2; chip(c,'WAJAH 1',90,95,pr(t,s.t0,.3),YEL,INK,52,align='l')
-    if t<a: shelf(c,t,W/2,370,1700,2,12,320,1,pr(t,s.w('हर')-.4,.8)); 
-    elif t<b: bt(c,0,960,520,640,0,.25+.2*math.sin(t*3),WHITE); big(c,'"MILTI NAHI THI"',W/2,900,pr(t,a+.4,.35),110); big(c,'ISLIYE CHAHIYE THI',W/2,1010,pr(t,s.w('क्योंकि')-.2,.35),74,YEL)
+    if t<a: shelf(c,t,W/2,370,1700,2,12,320,1,.35+.65*pr(t,s.t0,.9)); 
+    elif t<b: bt(c,0,960,520,640,0,.25+.2*math.sin(t*3),WHITE); big(c,'MILTI NAHI THI,',W/2,900,pr(t,a+.4,.35),110); big(c,'ISLIYE CHAHIYE THI',W/2,1010,pr(t,s.w('क्योंकि')-.2,.35),74,YEL)
     else:
         shelf(c,t,W/2,370,1700,2,12,320,1); c.drawRect(skia.Rect.MakeXYWH(0,0,W,H),P((0,30,18),.5*pr(t,s.w('line')-.5,.4)))
         for l,tk,y in (('LINE','line',480),('RESALE','resale',800)): k=pr(t,s.w(tk)-.2,.3); big(c,l,W/2,y,k,230); strike(c,W/2-520,W/2+520,y-75,pr(t,s.w(tk)+.25,.3),RED,26)
@@ -169,7 +169,7 @@ def s_w2(c,t,s):
 @scene('तीसरी')
 def s_w3(c,t,s):
     a=s.w('उस=')-.2; b=s.w('जबकि')-.2; stage(c,t,PNK); chip(c,'WAJAH 3',90,95,pr(t,s.t0,.3)*(t<a),YEL,INK,52,align='l')
-    if t<a: ph(c,'can',500,570,760,pr(t,s.w('energy')-.5,.4),-4); big(c,'ENERGY DRINK',1420,430,pr(t,s.w('energy')-.2,.3),94); big(c,'CAFFEINE',1420,620,pr(t,s.w('caffeine')-.2,.3),140,YEL,SAF); pin(c,'KAAFI ZYADA',1390,770,pr(t,s.w('काफ़ी')-.1,.3),WHITE,INK,56)
+    if t<a: ph(c,'can',500,570,760,pr(t,s.t0-.1,.3),-4); big(c,'PRIME ENERGY',1420,430,pr(t,s.w('prime')-.1,.3)*(t<s.w('energy')-.2),94); big(c,'ENERGY DRINK',1420,430,pr(t,s.w('energy')-.2,.3),94); big(c,'CAFFEINE',1420,620,pr(t,s.w('caffeine')-.2,.3),140,YEL,SAF); pin(c,'KAAFI ZYADA',1390,770,pr(t,s.w('काफ़ी')-.1,.3),WHITE,INK,56)
     elif t<b:
         c.drawPath(skia.Path.Polygon([skia.Point(180,430),skia.Point(620,210),skia.Point(1060,430)],True),P((200,60,50))); c.drawRect(skia.Rect.MakeXYWH(220,430,800,480),P((255,236,206))); text(c,'SCHOOL',620,400,'xb',70,WHITE); c.drawRect(skia.Rect.MakeXYWH(550,680,140,230),P((120,70,40)))
         for i in range(6): c.drawRect(skia.Rect.MakeXYWH(270+(i%3)*(270 if i<3 else 560/2),490 if i<3 else 720,130,110),P((90,170,230))) if not(i==4) else None
@@ -198,7 +198,7 @@ def s_bin(c,t,s):
         p=skia.Path.Polygon([skia.Point(330,640),skia.Point(1590,640),skia.Point(1490,1010),skia.Point(430,1010)],True); shadow(c,p,30,20,.5); c.drawPath(p,P((250,204,40))); text(c,'CLEARANCE',W/2,870,'xb',150,RED)
 @scene('साल')
 def s_71(c,t,s):
-    vid(c,46977,t,s.t0,3,.5); k=eio(pr(t,s.w('इकहत्तर')-.5,1.0)); pts=[(260,330),(620,300),(900,420),(1180,640),(1500,860),(1640,880)]; pa=skia.Path(); pa.moveTo(*pts[0]); L=k*5
+    vid(c,46977,t,s.t0,3,.5); k=pr(t,s.t0+.2,max(1,s.w('इकहत्तर')-s.t0-.2)); pts=[(260,330),(620,300),(900,420),(1180,640),(1500,860),(1640,880)]; pa=skia.Path(); pa.moveTo(*pts[0]); L=k*5
     for i in range(5):
         f=cl(L-i)
         if f>0: pa.lineTo(lerp(pts[i][0],pts[i+1][0],f),lerp(pts[i][1],pts[i+1][1],f))
@@ -218,7 +218,7 @@ def s_case(c,t,s):
 def s_india(c,t,s):
     a=s.w('10')-.2; b=s.w('ksi')-.2; d=s.w('भीड़')-.2; f=s.w('बंद')-.4
     if t<a: stage(c,t,ORG,(255,220,150),False); india_map(c,680,560,27,pr(t,s.t0,.8),t,(72.87,19.07),pr(t,s.w('india')-.2,.4),'MUMBAI',WHITE); big(c,'PRIME',1430,480,pr(t,s.w('prime')-.1,.3),170); big(c,'INDIA AAYI',1430,650,pr(t,s.w('india')-.1,.3),110,YEL,SAF); bt(c,0,1430,870,340,0,eo(pr(t,s.w('india'),.4)))
-    elif t<b: vid(c,31086,t,a,0,.35); cal(c,520,540,520,'NOVEMBER 2024','10',pr(t,a,.35)); big(c,'JIO WORLD DRIVE',1280,520,pr(t,s.w('jio')-.15,.3),100); big(c,'MUMBAI',1280,660,pr(t,s.w('mumbai')-.1,.3),120,YEL,SAF)
+    elif t<b: vid(c,31086,t,a,0,.35); cal(c,520,540,520,'NOVEMBER 2024','10',pr(t,a,.35)); big(c,'JIO WORLD DRIVE',1330,520,pr(t,s.w('jio')-.15,.3),88); big(c,'MUMBAI',1330,660,pr(t,s.w('mumbai')-.1,.3),120,YEL,SAF)
     elif t<d: vid(c,48509,t,b,2,.35); ph(c,'duo',W/2,450,1000,pr(t,b,.35),-2); pin(c,'KSI + LOGAN',W/2,930,pr(t,b+.2,.3)*(t<s.w('mrbeast')-.15),WHITE,INK,64); pin(c,'+ MRBEAST',W/2,930,pr(t,s.w('mrbeast')-.15,.3),YEL,INK,84)
     else: stage(c,t,VIO_); crowd(c,t,430,1060,1); big(c,'ITNI BHEED',W/2,260,pr(t,d,.3)*(t<f),150); big(c,'EVENT BAND',W/2,280,pr(t,f,.3),190,YEL,RED) if t>f else None
 @scene('fans')
@@ -242,7 +242,7 @@ def s_forbes(c,t,s):
 def s_aus(c,t,s):
     a=s.w('करोड़ों')-.2; b=s.w('bank')-.2; vid(c,42088,t,s.t0,0,.3 if t<a else .6)
     if t<a: chip(c,'JULY 2026',W/2,170,pr(t,s.t0,.3),WHITE,INK,56); big(c,'AUSTRALIA',W/2,520,pr(t,s.w('australia')-.1,.3),210); big(c,'DIWALIYA HONE KI KAGAAR PAR',W/2,700,pr(t,s.w('दिवालिया')-.2,.3),92,YEL,RED)
-    else: big(c,'UDHAAR',500,300,pr(t,a,.3),110); big(c,'CRORE-ON',500,540,pr(t,a+.2,.3),125,RED); coin_stack(c,500,960,int(13*eo(pr(t,a,.8))),110); big(c,'BANK MEIN',1400,300,pr(t,b,.3),110); big(c,'~₹50 LAKH',1400,540,pr(t,s.w('पचास')-.3,.3),125,YEL); coin_stack(c,1400,960,1 if t>b else 0,110)
+    else: big(c,'UDHAAR',500,300,pr(t,a,.3),110); big(c,'KARODON',500,540,pr(t,a+.2,.3),125,RED); coin_stack(c,500,960,int(13*eo(pr(t,a,.8))),110); big(c,'BANK MEIN',1400,300,pr(t,b,.3),110); big(c,'~₹50 LAKH',1400,540,pr(t,s.w('पचास')-.3,.3),125,YEL); coin_stack(c,1400,960,1 if t>b else 0,110)
 @scene('और',2)
 def s_logan(c,t,s):
     a=s.w('उनके')-.2; vid(c,33805,t,s.t0,2,.35); ph(c,'duo',480,540,700,pr(t,s.t0+.4,.4),-3,(0,0,.52,1)); chip(c,'SEPTEMBER 2026',1370,170,pr(t,s.t0,.3),WHITE,INK,46)
@@ -259,15 +259,15 @@ def s_q(c,t,s): black_slide(c,'PRIME SE KYA SEEKHNA CHAHIYE?',t,s.t0,70)
 @scene('famous')
 def s_les(c,t,s):
     stage(c,t,VIO_)
-    for i,(n,l,l2,tt,col) in enumerate((('1','PEHLI BAAR','FAME BECHTI HAI',s.w('पहली')-.2,CYN),('2','DOOSRI BAAR','QUALITY + SAHI DAAM',s.w('दूसरी')-.2,YEL))):
+    for i,(n,l,l2,tt,col) in enumerate((('1','PEHLI BAAR','FAME BECHTI HAI',s.t0-.1,CYN),('2','DOOSRI BAAR','QUALITY + SAHI DAAM',s.w('दूसरी')-.2,YEL))):
         k=pr(t,tt,.35); x=100+i*880; e=panel(c,x,230,840,640,k,WHITE)
-        if k>0: c.drawCircle(x+420,400,100,P(col,e)); text(c,n,x+420,445,'xb',130,INK,a=e); text(c,l,x+420,630,'xb',88,INK,a=e,maxw=780); text(c,l2,x+420,745,'xb',60,(90,60,170),a=eo(pr(t,tt+.6 if i==0 else s.w('अच्छी')-.2,.3)),maxw=780)
+        if k>0: c.drawCircle(x+420,400,100,P(col,e)); text(c,n,x+420,445,'xb',130,INK,a=e); text(c,l,x+420,630,'xb',88,INK,a=e,maxw=780); text(c,l2,x+420,745,'xb',60,(90,60,170),a=eo(pr(t,s.w('पहली') if i==0 else s.w('अच्छी')-.2,.3)),maxw=780)
 @scene('hype')
 def s_hype(c,t,s):
     stage(c,t,RED_); a=s.w('उसे')-.2; big(c,'HYPE',W/2,330,pr(t,s.t0,.3),200); big(c,'CUSTOMER LAATI HAI',W/2,460,pr(t,s.w('customer')-.2,.3),90); big(c,'PRODUCT',W/2,740,pr(t,a,.3),220,YEL,SAF); big(c,'ROK KAR RAKHTA HAI',W/2,880,pr(t,s.w('रखता')-.7,.3),90)
 @scene('आपने')
 def s_end(c,t,s):
-    a=s.w('oops')-.8
+    a=s.w('oops')-.35
     if t<a: stage(c,t,BLU); group(c,540,560,940); big(c,'AAPNE PRIME',1400,340,pr(t,s.t0,.3),110,maxw=900); big(c,'PI HAI?',1400,510,pr(t,s.w('पी')-.1,.3),170,YEL,SAF); pin(c,'KAISI LAGI? KITNE KI MILI?',1400,680,pr(t,s.w('कैसी')-.1,.3),WHITE,INK,42); pin(c,'COMMENT KARO',1400,830,pr(t,s.w('comment')-.2,.3),RED,WHITE,64)
     else: stage(c,t,RED_); [bt(c,i,240+i*360,560,760,0,.18) for i in range(5)]; big(c,'OOPS',W/2,480,pr(t,a,.35),280,WHITE,YEL); text(c,'MY BUSINESS',W/2,630,'xb',116,YEL,a=eo(pr(t,a+.2,.4)),track=6); chip(c,'SUBSCRIBE',W/2,810,pr(t,s.w('subscribe')-.3,.3),WHITE,RED,72)
 # ------------------------------------------------------------ timeline

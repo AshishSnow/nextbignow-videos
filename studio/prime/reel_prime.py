@@ -33,7 +33,7 @@ def A_(c,t):
     elif k==4: vid(c,3361,t,a,1,.05,'b'); [bt(c,i,lerp(-150,1230,((t-a)*.16+i*.25)%1),800-240*math.sin(((t-a)*.16+i*.25)%1*3.14),330,-14) for i in range(4)]; B(c,'BAHAR SE',1240,pr(t,T('बाहर',2)-.2,.3),120); B(c,'MANGAKAR BECHTE',1360,pr(t,T('मँगाकर')-.2,.3),96,YEL)
     elif k==5: vid(c,9585,t,a,2,.3); ph(c,'duo',X,830,930,pr(t,a,.4),-2); B(c,'ITNI POPULAR',420,pr(t,T('popular')-.2,.3),112); chip(c,'KSI + LOGAN PAUL',X,1270,pr(t,a+.3,.3),YEL,INK,62)
     elif k==6:
-        vid(c,4262,t,a,0,.32)
+        vid(c,43481,t,a,3,.42)
         for i,(l,tk) in enumerate((('ARSENAL','arsenal'),('BARCELONA','barcelona'),('BAYERN MUNICH','bayern'),('UFC','ufc'))): B(c,l,500+i*190,pr(t,T(tk)-.12,.3),124,WHITE if i<3 else YEL)
         chip(c,'SAB KE SAATH PRIME',X,1300,pr(t,T('सबके')-.1,.3),YEL,INK,56)
     elif k==7: vid(c,45703,t,a,1,.42); q=pr(t,T('दस',2)-.4,1.1); B(c,f'₹{int(10000*eio(q)):,}',820,pr(t,T('दस',2)-.4,.3),220,YEL,SAF); B(c,'CRORE KI SALE',990,pr(t,T('करोड़')-.2,.3),110); chip(c,'DOOSRE HI SAAL',X,560,pr(t,a,.3),WHITE,INK,60)
