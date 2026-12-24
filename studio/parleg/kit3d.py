@@ -108,9 +108,9 @@ def R(c,n,ty=800):
     def f(q):
         d,m,l=RM[n]; p=skia.Paint(); p.setShader(skia.GradientShader.MakeRadial(skia.Point(W_*.52,H_*.40),max(W_,H_)*.72,[skia.Color(*l),skia.Color(*m),skia.Color(*d)],[0,.5,1])); q.drawPaint(p)
         q.drawRect(skia.Rect.MakeXYWH(0,ty-50,W_,H_-ty+50),_fl(ty,H_,d)); p=P(l,.55 if W_==1920 else 0); p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,70)); q.drawOval(skia.Rect.MakeXYWH(W_*.2,ty+(H_-ty)*.35,W_*.6,(H_-ty)*.4),p)
-    c.drawImage(spr(('r3',n,ty,W_),W_,H_,f),0,0)
+    p=skia.Paint(); p.setShader(spr(('r3',n,ty,W_),W_,H_,f).makeShader(skia.TileMode.kClamp,skia.TileMode.kClamp,skia.SamplingOptions(skia.FilterMode.kLinear))); c.drawPaint(p)
     for i in range(8):                                         # slow 3D biscuits tumbling in the back of the set
-        x=(i*W_/5.6+Q.TM[0]*(14+i%3*7))%(W_+360)-180; y=60+(i*157)%max(200,ty-130)+22*math.sin(Q.TM[0]*.8+i*1.9); tumble(c,x,y,130+(i*37)%80,Q.TM[0]*(9+i%3*2)+i*11,.60,True)
+        x=(i*W_/5.6+Q.TM[0]*(46+i%3*26))%(W_+360)-180; y=60+(i*157)%max(200,ty-130)+34*math.sin(Q.TM[0]*1.1+i*1.9); tumble(c,x,y,130+(i*37)%80,Q.TM[0]*(15+i%3*4)+i*11,.60,True)
 def _fl(ty,H_,d):
     p=skia.Paint(); p.setShader(skia.GradientShader.MakeLinear([skia.Point(0,ty-50),skia.Point(0,H_)],[skia.Color(*d,0),skia.Color(*d,120),skia.Color(*d,190)],[0,.36,1])); return p
 def snap(c,x,y,w,t0,t):
@@ -121,3 +121,24 @@ def snap(c,x,y,w,t0,t):
     else: put(c,im('snap29'),x,y,z,z*.8)
 def sc(c,cx,base,w,read,sub='GRAM'): scale(c,cx,base,w,read,sub)
 Q.fat=fat; Q.R=R; Q.bis=bis; Q.stack=stack; Q.coin=coin; Q.pack=pack           # pk_kit's own F_/endcard use these
+
+# ---------------------------------------------------------------- life: nothing on screen is ever fully still
+EV=[]                                                          # key-word times of the running scene
+def kick(t,w=.42):
+    """0..1 bump right after each key word"""
+    b=0
+    for e in EV:
+        q=t-e
+        if 0<=q<w: b=max(b,math.sin(math.pi*(q/w)**.6))
+    return b
+def alive(fn,amp=1.0):
+    def g(c,x,y,w,*a,**kw):
+        t=Q.TM[0]; ph=x*.013+y*.021; big=min(1,w/600.); c.save(); c.translate(x,y+amp*(5+9*big)*math.sin(t*2.1+ph)); c.rotate(amp*(1.0+.8*big)*math.sin(t*1.5+ph*1.7)); z=1+.014*math.sin(t*1.8+ph)+.055*kick(t)*amp; c.scale(z,z); fn(c,0,0,w,*a,**kw); c.restore()
+    return g
+_pack0,_bis0=pack,bis
+def pack(c,x,y,w,*a,**kw): (alive(_pack0) if w>250 else _pack0)(c,x,y,w,*a,**kw)
+def bis(c,x,y,w,*a,**kw): alive(_bis0,.7)(c,x,y,w,*a,**kw)
+def sweep(c,t,t0,t1):
+    """soft studio light travelling across the set"""
+    u=((t-t0)*.33)%1.35-.18; x=u*K.W; p=skia.Paint(AntiAlias=True); p.setShader(skia.GradientShader.MakeLinear([skia.Point(x-330,0),skia.Point(x+330,160)],[skia.Color(255,255,255,0),skia.Color(255,255,255,26),skia.Color(255,255,255,0)],[0,.5,1])); c.drawRect(skia.Rect.MakeXYWH(x-420,-60,840,K.H+120),p)
+Q.bis=bis; Q.pack=pack

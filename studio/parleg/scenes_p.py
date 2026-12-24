@@ -27,7 +27,10 @@ def scene(a,n=1):
     def d(f): SCENES.append((a,n,f)); return f
     return d
 RED_=(226,28,62); BLU=(24,96,236); PNK=(236,50,140); GRN_=(12,150,92); VIO_=(110,52,214); ORG=(238,112,24); CYA=(8,150,190); NIG=(26,36,104)
-T=lambda c,s,x,y,t,a,sz,col=WHITE,al='l',mw=None: F_(c,s,x,y,pr(t,a,.28),sz,col,al,maxw=mw or (min(1560,2*min(x,W-x)-90) if al=='c' else W-x-60))
+def T(c,s,x,y,t,a,sz,col=WHITE,al='l',mw=None):
+    if COL is not None: COL.add(round(a,3))
+    F_(c,s,x,y,pr(t,a,.28),sz,col,al,maxw=mw or (min(1560,2*min(x,W-x)-90) if al=='c' else W-x-60))
+COL=None; _EV={}
 if not P2:
     @scene('घर')
     def s_hook(c,t,s):
@@ -109,7 +112,7 @@ if not P2:
     @scene('एक')
     def s_crash(c,t,s):
         R(c,'red'); b=s.w('चालीस')-.25; l=s.w('लोगों')-.2; sh=14*math.sin(t*55)*(1-pr(t,b,.5)) if t>b else 0; c.save(); c.translate(sh,0); stack(c,1110,930,10,300,1,.22); soft(c,1560,925,180,20); falltower(c,1560,930,10,300,.22,t,b)
-        F_(c,'₹4.00',1110,1045,1,84,WHITE,'c'); F_(c,'₹4.50',1560,1045,1,84,GOLD,'c'); chip(c,'BUSINESS CASE STUDY KE MUTABIK',90,110,pr(t,s.t0,.3),WHITE,INK,40,align='l'); T(c,'6 MAHINE',90,360,t,s.w('छह')-.2,130); T(c,'SALE',90,570,t,s.w('sale')-.2,130); T(c,'−40%',90,800,t,b,240,GOLD); c.restore()
+        F_(c,'₹4.00',1110,1032,1,84,WHITE,'c'); F_(c,'₹4.50',1560,1032,1,84,GOLD,'c'); chip(c,'BUSINESS CASE STUDY KE MUTABIK',90,110,pr(t,s.t0,.3),WHITE,INK,40,align='l'); T(c,'6 MAHINE',90,360,t,s.w('छह')-.2,130); T(c,'SALE',90,570,t,s.w('sale')-.2,130); T(c,'−40%',90,800,t,b,240,GOLD); c.restore()
         if t>l:
             R(c,'org')
             for i in range(9):
@@ -146,8 +149,8 @@ def s_kg(c,t,s):
     b=s.w('बस')-.2; R(c,'vio')
     if t<b:
         a1=s.w('चालीस')-.2; a2=s.w('नब्बे')-.2; T(c,'1 KILO KA',90,170,t,s.t0,100); T(c,'ASLI DAAM',90,290,t,s.w('निकालो')-.2,100)
-        stack(c,560,930,5,226,eio(pr(t,s.t0-.1,1.6)),.22,2); T(c,'1994',560,1045,t,s.w('1994')-.2,72,al='c'); T(c,'₹40',560,560,t,a1,140,al='c')
-        stack(c,1340,930,11,226,eio(pr(t,s.w('2021')-.2,2.2)),.215,2); T(c,'2021',1340,1045,t,s.w('2021')-.2,72,al='c'); T(c,'~₹90',1340,270,t,a2,150,GOLD,'c'); T(c,'2X SE ZYADA',90,410,t,s.w('दोगुने')-.2,92,GOLD) if t>s.w('दोगुने')-.2 else None
+        stack(c,560,930,5,226,eio(pr(t,s.t0-.1,1.6)),.22,2); T(c,'1994',560,1030,t,s.w('1994')-.2,72,al='c'); T(c,'₹40',560,560,t,a1,140,al='c')
+        stack(c,1340,930,11,226,eio(pr(t,s.w('2021')-.2,2.2)),.215,2); T(c,'2021',1340,1030,t,s.w('2021')-.2,72,al='c'); T(c,'~₹90',1340,270,t,a2,150,GOLD,'c'); T(c,'2X SE ZYADA',90,410,t,s.w('दोगुने')-.2,92,GOLD) if t>s.w('दोगुने')-.2 else None
     else: pack(c,W/2,430,1000,'₹5',2*math.sin(t*2)); T(c,'PACKET PAR DIKHA NAHI.',W/2,930,t,b,118,GOLD,'c')
 @scene('इसका')
 def s_shr(c,t,s): R(c,'red'); T(c,'ISKA NAAM HAI',W/2,230,t,s.t0,96,al='c'); T(c,'SHRINKFLATION',W/2,480,t,s.w('shrink')-.2,190,GOLD,'c'); pack(c,460,760,560,'₹5',0,eo(pr(t,s.t0-.1,.3)),h=190); pack(c,1440,760,560,'₹5',0,eo(pr(t,s.t0+.1,.3))*(t<s.w('माल')-.1),h=190); T(c,'DAAM WAHI',460,990,t,s.w('दाम')-.2,96,al='c'); k=eio(pr(t,s.w('माल')-.1,.5)); pack(c,1440,760,lerp(560,300,k),'₹5',0,1.0*(t>=s.w('माल')-.1),h=190); T(c,'MAAL KAM',1440,990,t,s.w('माल')-.2,96,GOLD,'c')
@@ -181,7 +184,7 @@ def s_cut3(c,t,s):
     for i,(n,tk,cut,l,hue) in enumerate((('PARLE-G','ग्यारह',.11,'−11%',(214,24,40)),('GOOD DAY CASHEW','बारह',.12,'−12%',(30,90,210)),('BOURBON','सत्रह',.17,'−17%',(110,50,30)))):
         y=265+i*245; a=s.t0+.1+i*.2; k=eio(pr(t,s.w(tk)-.2,.5)); e=eo(pr(t,a,.3)); 
         if e>0: c.drawPath(rrect(560-430,y-85,860,170,16),S(WHITE,5,.6*k)); pack(c,560-430*cut*k,y,860*(1-cut*k),'',0,e,h=170,name=n,hue=hue); T(c,l,1400,y+60,t,s.w(tk)-.2,170,GOLD,'c')
-    T(c,'DAAM? WAHI ₹10.',W/2,1030,t,d,130,al='c')
+    T(c,'DAAM? WAHI ₹10.',W/2,1022,t,d,130,al='c')
 @scene('सिर्फ़')
 def s_ind(c,t,s):
     b=s.w('maggi')-.2
@@ -229,13 +232,39 @@ CUTS=[]; _i=0
 for a,n,fn in SCENES:
     idx=find(a,_i,n); CUTS.append([WORDS[idx][1]-.2 if CUTS else 0.0,idx,fn]); _i=idx+1
 for j in range(len(CUTS)): CUTS[j].append(CUTS[j+1][0] if j+1<len(CUTS) else DURATION)
+CAM={'s_then':lambda s:[(s.t0+.9,.44,.44,1.20),(s.w('2021')-.25,.535,.44,1.14),(s.w('पचपन')+1.0,.5,.5,1.03)],
+ 's_girl':lambda s:[(s.w('nagpur')-.3,.30,.40,1.42),(s.w('sudha')-.3,.70,.40,1.42),(s.w('company')-.3,.5,.5,1.03)],
+ 's_kg':lambda s:[(s.w('चालीस')-.4,.30,.66,1.45),(s.w('2021')-.3,.5,.5,1.03)],
+ 's_cut3':lambda s:[(s.w('ग्यारह')-.8,.45,.41,1.20),(s.w('सत्रह')-.8,.47,.565,1.16),(s.w('दाम')-.25,.5,.5,1.03)],
+ 's_27':lambda s:[(s.w('दाम')-.25,.45,.45,1.12),(s.w('biscuit')-.25,.56,.45,1.12),(s.w('आधे')+.75,.5,.5,1.03)]}
+_CA={}
+def camera(j,q,t,u):
+    n=CUTS[j][2].__name__; b=lerp(1.022,1.055,eio(u)) if j%2==0 else lerp(1.055,1.022,eio(u)); st=(.5,.5,b)
+    if n in CAM:
+        if j not in _CA: _CA[j]=CAM[n](q)
+        for tk,x,y,z in _CA[j]:
+            e=eio(pr(t,tk,.55)); st=tuple(lerp(p,v,e) for p,v in zip(st,(x,y,z)))
+    return st
+NOWHIP=('s_rich','s_ind','s_cust')
+def events(j):
+    """dry-run a scene to learn its key-word times"""
+    global COL
+    if j not in _EV:
+        COL=set(); t0,idx,fn,t1=CUTS[j]; q=Sc(idx); q.t0=t0+.05 if j else -1; d=skia.Surface(64,36).getCanvas()
+        for i in range(24): pk_kit.TM[0]=t0; fn(d,t0+(t1-t0)*(i+.5)/24,q)
+        _EV[j]=sorted(x for x in COL if t0+.35<x<t1); COL=None
+    return _EV[j]
 def frame(t):
-    sf=skia.Surface(W,H); c=sf.getCanvas(); j=max(i for i,q in enumerate(CUTS) if q[0]<=t); t0,idx,fn,t1=CUTS[j]; sc=Sc(idx); sc.t0=t0+.05
-    if j==0: sc.t0=-1
-    u=cl((t-t0)/max(1,t1-t0)); c.save(); z=1+.04*eio(u); k=cl((t-t0)/.28)
-    if j and k<1: z*=lerp(1.12,1,eo(k))                       # quick settle on every cut
-    c.translate(W/2,H/2); c.scale(z,z); c.translate(-W/2,-H/2); pk_kit.TM[0]=t; kit3d.PLAIN[0]=False; fn(c,t,sc); c.restore()
-    if j and k<1: c.drawRect(skia.Rect.MakeXYWH(0,0,W,H),P(WHITE,.35*(1-k)))
+    sf=skia.Surface(W,H); c=sf.getCanvas(); j=max(i for i,q in enumerate(CUTS) if q[0]<=t); t0,idx,fn,t1=CUTS[j]; q=Sc(idx); q.t0=t0+.05
+    if j==0: q.t0=-1
+    kit3d.EV[:]=events(j); u=cl((t-t0)/max(1,t1-t0)); c.save(); k=cl((t-t0)/.28)
+    fx,fy,z=camera(j,q,t,u); z+=.014*kit3d.kick(t)
+    if j and k<1: z*=lerp(1.14,1,eo(k))
+    m=.5/z; fx=min(1-m,max(m,fx))*W+8*math.sin((t-t0)*.9+j); fy=min(1-m,max(m,fy))*H+5*math.sin((t-t0)*1.2+j*2)
+    wx=(1-eo(k))*W*.16 if j%3==1 and k<1 and fn.__name__ not in NOWHIP else 0; wy=(1-eo(k))*H*.14 if j%3==2 and k<1 and fn.__name__ not in NOWHIP else 0
+    c.translate(W/2+wx,H/2+wy); c.scale(z,z); c.translate(-fx,-fy)
+    pk_kit.TM[0]=t; kit3d.PLAIN[0]=False; fn(c,t,q); kit3d.sweep(c,t,t0,t1); c.restore()
+    if j and k<1: c.drawRect(skia.Rect.MakeXYWH(0,0,W,H),P(WHITE,.30*(1-k)))
     grain(c); brand(c); return sf.makeImageSnapshot()
 def main(a):
     m=a[1]
