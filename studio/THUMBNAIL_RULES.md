@@ -15,3 +15,6 @@
 Evidence: vidIQ study of 500 breakout videos (July 2026): 69% had a face, 56% high contrast, 89% at least one, only 5% exaggerated expressions.
 
 Tools: `pip install bpy` in a venv, `b3d.py` (biscuit, coin, light, shadow catcher), `thumb_p2.py` (words, badge, small-size sheet).
+
+## Same look inside the video (owner asked, 24 Dec 2026)
+Use the 3D cover style in the video and reels too. `parleg/t3d/props.py <name>` renders the sprites (biscuit, tumble, coin, packet, sack, scale, chai, factory, shop, people, breaking biscuit); `parleg/kit3d.py` puts them into the scenes. Text = Anton with thick dark outline; backgrounds = one strong colour with a soft floor. Build new props per topic.

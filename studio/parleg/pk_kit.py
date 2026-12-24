@@ -84,5 +84,5 @@ def tagp(c,s,x,y,w,k,col=WHITE,rot=0,fg=INK):
     if k<=0: return
     e=eo(k); h=w*.42; c.save(); c.translate(x,y); c.rotate(rot+(1-e)*14); c.scale(e,e); p=skia.Path.Polygon([skia.Point(-w*.5,0),skia.Point(-w*.36,-h/2),skia.Point(w*.5,-h/2),skia.Point(w*.5,h/2),skia.Point(-w*.36,h/2)],True); shadow(c,p,20,16,.5); c.drawPath(p,P(col)); c.drawCircle(-w*.36,0,w*.03,P(INK)); text(c,s,w*.05,h*.24,'xb',h*.68,fg,maxw=w*.72); c.restore()
 def endcard(c,t,a,ksub):
-    R(c,'red'); [bis(c,(180+i*330)%2000,250+((i*173+t*30)%700),220,i*40+t*8,.35) for i in range(8)]
+    R(c,'red'); [bis(c,(180+i*330)%2000,250+((i*173+t*30)%700),220,i*40+t*8,.85) for i in range(8)]
     F_(c,'OOPS',K.W/2,480,pr(t,a,.3),290,WHITE,'c'); F_(c,'MY BUSINESS',K.W/2,640,pr(t,a+.15,.3),120,GOLD,'c'); chip(c,'SUBSCRIBE',K.W/2,800,pr(t,ksub,.3),WHITE,RED,72)

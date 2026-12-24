@@ -4,6 +4,8 @@ from pk_kit import *
 import pk_kit
 from doc_kit import *
 from f251 import cal
+from kit3d import *
+import kit3d
 W,H=1920,1080; P2=os.environ.get('PART')=='2'; BASE=os.path.join(HERE,'p2t' if P2 else '.','work')
 WORDS=json.load(open(os.path.join(BASE,'align.json')))
 DURATION=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',os.path.join(BASE,'vo.wav')],capture_output=True,text=True).stdout)+1.2
@@ -43,8 +45,7 @@ if not P2:
     @scene('सत्ताईस')
     def s_27(c,t,s):
         R(c,'blu'); pack(c,W/2,900-0,640,'₹5',0,eo(pr(t,s.t0-.1,.3))*(t<s.w('biscuit')-.2),h=190); T(c,'27 SAAL MEIN',W/2,170,t,s.t0,110,al='c'); T(c,'DAAM',480,400,t,s.w('दाम')-.2,110,al='c'); T(c,'+₹1',480,680,t,s.w('एक')-.2,280,GOLD,'c'); b=s.w('biscuit')-.2; T(c,'BISCUIT',1400,400,t,b,110,al='c'); m=s.w('आधे')-.2; k=eio(pr(t,m,.35))
-        if t>b:
-            for d in (-1,1): c.save(); c.clipRect(skia.Rect.MakeXYWH(1400 if d>0 else 900,450,500,560) if k<=0 else skia.Rect.MakeXYWH(0,0,W,H)); c.save(); c.translate(1400+d*k*70+(d>0)*k*160,680+(d>0)*k*300); c.rotate(d*k*10+(d>0)*k*30); c.clipRect(skia.Rect.MakeXYWH(-400 if d<0 else 0,-300,400,600)); bis(c,0,0,480,0,1 if d<0 else 1-k*.8); c.restore(); c.restore()
+        if t>b: snap(c,1400,640,540,m-.05,t)
         T(c,'AADHE',1400,980,t,m,130,GOLD,'c')
     @scene('company')
     def s_hid(c,t,s):
@@ -69,6 +70,7 @@ if not P2:
         else: R(c,'blu'); factory(c,W/2,900,980,'?' if t<s.w('तो')-.1 else 'PARLE',1,t,pr(t,s.w('तो')-.1,.3) if t>s.w('तो')-.1 else 1); (T(c,'NAAM RAKHNA BHOOL GAYE',W/2,150,t,s.w('नाम')-.3,100,al='c') if t<d else T(c,'ILAAKE KA NAAM = FACTORY KA NAAM',W/2,150,t,d,82,GOLD,'c'))
     @scene('उस=')
     def s_rich(c,t,s):
+        kit3d.PLAIN[0]=t<s.w('1939')-.2
         a=s.w('1939')-.2
         if t<a: R(c,'nig'); pass
         if t<s.w('महँगा')-.25: vid(c,3361,t,s.t0,1,.1,'b'); T(c,'BISCUIT BAHAR SE AATA THA',W/2,900,t,s.w('बाहर')-.2,104,al='c'); bis(c,lerp(200,1500,pr(t,s.t0,3)),380-120*math.sin(pr(t,s.t0,3)*3.1),260,-10)
@@ -106,14 +108,12 @@ if not P2:
         else: R(c,'teal'); pack(c,W/2,370,960,'',-2); tagp(c,'₹4.00',560,820,500,pr(t,d,.25)); arrow(c,850,820,1010,820,pr(t,d+.5,.3),WHITE,20); tagp(c,'₹4.50',1360,820,560,pr(t,s.w('साढ़े')-.2,.3),GOLD,-4)
     @scene('एक')
     def s_crash(c,t,s):
-        R(c,'red'); b=s.w('चालीस')-.25; l=s.w('लोगों')-.2; sh=14*math.sin(t*55)*(1-pr(t,b,.5)) if t>b else 0; c.save(); c.translate(sh,0); stack(c,1110,930,10,300,1,.22); k=eio(pr(t,b,.6)); soft(c,1560,945,190,24)
-        for i in range(10):
-            d=cl(k*4-(9-i)) if i>5 else 0; bis(c,1560+8*math.sin(i*2.1)+d*420,846-i*66+d*d*260,300,2*math.sin(i*1.7)+d*90,1-d)
+        R(c,'red'); b=s.w('चालीस')-.25; l=s.w('लोगों')-.2; sh=14*math.sin(t*55)*(1-pr(t,b,.5)) if t>b else 0; c.save(); c.translate(sh,0); stack(c,1110,930,10,300,1,.22); soft(c,1560,925,180,20); falltower(c,1560,930,10,300,.22,t,b)
         F_(c,'₹4.00',1110,1045,1,84,WHITE,'c'); F_(c,'₹4.50',1560,1045,1,84,GOLD,'c'); chip(c,'BUSINESS CASE STUDY KE MUTABIK',90,110,pr(t,s.t0,.3),WHITE,INK,40,align='l'); T(c,'6 MAHINE',90,360,t,s.w('छह')-.2,130); T(c,'SALE',90,570,t,s.w('sale')-.2,130); T(c,'−40%',90,800,t,b,240,GOLD); c.restore()
         if t>l:
             R(c,'org')
             for i in range(9):
-                q=pr(t,l+i*.12,.7); x=200+i*190; y=lerp(-160,300+(i*131)%520,eo(q)); c.save(); c.translate(x,y); c.rotate((i*47)%50-25); z=rrect(-120,-76,240,152,8); shadow(c,z,16,12,.45); c.drawPath(z,P((255,250,236))); c.drawPath(skia.Path.Polygon([skia.Point(-120,-76),skia.Point(0,24),skia.Point(120,-76)],False),S((190,170,140),5)); c.restore()
+                q=pr(t,l-.35+i*.12,.7); x=200+i*190; y=lerp(-160,300+(i*131)%520,eo(q)); c.save(); c.translate(x,y); c.rotate((i*47)%50-25); z=rrect(-120,-76,240,152,8); shadow(c,z,16,12,.45); c.drawPath(z,P((255,250,236))); c.drawPath(skia.Path.Polygon([skia.Point(-120,-76),skia.Point(0,24),skia.Point(120,-76)],False),S((190,170,140),5)); c.restore()
             T(c,'SHIKAYAT KI CHITTHIYAN',W/2,980,t,s.w('शिकायत')-.2,110,GOLD,'c')
     @scene('पचास')
     def s_fifty(c,t,s): c.drawColor(skia.Color(10,10,16)); coin(c,W/2,430,150,'50p',pr(t,s.t0,.3),True,0); T(c,'50 PAISE KE LIYE.',W/2,820,t,s.t0+.1,130,al='c')
@@ -125,10 +125,8 @@ if not P2:
         else: vid(c,49349,t,b,3,.12,'r'); T(c,'DAAM',1120,330,t,s.w('दाम',2)-.2,130); T(c,'YAAD HAI.',1120,470,t,s.w('याद')-.1,130); T(c,'WAZAN NAHI.',1100,690,t,s.w('वज़न')-.2,92,GOLD)
 # ===================================================== PART 2
 def vendor(c,cx,base,w,lab):
-    h=w*.72; x=cx-w/2; y=base-h; p=rrect(x,y,w,h,12); shadow(c,p,26,20,.5); c.drawPath(p,P((250,240,224)))
-    for i in range(10): c.drawPath(rrect(x-16+i*(w+32)/10,y+h*.2,(w+32)/10+.5,h*.17,10),P(RED if i%2 else WHITE))
-    c.drawRect(skia.Rect.MakeXYWH(x,y,w,h*.2),P(INK)); text(c,lab,cx,y+h*.145,'xb',h*.1,YEL,maxw=w*.92); c.drawRect(skia.Rect.MakeXYWH(x+w*.05,y+h*.42,w*.62,h*.5),P((60,90,150))); c.drawRect(skia.Rect.MakeXYWH(x+w*.73,y+h*.42,w*.21,h*.58),P((120,70,40)))
-    for i in range(9): pack(c,x+w*(.16+(i%3)*.2),y+h*(.52+(i//3)*.15),w*.18,'₹5')
+    z=w*4.6/4.0; hh=z*820/1000; soft(c,cx,base,w*.52,24,.5); put(c,im('shop'),cx,base-hh*.5+w*.09,z,hh); text(c,lab,cx,base-w*.610,'xb',w*.075,YEL,maxw=w*.8)
+    for i in range(12): pack(c,cx+w*(-.345+(i%4)*.135),base-w*(.375-(i//4)*.105),w*.125,'₹5',h=w*.05)
 @scene('अब')
 def s_cost(c,t,s):
     R(c,'teal'); b=s.w('packet')-.25; d=s.w('दाम')-.2; sack(c,330,960,360,'AATA',(180,90,20)); sack(c,680,960,360,'CHEENI',(40,110,200)); arrow(c,930,900,930,560,pr(t,s.w('बढ़')-.2,.5),GOLD,30); T(c,'KHARCHA BADHA',90,190,t,s.t0,100)
@@ -236,7 +234,7 @@ def frame(t):
     if j==0: sc.t0=-1
     u=cl((t-t0)/max(1,t1-t0)); c.save(); z=1+.04*eio(u); k=cl((t-t0)/.28)
     if j and k<1: z*=lerp(1.12,1,eo(k))                       # quick settle on every cut
-    c.translate(W/2,H/2); c.scale(z,z); c.translate(-W/2,-H/2); pk_kit.TM[0]=t; fn(c,t,sc); c.restore()
+    c.translate(W/2,H/2); c.scale(z,z); c.translate(-W/2,-H/2); pk_kit.TM[0]=t; kit3d.PLAIN[0]=False; fn(c,t,sc); c.restore()
     if j and k<1: c.drawRect(skia.Rect.MakeXYWH(0,0,W,H),P(WHITE,.35*(1-k)))
     grain(c); brand(c); return sf.makeImageSnapshot()
 def main(a):
