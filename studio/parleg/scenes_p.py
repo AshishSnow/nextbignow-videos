@@ -36,12 +36,13 @@ if not P2:
         R(c,'org'); b=s.w('2021')-.2; g1=s.w('सौ')-.2; g2=s.w('पचपन')-.2; c.drawRect(skia.Rect.MakeXYWH(W/2-3,110,6,640),P(WHITE,.6))
         T(c,'1994',500,170,t,s.t0,120,al='c'); pack(c,500,370,760,'₹4',0,eo(pr(t,s.t0+.1,.3)),h=230); T(c,'100 GRAM',500,650,t,g1,120,GOLD,'c')
         T(c,'2021',1420,170,t,b,120,al='c'); k=eio(pr(t,g2-.4,.6)); pack(c,1420,370,lerp(760,430,k),'₹5',0,eo(pr(t,b,.3)),h=230); T(c,'~55 GRAM',1420,650,t,g2,120,GOLD,'c')
-        for i in range(12): bis(c,170+(i%6)*132,800+(i//6)*130,124,0,eo(pr(t,g1+i*.05,.25)))
+        T(c,'?',1420,560,t,s.t0+.5,420,GOLD,'c') if t<b else None
+        for i in range(12): bis(c,170+(i%6)*132,800+(i//6)*130,124,0,eo(pr(t,s.t0+.7+i*.16,.3)))
         for i in range(12):
             a=eo(pr(t,b+.2+i*.04,.25)); d=pr(t,g2-.3+(11-i)*.07,.4) if i>6 else 0; bis(c,1090+(i%6)*132,800+(i//6)*130+d*260,124,d*80,a*(1-d))
     @scene('सत्ताईस')
     def s_27(c,t,s):
-        R(c,'blu'); T(c,'27 SAAL MEIN',W/2,170,t,s.t0,110,al='c'); T(c,'DAAM',480,400,t,s.w('दाम')-.2,110,al='c'); T(c,'+₹1',480,680,t,s.w('एक')-.2,280,GOLD,'c'); b=s.w('biscuit')-.2; T(c,'BISCUIT',1400,400,t,b,110,al='c'); m=s.w('आधे')-.2; k=eio(pr(t,m,.35))
+        R(c,'blu'); pack(c,W/2,900-0,640,'₹5',0,eo(pr(t,s.t0-.1,.3))*(t<s.w('biscuit')-.2),h=190); T(c,'27 SAAL MEIN',W/2,170,t,s.t0,110,al='c'); T(c,'DAAM',480,400,t,s.w('दाम')-.2,110,al='c'); T(c,'+₹1',480,680,t,s.w('एक')-.2,280,GOLD,'c'); b=s.w('biscuit')-.2; T(c,'BISCUIT',1400,400,t,b,110,al='c'); m=s.w('आधे')-.2; k=eio(pr(t,m,.35))
         if t>b:
             for d in (-1,1): c.save(); c.clipRect(skia.Rect.MakeXYWH(1400 if d>0 else 900,450,500,560) if k<=0 else skia.Rect.MakeXYWH(0,0,W,H)); c.save(); c.translate(1400+d*k*70+(d>0)*k*160,680+(d>0)*k*300); c.rotate(d*k*10+(d>0)*k*30); c.clipRect(skia.Rect.MakeXYWH(-400 if d<0 else 0,-300,400,600)); bis(c,0,0,480,0,1 if d<0 else 1-k*.8); c.restore(); c.restore()
         T(c,'AADHE',1400,980,t,m,130,GOLD,'c')
@@ -69,7 +70,9 @@ if not P2:
     @scene('उस=')
     def s_rich(c,t,s):
         a=s.w('1939')-.2
-        if t<a: R(c,'nig'); soft(c,W/2,900,420,40); c.drawOval(skia.Rect.MakeXYWH(W/2-400,800,800,130),P((236,240,250))); c.drawOval(skia.Rect.MakeXYWH(W/2-300,822,600,80),P((206,212,228))); [bis(c,W/2-150+i*150,800-(i%2)*30,260,-10+i*10) for i in range(3)]; T(c,'BAHAR SE AATA THA',W/2,190,t,s.w('बाहर')-.2,100,al='c'); T(c,'MEHNGA',480,430,t,s.w('महँगा')-.2,130,GOLD,'c'); T(c,'AMEERON KE LIYE',1370,430,t,s.w('अमीर')-.2,96,GOLD,'c')
+        if t<a: R(c,'nig'); pass
+        if t<s.w('महँगा')-.25: vid(c,3361,t,s.t0,1,.1,'b'); T(c,'BISCUIT BAHAR SE AATA THA',W/2,900,t,s.w('बाहर')-.2,104,al='c'); bis(c,lerp(200,1500,pr(t,s.t0,3)),380-120*math.sin(pr(t,s.t0,3)*3.1),260,-10)
+        elif t<a: soft(c,W/2,900,420,40); c.drawOval(skia.Rect.MakeXYWH(W/2-400,800,800,130),P((236,240,250))); c.drawOval(skia.Rect.MakeXYWH(W/2-300,822,600,80),P((206,212,228))); [bis(c,W/2-150+i*150,800-(i%2)*30,260,-10+i*10) for i in range(3)];  T(c,'MEHNGA',480,430,t,s.w('महँगा')-.2,130,GOLD,'c'); T(c,'AMEERON KE LIYE',1370,430,t,s.w('अमीर')-.2,96,GOLD,'c')
         else: R(c,'yel'); T(c,'1939',90,280,t,a,230,WHITE); pack(c,1250,470,1020,'',-3,eo(pr(t,a+.4,.35)),name='GLUCO',hue=(214,24,40)); T(c,'SASTA.',200,960,t,s.w('सस्ता')-.2,150,WHITE); T(c,'SABKE LIYE.',900,960,t,s.w('सबके')-.2,150,RED)
     @scene('biscuit',3)
     def s_copy(c,t,s):
@@ -82,7 +85,7 @@ if not P2:
             if t>d: q=rrect(800,840,640,130,40); c.drawPath(q,P(GOLD)); text(c,'YE LO, KOI BHI.',1120,925,'xb',58,INK)
     @scene('तो',2)
     def s_1982(c,t,s):
-        R(c,'red'); b=s.w('बन')-.2; T(c,'1982',W/2,240,t,s.t0,190,GOLD,'c'); T(c,'PARLE GLUCO',W/2,520,t,s.w('parle')-.3,170,al='c'); strike(c,420,1500,465,pr(t,b,.3),INK,20); T(c,'PARLE-G',W/2,860,t,s.w('parle',2)-.2,290,GOLD,'c')
+        R(c,'red'); b=s.w('बन')-.2; T(c,'1982',W/2,240,t,s.t0-.1,190,GOLD,'c'); pack(c,W/2,540,900,'',2*math.sin(t*2),eo(pr(t,s.t0,.3))*(1-pr(t,s.w('parle')-.4,.2)),name='GLUCO',hue=(214,24,40)); T(c,'PARLE GLUCO',W/2,520,t,s.w('parle')-.3,170,al='c'); strike(c,420,1500,465,pr(t,b,.3),INK,20); T(c,'PARLE-G',W/2,860,t,s.w('parle',2)-.2,290,GOLD,'c')
     @scene('और')
     def s_girl(c,t,s):
         a=s.w('company')-.2; b=s.w('1960')-.2; R(c,'teal'); e=eo(pr(t,s.t0-.1,.3)); q=rrect(650,130,620,640,20); shadow(c,q,30,24,.5); c.drawPath(q,P(WHITE,e))
@@ -97,8 +100,8 @@ if not P2:
     @scene('2000')
     def s_50p(c,t,s):
         b=s.w('company')-.2; q=s.w('कितना')-.1; d=s.w('चार')-.2
-        if t<b: R(c,'org'); sack(c,560,900,560,'AATA',(180,90,20),pr(t,s.w('आटा')-.3,.3)); sack(c,1180,900,560,'CHEENI',(40,110,200),pr(t,s.w('चीनी')-.3,.3)); arrow(c,1600,860,1600,260,pr(t,s.w('महँगे')-.2,.5),GOLD,40); T(c,'MEHNGA',880,190,t,s.w('महँगे')-.2,130,GOLD,'c')
-        elif t<q: R(c,'blu'); T(c,'"THODA SA',W/2,430,t,s.w('थोड़ा')-.2,150,al='c'); T(c,'DAAM BADHA DETE HAIN"',W/2,620,t,s.w('दाम')-.2,130,GOLD,'c')
+        if t<b: R(c,'org'); T(c,'2000 KA DASHAK',W/2,520,t,s.t0-.1,140,al='c') if t<s.w('आटा')-.3 else None; sack(c,560,900,560,'AATA',(180,90,20),pr(t,s.w('आटा')-.3,.3)); sack(c,1180,900,560,'CHEENI',(40,110,200),pr(t,s.w('चीनी')-.3,.3)); arrow(c,1600,860,1600,260,pr(t,s.w('महँगे')-.2,.5),GOLD,40); T(c,'MEHNGA',880,190,t,s.w('महँगे')-.2,130,GOLD,'c')
+        elif t<q: vid(c,46977,t,b,3,.45); T(c,'"THODA SA',W/2,430,t,s.w('थोड़ा')-.2,150,al='c'); T(c,'DAAM BADHA DETE HAIN"',W/2,620,t,s.w('दाम')-.2,130,GOLD,'c')
         elif t<d: R(c,'vio'); coin(c,560,520,280,'50p',pr(t,q,.3),True); T(c,'SIRF',1330,430,t,s.w('सिर्फ़')-.2,150,al='c'); T(c,'50 PAISE',1330,620,t,s.w('पचास')-.2,180,GOLD,'c')
         else: R(c,'teal'); pack(c,W/2,370,960,'',-2); tagp(c,'₹4.00',560,820,500,pr(t,d,.25)); arrow(c,850,820,1010,820,pr(t,d+.5,.3),WHITE,20); tagp(c,'₹4.50',1360,820,560,pr(t,s.w('साढ़े')-.2,.3),GOLD,-4)
     @scene('एक')
@@ -145,11 +148,11 @@ def s_kg(c,t,s):
     b=s.w('बस')-.2; R(c,'vio')
     if t<b:
         a1=s.w('चालीस')-.2; a2=s.w('नब्बे')-.2; T(c,'1 KILO KA',90,170,t,s.t0,100); T(c,'ASLI DAAM',90,290,t,s.w('निकालो')-.2,100)
-        stack(c,560,930,5,226,eio(pr(t,s.w('1994')-.2,1.6)),.22,2); T(c,'1994',560,1045,t,s.w('1994')-.2,72,al='c'); T(c,'₹40',560,560,t,a1,140,al='c')
+        stack(c,560,930,5,226,eio(pr(t,s.t0-.1,1.6)),.22,2); T(c,'1994',560,1045,t,s.w('1994')-.2,72,al='c'); T(c,'₹40',560,560,t,a1,140,al='c')
         stack(c,1340,930,11,226,eio(pr(t,s.w('2021')-.2,2.2)),.215,2); T(c,'2021',1340,1045,t,s.w('2021')-.2,72,al='c'); T(c,'~₹90',1340,270,t,a2,150,GOLD,'c'); T(c,'2X SE ZYADA',90,410,t,s.w('दोगुने')-.2,92,GOLD) if t>s.w('दोगुने')-.2 else None
     else: pack(c,W/2,430,1000,'₹5',2*math.sin(t*2)); T(c,'PACKET PAR DIKHA NAHI.',W/2,930,t,b,118,GOLD,'c')
 @scene('इसका')
-def s_shr(c,t,s): R(c,'red'); T(c,'ISKA NAAM HAI',W/2,230,t,s.t0,96,al='c'); T(c,'SHRINKFLATION',W/2,480,t,s.w('shrink')-.2,190,GOLD,'c'); pack(c,460,760,560,'₹5',0,eo(pr(t,s.w('दाम')-.3,.3)),h=190); T(c,'DAAM WAHI',460,990,t,s.w('दाम')-.2,96,al='c'); k=eio(pr(t,s.w('माल')-.1,.5)); pack(c,1440,760,lerp(560,300,k),'₹5',0,eo(pr(t,s.w('माल')-.4,.3)),h=190); T(c,'MAAL KAM',1440,990,t,s.w('माल')-.2,96,GOLD,'c')
+def s_shr(c,t,s): R(c,'red'); T(c,'ISKA NAAM HAI',W/2,230,t,s.t0,96,al='c'); T(c,'SHRINKFLATION',W/2,480,t,s.w('shrink')-.2,190,GOLD,'c'); pack(c,460,760,560,'₹5',0,eo(pr(t,s.t0-.1,.3)),h=190); pack(c,1440,760,560,'₹5',0,eo(pr(t,s.t0+.1,.3))*(t<s.w('माल')-.1),h=190); T(c,'DAAM WAHI',460,990,t,s.w('दाम')-.2,96,al='c'); k=eio(pr(t,s.w('माल')-.1,.5)); pack(c,1440,760,lerp(560,300,k),'₹5',0,1.0*(t>=s.w('माल')-.1),h=190); T(c,'MAAL KAM',1440,990,t,s.w('माल')-.2,96,GOLD,'c')
 @scene('आप')
 def s_six(c,t,s): R(c,'blu'); coin(c,520,470,240,'₹5',pr(t,s.t0,.3)); arrow(c,830,470,1040,470,pr(t,s.w('छह')-.3,.3),WHITE,26); coin(c,1400,470,240,'₹6',pr(t,s.w('छह')-.2,.3),True); T(c,'₹6 KYUN NAHI?',W/2,960,t,s.w('क्यों')-.4,150,GOLD,'c')
 @scene('क्योंकि')
@@ -190,8 +193,8 @@ def s_ind(c,t,s):
 def s_lock(c,t,s):
     b=s.w('company')-.2
     if t<b:
-        R(c,'nig'); T(c,'2020: LOCKDOWN',W/2,170,t,s.t0,130,al='c'); g=s.w('parle')-.9
-        for i in range(21): k=pr(t,g+i*.045,.3); r=i//7; pack(c,220+(i%7)*247,960-r*130-(1-eo(k))*500,235,'₹5',0,eo(k),h=105)
+        R(c,'nig'); T(c,'2020: LOCKDOWN',W/2,170,t,s.t0,130,al='c'); g=s.t0+.4
+        for i in range(21): k=pr(t,g+i*.13,.35); r=i//7; pack(c,220+(i%7)*247,960-r*130-(1-eo(k))*500,235,'₹5',0,eo(k),h=105)
         T(c,'GHAR MEIN KYA BHARA?',W/2,430,t,s.w('क्या')-.3,110,GOLD,'c')
     else:
         R(c,'org'); [stack(c,260+i*280,960,(3,4,4,5,6,13)[i],210,eio(pr(t,b+i*.12,.8 if i<5 else 1.6)),.2) for i in range(6)]; T(c,'80+ SAAL MEIN',90,200,t,s.w('अस्सी')-.2,130); T(c,'SABSE ACHHI SALE',90,370,t,s.w('सबसे')-.2,130,GOLD); chip(c,'COMPANY NE BATAYA',95,480,pr(t,b,.3),WHITE,INK,42,align='l')
@@ -209,7 +212,9 @@ def s_shop(c,t,s):
 @scene('और')
 def s_cust(c,t,s):
     b=s.w('दस')-.2; m=s.w('बीस')-.2; z=s.w('चुपचाप')-.15
-    if t<b:
+    g=s.w('दाम')-.2
+    if t<g: vid(c,25438,t,s.t0,0,.25); T(c,'AGAR AAP GRAHAK HO',W/2,590,t,s.t0,140,al='c')
+    elif t<b:
         R(c,'teal'); pack(c,720,500,1000,'₹10',-4)
         def ins(q): text(q,'NET WEIGHT',0,-60,'b',46,INK); text(q,'? GRAM',0,60,'xb',104,RED)
         magn(c,1390,480,235,pr(t,s.w('gram')-.3,.35),ins); T(c,'DAAM KE SAATH GRAM BHI PADHO.',W/2,960,t,s.w('दाम')-.2,96,GOLD,'c')
@@ -231,7 +236,7 @@ def frame(t):
     if j==0: sc.t0=-1
     u=cl((t-t0)/max(1,t1-t0)); c.save(); z=1+.04*eio(u); k=cl((t-t0)/.28)
     if j and k<1: z*=lerp(1.12,1,eo(k))                       # quick settle on every cut
-    c.translate(W/2,H/2); c.scale(z,z); c.translate(-W/2,-H/2); fn(c,t,sc); c.restore()
+    c.translate(W/2,H/2); c.scale(z,z); c.translate(-W/2,-H/2); pk_kit.TM[0]=t; fn(c,t,sc); c.restore()
     if j and k<1: c.drawRect(skia.Rect.MakeXYWH(0,0,W,H),P(WHITE,.35*(1-k)))
     grain(c); brand(c); return sf.makeImageSnapshot()
 def main(a):

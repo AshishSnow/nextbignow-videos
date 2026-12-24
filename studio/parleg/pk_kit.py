@@ -19,6 +19,9 @@ def R(c,n,ty=800):
         for j in range(0,ty,130): q.drawLine(0,j,W_,j,S(WHITE,2,.10))
         q.drawRect(skia.Rect.MakeXYWH(0,ty,W_,H_-ty),lin(0,ty,0,H_,((196,116,56),(100,48,20)))); q.drawRect(skia.Rect.MakeXYWH(0,ty,W_,10),P((255,214,150),.75))
     c.drawImage(spr(('r',n,ty,W_),W_,H_,f),0,0)
+    for i in range(9):                              # slow drifting biscuits keep every set alive
+        x=(i*W_/6.3+TM[0]*(14+i%3*7))%(W_+300)-150; y=60+(i*157)%max(200,ty-130)+22*math.sin(TM[0]*.8+i*1.9); bis(c,x,y,110+(i*37)%70,i*40+TM[0]*(9 if i%2 else -9),.17)
+TM=[0.0]
 def bis(c,x,y,w,rot=0,a=1):
     i=spr('bis',480,330,lambda q:Y.biscuit(q,240,160,400)); z=w/400; put(c,i,x,y+5*z,480*z,330*z,rot,a)
 def pack(c,x,y,w,price='₹5',rot=0,a=1,h=None,hue=None,name=None):
