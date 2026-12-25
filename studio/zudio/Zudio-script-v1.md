@@ -42,7 +42,7 @@
 
 दूसरा, delivery। तीन सौ की T-shirt घर भेजो, फिर size ग़लत निकले तो वापस मँगाओ। कमाई गाड़ी में ही ख़त्म। इसलिए company साफ़ लिखती है, online हमारे लिए फ़ायदे का नहीं।
 
-तीसरा, ads। Zudio भारी marketing से बचता है। तुम्हारा दोस्त जो thaili लेकर घूमता है, वही उसका ad है।
+तीसरा, ads। Zudio भारी marketing से बचता है। तुम्हारा दोस्त जो थैली लेकर घूमता है, वही उसका ad है।
 
 चौथा, sale। ज़्यादातर दुकानों में हम रुकते हैं, कि sale लगेगी तब लेंगे। Zudio रुकने का मौक़ा ही नहीं देता। दाम पहले दिन से कम, तो इंतज़ार किस बात का?
 **Picture:** one giant price tag. Each time, scissors cut a strip off it (BRAND, DELIVERY, ADS, SALE) and the strip falls to the floor. What is left is a small tag. A delivery scooter goes out, comes back, coins fall off it both ways.
