@@ -213,3 +213,4 @@ The owner sometimes uploads videos manually, so this list alone is not enough.
 - 2026-12-26 | EMI reel BUILT 44 s (3D object metaphor), sent to owner; WAIT for "post". Suggested 31 Dec IG 10:00 / YT 16:00 (after Zudio reels). Copy: studio/metaphor/EMI-post.md
 - 2026-12-26 | EMI reel SCHEDULED (owner said post): IG 31 Dec 10:00 (486549367), YT 31 Dec 16:00 (486549415). PITCHED 5 next: gym no-show (top pick, January), gold ring resale, credit card minimum due, food delivery plate split, free delivery cart. Do not re-pitch popcorn/printer ink (done).
 - 2026-12-26 | CLAIMED: gold ring resale reel (owner picked). Frames + script v1 sent (studio/ring). WAIT for OK, then voice.
+- 2026-12-26 | Gold ring script v1 APPROVED 15:38; voice generated once (Amrut). WAITING for owner's mp3, then animate (studio/ring).
