@@ -1,0 +1,8 @@
+import sys; sys.argv=['x','long']; exec(open('reel_j.py').read().split("if __name__=='__main__'")[0])
+s=skia.Surface(1920,1080); c=s.getCanvas(); bg(c,'ind',0)
+c.save(); c.translate(1400,545); c.rotate(4); c.translate(-1400,-545); ck(c,1420,540,1300,.9,18,0); c.restore()
+w=1300; T(c,'3 GHANTE',1420-w*.225,540+w*.205,9,0,66,INK,al='c'); T(c,'OFFICE',1420+w*.135,540-w*.10,9,0,58,(235,236,245),al='c')
+tt(c,'e1',90,330,150,9,0,(236,234,255),mw=760); tt(c,'d2',84,535,172,9,0,GO,mw=800)
+k=1; c.save(); c.translate(90,640); c.rotate(-2); r=skia.RRect.MakeRectXY(skia.Rect.MakeWH(700,130),26,26); c.drawRRect(r.makeOffset(9,12) if hasattr(r,'makeOffset') else r,P((8,6,30),.45)); c.drawRRect(r,P(RED)); c.restore(); c.save(); c.rotate(-2,90,640); tt(c,'e3',440,728,76,9,0,(255,250,240),'c',mw=640); c.restore()
+f=F('Bold',30); st='OOPS MY BUSINESS'; q=skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(90,930,f.measureText(st)+50,58),29,29); c.drawRRect(q,P(CREAM)); c.drawString(st,115,969,f,P(PL['ind']))
+a=s.toarray()[...,:3]; a=cv2.convertScaleAbs(a,alpha=1.04,beta=0); cv2.imwrite('Job-Business-Thumbnail.jpg',cv2.resize(a,(1280,720),interpolation=cv2.INTER_AREA),[1,95]); cv2.imwrite('p.jpg',np.hstack([cv2.resize(a,(1100,619)),np.pad(cv2.resize(a,(320,180),interpolation=cv2.INTER_AREA),((0,439),(20,0),(0,0)))]))
