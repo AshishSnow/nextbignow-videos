@@ -215,3 +215,4 @@ The owner sometimes uploads videos manually, so this list alone is not enough.
 - 2026-12-26 | CLAIMED: gold ring resale reel (owner picked). Frames + script v1 sent (studio/ring). WAIT for OK, then voice.
 - 2026-12-26 | Gold ring script v1 APPROVED 15:38; voice generated once (Amrut). WAITING for owner's mp3, then animate (studio/ring).
 - 2026-12-26 | Gold ring reel BUILT 48 s, sent; WAIT for "post". Suggested Fri 1 Jan IG 10:00 / YT 16:00. Copy: studio/ring/Ring-post.md
+- 2026-12-26 | EMI reel moved to POST NOW by owner: 26 Dec 19:14 IG 486777830 + YT 486777903 (31 Dec slots removed). Gold ring reel SCHEDULED 26 Dec 22:13 IG 486778040 + YT 486778072.
