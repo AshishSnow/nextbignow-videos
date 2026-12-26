@@ -95,3 +95,56 @@ if which=='cover':
     group(tag(pt,y0=-.42),(1.30,-.9,.18),(90,5,0),1.02); group(tag(pt,y1=-.42),(1.12,-1.0,-.12),(90,17,0),1.02); scissors(15,(2.62,-1.15,-.38),(90,-83,0),1.0)
     bpy.ops.mesh.primitive_plane_add(size=60,location=(0,1.6,0),rotation=(math.pi/2,0,0)); bpy.context.object.is_shadow_catcher=True
     cam((0,-10,.0),(.25,0,.0),50); area((-4.5,-6,5),(1,0,0),1.6,900,(1,.95,.88)); area((6,-6,1),(1,0,0),4,170); area((1,-3,6),(1,0,0),2.5,260,(1,.9,.75)); render(OUT+('cover_f.png' if Q else 'cover_t.png'))
+def shopbase(shut=False):
+    wl=mat('w',(.62,.56,.48),.6); dk=mat('d',(.02,.025,.035),.4)
+    box(0,.3,1.6,4.2,1.2,3.2,wl,.03); box(0,-.33,2.62,4.0,.14,.72,mat('sg',(.80,.80,.78),.35),.05); box(0,-.2,.04,4.5,1.9,.10,mat('st',(.35,.33,.32),.8),.02)
+if which=='shut':
+    ortho(1100,900,4.7,20 if T else 40,8,1.55); shopbase(); m=mat('sh',(.42,.45,.50),.35,.7)
+    for i in range(22): box(0,-.36,.16+i*.095,3.95,.06,.088,m,.02)
+    box(0,-.42,.13,3.95,.10,.09,mat('hb',(.15,.16,.18),.4,.6),.02); render(OUT+'shut.png')
+if which=='tum':
+    for n in ('red','blue','yel'):
+        s=ortho(420,420,3.9,14); ms=tshirt(COL[n],3,520); root=bpy.data.objects.new('r',None); bpy.context.collection.objects.link(root)
+        for me in ms: o=put(me,(0,0,0),(90,0,0)); o.parent=root
+        for i in range(0,24,12 if T else 1): u=2*math.pi*i/24; root.rotation_euler=(.38*math.sin(u),.42*math.sin(u+1),.62*math.sin(u+2.2)); render(OUT+'tt_%s%02d.png'%(n,i))
+if which=='ltum':
+    s=ortho(420,420,3.3,16); obs=lipstick(); root=bpy.data.objects.new('r',None); bpy.context.collection.objects.link(root)
+    for o in obs: o.parent=root; o.location=(0,0,-1.6)
+    for i in range(0,24,12 if T else 1): u=2*math.pi*i/24; root.rotation_euler=(.25*math.sin(u),u,.3*math.sin(u+1)); render(OUT+'lt%02d.png'%i)
+if which=='ltag':
+    ortho(1500,420,6.3,20 if T else 48)
+    def lp(c,W,H): c.clear(skia.Color(255,206,20))
+    group(tag(lp,w=1.5,h=6.0),(0,0,0),(90,-90,0)); render(OUT+'ltag.png')
+if which=='case':
+    ortho(900,760,3.6,20 if T else 44,12,1.05); b=mat('b',(.02,.30,.46),.35); g=mat('g',(.75,.55,.25),.3,.8); d=mat('d',(.10,.045,.02),.5); box(0,0,.95,2.6,.85,1.75,b,.18)
+    for x in (-.75,.75): box(x,0,.95,.20,.90,1.80,d,.06); box(x,-.47,1.25,.26,.05,.18,g,.02)
+    for x in (-.32,.32): box(x,0,1.92,.10,.12,.22,d,.03)
+    box(0,0,2.05,.74,.13,.11,d,.05)
+    for x in (-1.0,1.0): bpy.ops.mesh.primitive_cylinder_add(radius=.11,depth=.6,location=(x,0,.08),rotation=(math.pi/2,0,0)); bpy.context.object.data.materials.append(mat('k',(.02,.02,.02),.5))
+    render(OUT+'case.png')
+if which=='count':
+    ortho(1400,480,5.6,20 if T else 40,14,.55); box(0,0,.5,5.2,1.3,.95,mat('w',(.42,.19,.08),.5),.05); box(0,-.02,1.02,5.4,1.5,.12,mat('t',(.70,.66,.60),.3),.05)
+    for x in (-1.7,0,1.7): box(x,-.66,.5,1.5,.06,.70,mat('p',(.55,.27,.12),.5),.04)
+    render(OUT+'count.png')
+if which=='shelf':
+    ortho(1100,1000,4.4,20 if T else 44,8,1.9); w=mat('w',(.40,.42,.46),.45,.3); r=np.random.default_rng(4); cs=[(.75,.05,.04),(.02,.25,.65),(.9,.55,.02),(.03,.42,.16),(.55,.10,.45),(.85,.80,.70),(.9,.25,.03)]
+    box(0,.35,1.9,4.0,.08,3.8,w,.02)
+    for k in range(4):
+        z=.15+k*.95; box(0,0,z,4.0,.75,.08,w,.02); x=-1.9
+        while x<1.75:
+            q=r.uniform(.24,.46); h=r.uniform(.42,.74); cm=mat('b',cs[r.integers(7)],.4)
+            if r.random()<.3: bpy.ops.mesh.primitive_cylinder_add(radius=q*.45,depth=h,vertices=48,location=(x+q/2,-.1,z+.04+h/2)); o=bpy.context.object; o.data.materials.append(cm); b=o.modifiers.new('b','BEVEL'); b.width=.02; bpy.ops.object.shade_smooth()
+            else: box(x+q/2,-.1,z+.04+h/2,q*.94,.42,h,cm,.03)
+            x+=q+.02
+    for x in (-2,2): box(x,0,1.9,.08,.8,3.85,w,.02)
+    render(OUT+'shelf.png')
+if which=='phone':
+    ortho(560,960,2.5,20 if T else 44); o=box(0,0,0,1.12,.12,2.2,mat('b',(.015,.015,.02),.2),.10); box(0,-.062,0,1.03,.01,2.10,mat('s',(.85,.86,.90),.2),.06); render(OUT+'phone.png')
+if which=='bag':
+    ortho(700,900,3.3,20 if T else 44,10,1.35); bpy.ops.mesh.primitive_cube_add(size=1,location=(0,0,.95)); o=bpy.context.object
+    for v in o.data.vertices: f=1.0 if v.co.z>0 else .90; v.co.x*=1.7*f; v.co.y*=(.42 if v.co.z>0 else .72); v.co.z*=1.9
+    b=o.modifiers.new('b','BEVEL'); b.width=.02; o.data.materials.append(mat('p',(.80,.78,.74),.6))
+    for y in (-.2,.2): bpy.ops.mesh.primitive_torus_add(major_radius=.36,minor_radius=.035,location=(0,y,1.92),rotation=(math.pi/2,0,0)); bpy.context.object.data.materials.append(mat('h',(.05,.05,.06),.6))
+    render(OUT+'bag.png')
+if which=='carton':
+    ortho(620,520,2.3,20 if T else 40,16,.42); box(0,0,.45,1.5,1.1,.9,mat('c',(.42,.23,.10),.75),.03); box(0,-.01,.45,.26,1.12,.92,mat('t',(.62,.45,.25),.35),.02); render(OUT+'carton.png')
