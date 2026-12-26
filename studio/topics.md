@@ -210,3 +210,4 @@ The owner sometimes uploads videos manually, so this list alone is not enough.
 - 2026-12-26 | IDEA (OMB reel, object-metaphor look from owner's 4 reference posts) — 3 pricing traps: 999 tag on a hook, 199/month tap dripping coins, EMI ball and chain. Style frames sent, WAIT for owner's OK, then script OK before voice. Code studio/metaphor
 - 2026-12-26 | Owner PICKED the EMI ball-and-chain metaphor only, wants premium muted textured backgrounds like the reference and the object must explain HOW it works. New frames + script v1 sent (studio/metaphor/emi.py, EMI-script-v1.md). WAIT for OK, then voice.
 - 2026-12-26 | EMI reel script v1 APPROVED 11:47; voice made (1 take, Amrut, flow HvgHc6oZ0t43UG4FbmL2). WAITING for owner to send the mp3, then animate (studio/metaphor).
+- 2026-12-26 | EMI reel BUILT 44 s (3D object metaphor), sent to owner; WAIT for "post". Suggested 31 Dec IG 10:00 / YT 16:00 (after Zudio reels). Copy: studio/metaphor/EMI-post.md

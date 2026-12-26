@@ -85,21 +85,21 @@ def road():
     mark('ball',bl); bpy.context.view_layer.update(); json.dump({k:(lambda v:(v.x*1080,(1-v.y)*1920))(wv(s,s.camera,Vector(p))) for k,p in P.items()},open(OUT+'road.json','w'))
 def props():
     """transparent sprites + empty sets"""
-    s=stage((.36,.17,.085),(0,0,2.0),12.2,14); cfg(48); go('set_t'); 
-    s=stage((.42,.13,.10),(0,0,2.0),12.2,14); cfg(48); go('set_r')
+    if 'x' not in AR: s=stage((.36,.17,.085),(0,0,2.0),12.2,14); cfg(48); go('set_t')
+    if 'x' not in AR: s=stage((.42,.13,.10),(0,0,2.0),12.2,14); cfg(48); go('set_r')
     def spr(n,w,h,fn):
         s=reset(w,h,60); s.view_settings.view_transform='AgX'; s.view_settings.look='AgX - Medium High Contrast'; d=bpy.data.cameras.new('c'); d.type='ORTHO'; d.ortho_scale=3.0; o=bpy.data.objects.new('c',d); bpy.context.collection.objects.link(o); o.location=(0,-20,3); o.rotation_euler=(Vector((0,0,0))-o.location).to_track_quat('-Z','Y').to_euler(); s.camera=o; s.world.node_tree.nodes['Background'].inputs[1].default_value=.35; area((-5,-6,7),(0,0,0),2.2,1500,(1,.92,.82)); area((6,-5,2),(0,0,0),4,260,(.85,.92,1)); fn(s); cfg(60); go(n)
     def bl(col,lines,dark):
         def f(s):
             m=ball((0,0,0),1.40,lines,Vector((0,-20,3))); nt=m.node_tree; mx=[n for n in nt.nodes if n.type=='MIX'][0]; mx.inputs[6].default_value=(*col,1); mx.inputs[7].default_value=(*dark,1); b=nt.nodes['Principled BSDF']; [nt.links.remove(l) for l in list(b.inputs['Metallic'].links)]; b.inputs['Metallic'].default_value=.05
         return f
-    spr('b_gst',900,900,bl((.80,.33,.015),(('GST',.33,.26),('₹829',.60,.34)),(.03,.02,.015))); spr('b_fee',900,900,bl((.88,.83,.72),(('BANK FEE',.33,.40),('₹235',.60,.34)),(.03,.02,.015)))
+    spr('b_gst',900,900,bl((.80,.33,.015),(('GST',.27,.23),('₹829',.60,.36)),(.03,.02,.015))); spr('b_fee',900,900,bl((.88,.83,.72),(('BANK',.215,.19),('FEE',.425,.19),('₹235',.71,.31)),(.03,.02,.015)))
     def tg(pf):
         def f(s): group(tag(pf,1.75,2.6),(0,0,0),(90,0,0),1.05)
         return f
     CR=skia.Color(244,232,208); IN=skia.Color(34,24,18); RD=skia.Color(176,24,24)
     def p1(c,W,H): c.clear(CR); ctext(c,'EMI PAR',W/2,H*.32,W*.15,IN); ctext(c,'₹61,064',W/2,H*.52,W*.34,RD,W*.84); ctext(c,'EXAMPLE',W/2,H*.74,W*.10,IN)
-    def p2(c,W,H): c.clear(CR); ctext(c,'POORA PAISA',W/2,H*.32,W*.15,IN); ctext(c,'₹ ?',W/2,H*.54,W*.42,skia.Color(24,96,52)); ctext(c,'ABHI DOON TO',W/2,H*.76,W*.10,IN)
+    def p2(c,W,H): c.clear(CR); ctext(c,'POORA PAISA',W/2,H*.32,W*.15,IN); ctext(c,'₹ ?',W/2,H*.54,W*.42,skia.Color(24,96,52)); ctext(c,'EK SAATH',W/2,H*.76,W*.10,IN)
     def p3(c,W,H): c.clear(CR); ctext(c,'CASH',W/2,H*.36,W*.26,IN); ctext(c,'DISCOUNT',W/2,H*.58,W*.21,skia.Color(24,96,52))
-    for n,p in(('t_emi',p1),('t_cash',p2),('t_disc',p3)): spr(n,900,900,tg(p))
+    for n,p in(('t_cash',p2),)+((('t_emi',p1),('t_disc',p3)) if 'x' not in AR else ()): spr(n,900,900,tg(p))
 globals()[W_]()
