@@ -336,7 +336,7 @@ def hC(c,t,u):
     bg(c,'plum',u); c.save(); cam(c,u,0,1,1.06,3); X,Y,w=540,1440,1000; spr(c,'calc',X,Y,w); a_,b_,d_=[anc('calc',k,X,Y,w) for k in 'abd']; f=F('Bold',130); s='= ??'; c.drawString(s,b_[0]-30-f.measureText(s),(a_[1]+d_[1])/2+46,f,P(GO,.6+.4*math.sin(u*8)))
     for i,k in enumerate('789÷456×123−0.%='): x,y=anc('calc','k%d'%i,X,Y,w); f=F('Bold',w*.05); c.drawString(k,x-f.measureText(k)/2,y+w*.018,f,P(CREAM if k!='=' else INK))
     c.restore(); tt(c,'c1',540,360,80,u+.4,0,LT['plum'],'c',930); tt(c,'c2',540,490,100,u+.4,0,GO,'c',930)
-CL=dict(A=(102.05,103.92,20.52,64.02,hA,'green'),B=(103.94,106.95,71.50,N1-.02,hB,'night'),C=(107.12,109.62,OFF+52.48,VEND,hC,'green'))
+CL=dict(A=(101.71,103.92,20.52,64.02,hA,'green'),B=(103.94,106.95,71.50,N1-.02,hB,'night'),C=(107.12,109.62,OFF+52.48,VEND,hC,'green'))
 if V: h0,h1,c0,c1,HF,EB=CL[MODE]; HL=h1-h0+.12; TAIL=2.0; DUR=HL+c1-c0+TAIL
 _g=[skia.Image.fromarray(np.dstack([np.full((H,W,3),v,np.uint8),a]),skia.kRGBA_8888_ColorType,skia.kUnpremul_AlphaType) for s in range(3) for v,a in [(0,np.clip(np.random.default_rng(s).normal(0,3,(H,W)),0,30).astype(np.uint8)),(255,np.clip(np.random.default_rng(s+9).normal(0,3,(H,W)),0,30).astype(np.uint8))]]
 def scene_at(t): return max(k for k,(v,_) in enumerate(SC) if t>=v)
