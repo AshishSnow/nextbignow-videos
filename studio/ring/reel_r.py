@@ -96,7 +96,7 @@ def ring2(c,f,z,cx,cy,sx,sy,t,sh):
     return m
 def s2(c,t):
     o=w(31)-.05; b=w(51)-.05; k1=w(38)-.1; k2=w(46)-.1; f=int(round(pr(t,o,.5)*15)) if t<b+.3 else int(round((1-pr(t,b+.3,.45))*15)); z=1.0; cx,cy=540,1000
-    a1=eio(pr(t,k1,.8)); a2=eio(pr(t,k2,.7)); a3=eio(pr(t,b,.6)); z=lerp(lerp(lerp(1.0,1.05,eio(pr(t,CUT[1],3))),1.07,a1),1.10,a2); z=lerp(z,1.02,a3); cx=lerp(lerp(lerp(540,600,a1),610,a2),540,a3); cy=lerp(lerp(lerp(1000,1020,a1),1050,a2),1000,a3)
+    a1=eio(pr(t,k1,.8)); a2=eio(pr(t,k2,.7)); a3=eio(pr(t,b,.6)); z=lerp(lerp(lerp(1.0,1.05,eio(pr(t,CUT[1],3))),1.07,a1),1.10,a2); z=lerp(z,1.02,a3); cx=lerp(lerp(lerp(540,600,a1),610,a2),540,a3); cy=lerp(lerp(lerp(1000,1020,a1),1005,a2),1000,a3)
     c.save(); m=ring2(c,f,z,cx,cy,lerp(540,570,a1*(1-a3)),1000,t,max(shk(t,[o,b+.72]),2*pr(t,w(26),.8)*(t<o))); c.restore(); P0=J('split'); g,mk,gs=(m(*P0[k]) for k in 'gmt'); out=b-.02
     T(c,'Baaki ₹13,000',345,t,CUT[1]+.03,80,PINK,'Light',w(26)-.08); T(c,'kahan gaye?',462,t,w(24)-.2,108,CREAM,'Bold',w(26)-.08); T(c,'Ring ko kholo,',345,t,w(26)-.05,76,PINK,'Light',w(32)-.05); T(c,'bill ki tarah.',455,t,w(28)-.2,104,CREAM,'Bold',w(32)-.05)
     T(c,'₹1 lakh mein',340,t,w(32),74,PINK,'Light',out); T(c,'sona kitna tha?',448,t,w(33),96,CREAM,'Bold',out)
@@ -108,19 +108,19 @@ def s3(c,t):
     if t<a+1.5: c.drawImage(patch('scale%02d'%f),x,y)
     c.restore(); k=pr(t,a+1.25,.25); X,Y=m(*J('scale')['w']); fo=F('Bold',29*z); s='₹86,685'; c.drawString(s,X-fo.measureText(s)/2,Y+10,fo,P((52,30,10),k))
     tagfall(c,'t_mk',330,1300,330,t,d1,-6); tagfall(c,'t_gst',750,1310,330,t,d2,6)
-    T(c,'Bechte waqt dukaandaar',340,t,CUT[2]+.03,66,DK,'Light',d1); T(c,'sirf sona tolta hai.',448,t,w(61)-.2,94,BR,'Bold',d1); T(c,'Design ka zero.',345,t,d1+.03,88,DK,'Bold'); T(c,'GST ka zero.',455,t,d2+.05,88,DK,'Bold'); pill(c,'₹0',330,1310,pr(t,w(67)-.1,.18),RED,sz=92,rot=-8); pill(c,'₹0',750,1320,pr(t,w(70)-.1,.18),RED,sz=92,rot=7)
+    T(c,'Bechte waqt dukaandaar',340,t,CUT[2]+.03,66,DK,'Light',d1); T(c,'sirf sona tolta hai.',448,t,w(61)-.2,94,BR,'Bold',d1); T(c,'Design ka zero.',345,t,d1+.03,88,DK,'Bold'); T(c,'GST ka zero.',455,t,d2+.05,88,DK,'Bold'); pill(c,'₹0',335,1352,pr(t,w(67)-.1,.18),RED,sz=80,rot=-8); pill(c,'₹0',745,1362,pr(t,w(70)-.1,.18),RED,sz=80,rot=7)
 def s4(c,t):
-    f=int((t-CUT[3])*24+4)%20; u=eio(pr(t,CUT[3],4.6)); c.save(); cam(c,lerp(1.0,1.16,u),540,lerp(960,1060,u),540,lerp(960,1010,u),t); full(c,plate('rust')); x,y=off('melt04','rust'); c.drawImage(patch('melt%02d'%f),x,y); c.restore()
+    f=int((t-CUT[3])*24+4)%20; u=eio(pr(t,CUT[3],4.6)); c.save(); cam(c,lerp(1.0,1.09,u),540,lerp(960,1040,u),540,lerp(960,1010,u),t); full(c,plate('rust')); x,y=off('melt04','rust'); c.drawImage(patch('melt%02d'%f),x,y); c.restore()
     T(c,'Pighlane ke naam par',350,t,CUT[3]+.03,72,SAND,'Light'); T(c,'2% se 5% aur cut.',462,t,w(78)-.2,100,G2); T(c,'Kai dukaanein kaatti hain, sab nahi.',1462,t,w(82)-.1,38,SAND,'Medium')
 def s5(c,t):
     a=w(91)-.25; f=int((t-a)*30); u=eio(pr(t,CUT[4],4.4)); c.save(); m=cam(c,lerp(1.02,1.08,u),540,1050,540,1050,t,shk(t,[a+8/30,a+17/30],8)); full(c,plate('navy1' if f>=26 else 'navy0'))
     if 0<=f<26: x,y=off('stack25','navy1'); c.drawImage(patch('stack%02d'%f),x,y)
     K=J('stacks'); q=eo(pr(t,CUT[4]+.35,.6)); ly=K['L'][1]-14; st=skia.Paint(AntiAlias=True,Color=skia.Color(255,240,210,230),Style=skia.Paint.kStroke_Style,StrokeWidth=4); st.setPathEffect(skia.DashPathEffect.Make([18,12],t*30)); c.drawLine(150,ly,lerp(150,930,q),ly,st); c.restore(); L=m(*K['bL']); R=m(*K['bR']); d=pr(t,a+.2,.6); v=int(lerp(86685,100000,d))
-    for X,h,s,co in((L[0]-20,L[1]+95,'₹1,00,000',CREAM),(R[0]+20,R[1]+95,'₹{:,}'.format(v),G2)):
+    for X,h,s,co in((L[0]-20,L[1]+82,'₹1,00,000',CREAM),(R[0]+20,R[1]+82,('₹1,00,000' if v>=100000 else '₹{:,}'.format(v)),G2)):
         k=eo(pr(t,CUT[4]+.15,.3)); f1=F('Bold',58); f2=F('Medium',36); s2='Tumne diya' if X<540 else ('Aaj milta hai' if d<=0 else 'Ab milega'); c.drawString(s,X-f1.measureText(s)/2,h+52,f1,P(co,k)); c.drawString(s2,X-f2.measureText(s2)/2,h,f2,P(ICE,k))
     b=w(93)-.1; T(c,'Sona kareeb',345,t,CUT[4]+.05,76,ICE,'Light',b); T(c,'15% mehnga hoga,',455,t,w(89)-.2,100,G2,'Bold',b); T(c,'tab jaake tum',345,t,b+.02,76,ICE,'Light'); T(c,'barabar par aaoge.',455,t,w(96)-.25,96,CREAM); tp=m(*K['R2']); pill(c,'+15%',tp[0]+20,tp[1]-95,pr(t,a+.62,.2),(24,112,66),CREAM,62,-4)
 def s6(c,t):
-    q1=w(107)-.40; q2=w(111)-.35; u=eio(pr(t,CUT[5],7)); c.save(); cam(c,lerp(1.02,1.08,u),540,1000,540,1000,t,shk(t,[q1+.3,q2+.3])); full(c,plate('green')); x,y=off('spin00','green'); c.drawImage(patch(spinp(t)),x,y); tagfall(c,'t_q1',300,1130,560,t,q1,-6); tagfall(c,'t_q2',740,1190,580,t,q2,5); c.restore()
+    q1=w(107)-.40; q2=w(111)-.35; u=eio(pr(t,CUT[5],7)); c.save(); cam(c,lerp(1.02,1.08,u),540,1000,540,1000,t,shk(t,[q1+.3,q2+.3])); full(c,plate('green')); x,y=off('spin00','green'); c.drawImage(patch(spinp(t)),x,y); tagfall(c,'t_q1',300,1130,560,t,q1,-6); tagfall(c,'t_q2',740,1150,570,t,q2,5); c.restore()
     T(c,'Agli ring se pehle',350,t,CUT[5]+.03,72,MINT,'Light'); T(c,'2 sawaal poochho.',462,t,w(104)-.2,98)
 def s7(c,t):
     v=.5-.5*math.cos((t-CUT[6])*3.2); f=int(round(4+11*v)); u=eio(pr(t,CUT[6],2.2)); c.save(); m=cam(c,lerp(1.02,1.15,u),lerp(540,640,u),lerp(1000,960,u),lerp(540,590,u),lerp(1000,965,u),t); full(c,plate('plum0')); x,y=off('split00','plum0'); c.drawImage(patch('split%02d'%f),x,y); c.restore()
