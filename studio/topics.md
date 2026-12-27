@@ -225,3 +225,4 @@ The owner sometimes uploads videos manually, so this list alone is not enough.
 - 2026-12-27 | Gym script v1 APPROVED 13:08; voice made once (Amrut, flow btLY16w5L8PT5m00V5Ee, 1 part; last line = clip 2 hook, cut it from the long video). WAIT for the mp3, then build (studio/gym).
 - 27 Dec 2026: OMB gym video BUILT (full 2:10 + 2 clips + thumbnail, new textured sets look). Sent to owner, waiting for "post". Files: studio/gym.
 - 2026-12-27 | Gym video SCHEDULED (owner said post): clip 1 IG 1 Jan 10:00 (487950183); full YT 1 Jan 16:00 + thumbnail (487950301); clip 1 Short 1 Jan 19:00 (487950327); clip 2 IG 2 Jan 10:00 (487950362) + YT 2 Jan 16:00 (487950403). Host branches omb-gym-*.
+- 2026-12-27 | Owner: make live now. Gym full YT (487954556) + clip 1 IG (487954611) moved to 27 Dec 15:26, clip 1 Short (487954650) 15:27. Clip 2 stays 2 Jan.
