@@ -110,7 +110,7 @@ def bed():
     from mathutils import noise
     for y in gy:
         for x in gx:
-            bd=.92*math.exp(-(abs(y-1.6)/.62)**2.6)*min(1,max(0,(x+1.2)/1.2))**.5; z=1.29+bd+.11*noise.noise((x*1.1,y*1.7,0))+.05*noise.noise((x*3,y*3.4,2)); e=max(0,abs(y-1.6)-1.62); z-=e*3.1; V.append((x,y,z))
+            bd=.92*math.exp(-(abs(y-1.6)/.62)**2.6)*min(1,max(0,(x+1.2)/1.2))**.5; z=1.36+bd+.11*noise.noise((x*1.1,y*1.7,0))+.05*noise.noise((x*3,y*3.4,2)); e=max(0,abs(y-1.6)-1.62); z-=e*3.1; V.append((x,y,z))
     for i in range(n-1):
         for j in range(n-1): a=i*n+j; F.append((a,a+1,a+n+1,a+n))
     me=bpy.data.meshes.new('blk'); me.from_pydata(V,[],F); me.materials.append(bl); o=put(me,(0,0,0)); q=o.modifiers.new('so','SOLIDIFY'); q.thickness=.10; q=o.modifiers.new('ss','SUBSURF'); q.levels=q.render_levels=2; o.select_set(True); bpy.context.view_layer.objects.active=o; bpy.ops.object.shade_smooth()
@@ -159,4 +159,4 @@ def f3():
     for o in ob: o.parent=r
     W=None; bpy.context.view_layer.update(); mk('l',r.matrix_world@Vector((-2.8,0,.9))); mk('r',r.matrix_world@Vector((3.1,0,1.6)))
     rack(-5.0,2.7); rack(5.4,2.7); m=castiron(); dumbbell(-3.3,-2.1,.33,24,1.7,m,st); out('f3')
-globals()[W0]()
+if W0 in globals() and __name__=='__main__' and W0!='none': globals()[W0]()
