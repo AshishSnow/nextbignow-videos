@@ -90,6 +90,8 @@ def gully():
     lib_people('ch',X+1.75,Y+.75,2.25,.62); [lib_people(f'g{i}',x,y,1.8) for i,(x,y) in enumerate(((.7,6.3),(-.75,6.1),(-2.1,6.4),(-3.5,6.15),(-4.9,6.45),(-6.3,6.2),(-7.8,6.5),(-9.3,6.1),(-10.8,6.5)))]
     lamp(-8.4,4.6,4.3,'m'); bulbs((-13,8.5,6.6),(1.4,7.2,5.6),13,1.0,0); bulbs((1.4,7.2,5.6),(13,8.0,6.6),10,.5,1)
     [bundle(x,y,0,a,.42,i) for i,(x,y,a) in enumerate(((-3.0,3.6,20),(-2.3,3.2,-14),(3.0,3.4,28)))]; return (0,-12.5,3.5),(0,8,3.35),33
+def gullyk():
+    global loafs; loafs=lambda *a,**k:None; return gully()
 def gab(x,y,w,h,m,seed,shop=False):
     r=np.random.default_rng(seed); box(x,y+3,h/2,w,6,h,m); st=3
     for i in range(st): a=w*(1-(i+1)*.27); box(x,y+.3,h+.45+i*.85,a,.6,.9,m); box(x,y+.28,h+.92+i*.85,a+.2,.75,.12,WH)
