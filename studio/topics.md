@@ -242,3 +242,4 @@ The owner sometimes uploads videos manually, so this list alone is not enough.
 - 28 Dec 18:43: owner said 'Post' for the watercolour Zudio clips. Scheduled: clip 1 IG 29 Dec 10:00 (489965030) + YT 16:00 (489965078); clip 2 IG 30 Dec 10:00 (489965207) + YT 16:00 (489965266). Old 3D clip files replaced.
 - 28 Dec 19:10: next topic = 'सरकार note छापकर सबको अमीर क्यों नहीं बना देती?' (studio/note-ink, watercolour, 16:9, ~4 min). Script + style frame sent, waiting for OK before voice.
 - 28 Dec 20:45: owner wants more attractive thumbnails. New thumbnail system (studio/note-ink/thumb_n.py): ray background, big shocked face, one object idea, 2-3 thick outlined words. A/B sent for the note video.
+- 28 Dec 21:05: owner said No to ray thumbnails A/B; refs = clean cartoon story scenes (round characters, thick ink, cash walls, big white + yellow text). New: studio/note-ink/thumb_c.py (Note-Thumbnail-C). Waiting for OK.
