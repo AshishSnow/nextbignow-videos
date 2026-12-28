@@ -18,26 +18,31 @@ def ambient(out,o,b0,amb=(.50,.47,.80),warm=(1.55,1.02,.52),R=2.6,boost=1.,sky=(
 def moths(c,t,pts,n=34,seed=2):
     r=np.random.default_rng(seed)
     for i in range(n): x,y=pts[i%len(pts)]; a=r.uniform(0,6.28); q=r.uniform(20,230); u=t*.25+r.random(); c.drawCircle(x+q*math.cos(a+u*.7),y+q*.7*math.sin(a+u),r.uniform(1.4,3.4),skia.Paint(AntiAlias=True,Color=skia.Color(255,226,150,int(r.uniform(70,190))),MaskFilter=BL(1.2)))
+def place_(c,s):
+    f=F('Bold',42); w=f.measureText(s)+52; c.save(); c.translate(W-84-w,78); c.rotate(1.4); r=skia.Rect.MakeXYWH(0,0,w,72); c.drawRect(r.makeOffset(6,8),P((18,12,28),.7)); c.drawRect(r,P((255,216,40))); p=P((24,12,36)); p.setStyle(skia.Paint.kStroke_Style); p.setStrokeWidth(5); c.drawRect(r,p); c.drawString(s,26,51,f,P((24,12,36))); c.restore()
 def fin(out,o,t,title,cap,tag=None,n=34):
     im=cv2.resize(out,(W,H),interpolation=cv2.INTER_AREA); im=cv2.multiply(im,EDG,scale=1/255); im=cv2.blendLinear(im,WHT,EM,EM1); im=cv2.multiply(im,PAP,scale=1/255); a,s,c=sk(im); moths(c,t,[(v[0][0]/K,v[0][1]/K) for k,v in o.j.items() if k[:2]=='L_' and k[2]!='b'],n)
-    title and title(c); tag and label(c,tag,9,0)
-    f=F('Medium',36); w=f.measureText(cap)+50; c.drawRoundRect(skia.Rect.MakeXYWH(960-w/2,968,w,64),12,12,P((34,24,44),.88)); c.drawString(cap,960-w/2+25,1013,f,P((255,246,220))); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(63,59,F('Bold',22).measureText('OOPS MY BUSINESS')+44,48),24,24),P(CRM)); brand(c); s.flushAndSubmit(); return a
+    title and title(c); tag and place_(c,tag)
+    f=F('Bold',46); S=cap.split('|'); w=sum(f.measureText(q) for q in S); r=skia.Rect.MakeXYWH(960-w/2-34,944,w+68,84); c.drawRoundRect(r,16,16,P((18,12,28))); x=960-w/2
+    for q_,q in enumerate(S): c.drawString(q,x,1002,f,P((255,216,60) if q_%2 else (255,255,255))); x+=f.measureText(q)
+    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(63,59,F('Bold',22).measureText('OOPS MY BUSINESS')+44,48),24,24),P(CRM)); brand(c); s.flushAndSubmit(); return a
 def a_mark(c,w,h,arg):
     fillp(c,poly((5,h*.16),(w*.5,5),(w-5,h*.14),(w-5,h*.88),(w*.5,h-h*.12),(5,h-5)),(160,206,140),4,True,.05); c.drawCircle(w*.5,h*.45,h*.27,P((240,246,214))); txt(c,'M',w*.5,h*.59,h*.38,(40,96,56))
 ART['mark']=a_mark
 def notesfly(out,L,k='note'):
     for x,y,r,s in L: put(out,art(k,150,84),x,y,r,s)
 def title2(c):
-    for dx,dy,k in((0,0,0),(4,6,0),(0,0,1)): (tt(c,'na',760+dx,140+dy,62,(255,244,214) if k else (30,16,44)),tt(c,'nb',760+dx,256+dy,100,(255,212,54) if k else (30,16,44)))
+    R_=[(9*math.cos(q),9*math.sin(q),0) for q in np.arange(0,6.28,.39)]
+    for dx,dy,k in R_+[(6,14,0),(0,0,1)]: (tt(c,'na',800+dx,148+dy,84,(255,255,255) if k else (24,12,36)),tt(c,'nb',800+dx,284+dy,122,(255,216,40) if k else (24,12,36)))
 def gully(t):
-    o=lay('gully'); out=base('gully',t); b0=out.copy(); onq(out,o,'b',540,250,(('1 BREAD',84,98,INK,'Bold'),('₹1,000',130,216,(206,40,30),'Bold'))); onq(out,o,'s',1000,190,(('CHACHA BREAD WALE',104,132,(168,40,30),'Bold'),)); b1=out.copy()
+    o=lay('gully'); out=base('gully',t); b0=out.copy(); b1=out.copy()
     bust(out,o,'ch',3,0,-.6,None,t,1.02)
     for i,(k,ps_,it) in enumerate(((6,'hold',None),(1,'up',None),(3,'up',None),(5,'hold',None),(2,'up',None),(4,'stand',None),(0,'hold',None),(1,'stand',None),(2,'stand',None))): man(out,o,f'g{i}',k,0,1,False,ps_,it)
     notesfly(out,[(o.j[k][0][0]+(o.j[k][0][1]-o.j[k][1][1])*.24,o.j[k][0][1]-(o.j[k][0][1]-o.j[k][1][1])*.66,-12,.36) for k in('g0','g3','g6')]); r=np.random.default_rng(5); notesfly(out,[(o.j[f'g{i%6}'][1][0]+r.uniform(-60,70),o.j[f'g{i%6}'][1][1]-r.uniform(20,190),r.uniform(-50,50),r.uniform(.34,.52)) for i in range(11)])
-    out=ambient(out,o,b0,t=t); return fin(out,o,t,title2,'Note das guna ho gaye. Bread wahi das.')
+    out=ambient(out,o,b0,t=t); onq(out,o,'s',1000,190,(('CHACHA BREAD WALE',116,136,(96,8,20),'Bold','c',.97),)); onq(out,o,'b',540,250,(('1 BREAD',96,102,(40,14,24),'Bold'),('₹1,000',148,226,(176,8,20),'Bold'))); return fin(out,o,t,title2,'Note das guna ho gaye. |Bread wahi das.')
 def berlin(t):
-    o=lay('berlin'); out=base('berlin',t); b0=out.copy(); onq(out,o,'s',900,120,(('BÄCKEREI',92,92,(150,40,30),'Bold'),)); man(out,o,'w1',4,.2,-1,False,'walk'); man(out,o,'w2',2,.6,1,False,'walk'); man(out,o,'w3',5,0,1,False,'stand'); man(out,o,'ow',0,0,1,False,'up'); man(out,o,'th',2,.2,1,False,'push')
+    o=lay('berlin'); out=base('berlin',t); b0=out.copy(); man(out,o,'w1',4,.2,-1,False,'walk'); man(out,o,'w2',2,.6,1,False,'walk'); man(out,o,'w3',5,0,1,False,'stand'); man(out,o,'ow',0,0,1,False,'up'); man(out,o,'th',2,.2,1,False,'push')
     r=np.random.default_rng(3); x,y,_=o.j['th'][1]; notesfly(out,[(x-330+i*36+r.uniform(-20,20),y+20-75*math.sin(math.pi*(i+.5)/9)+r.uniform(-25,25),r.uniform(-60,60),r.uniform(.36,.6)) for i in range(9)],'mark')
-    out=ambient(out,o,b0,amb=(.50,.50,.80),t=t); return fin(out,o,t,None,'Chor saare note chhod gaya, aur thela le gaya!','Germany, 1923')
+    out=ambient(out,o,b0,amb=(.50,.50,.80),t=t); onq(out,o,'s',900,190,(('BÄCKEREI',138,144,(96,8,20),'Bold'),)); return fin(out,o,t,None,'Chor saare note chhod gaya, |aur thela le gaya!','Germany, 1923')
 if __name__=='__main__':
     for n,f in(('A',gully),('B',berlin)): cv2.imwrite(f'Note-Style-Night-{n}.jpg',cv2.cvtColor(f(0.),cv2.COLOR_RGBA2BGR),[1,95])
