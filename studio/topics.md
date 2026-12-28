@@ -236,3 +236,4 @@ The owner sometimes uploads videos manually, so this list alone is not enough.
 - 2026-12-28 | IndiGo 3D video BUILT: full 4:33 + 6 clips + thumbnail, sent to owner, waiting for "post". Suggested: full + clip 1 on 31 Dec, clips 2-6 on 7-11 Jan. Watercolour version waits for style OK.
 - 28 Dec: IndiGo WATERCOLOUR version BUILT (4:34, studio/indigo-ink, film.py + scenes_ink.py). Waiting for post. Only one of 3D / watercolour full video should go out, same script.
 - 28 Dec 12:20: owner approved IndiGo WATERCOLOUR ('Post this new style we will follow this'). Full video scheduled YouTube Thu 31 Dec 16:00 IST. DEFAULT STYLE FROM NOW: hand-drawn ink + watercolour storybook (studio/indigo-ink: sets.py, paint.py, people.py, film.py). 3D IndiGo full video not to be posted.
+- 28 Dec 13:52: owner said 'Post video now': IndiGo watercolour moved from 31 Dec to 28 Dec 13:56 IST (YouTube). 31 Dec is free again.
