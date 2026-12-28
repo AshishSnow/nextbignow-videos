@@ -1,0 +1,12 @@
+import subprocess,cv2,numpy as np
+N='fonts/node_modules/@fontsource/poppins/files/poppins-'; fs=''.join(f"@font-face{{font-family:P;src:url({N}{s}-{w}-normal.woff2);unicode-range:{u};font-weight:{w}}}\n" for w in(300,400,700) for s,u in(('devanagari','U+0900-097F,U+200C-200D,U+25CC'),('latin','U+0000-00FF,U+2000-206F,U+20B9')))
+for i in(1,2,3):
+    a=cv2.imread(f'q/f{i}.png')[:,:,:3].astype(np.float32); m=a.mean(2,keepdims=True); a=np.clip(m+(a-m)*1.26,0,255); a=np.clip(255*(a/255)**1.06*1.05,0,255); b=cv2.GaussianBlur(np.clip(a-180,0,255),(0,0),24); a=np.clip(a+b*.6,0,255); y,x=np.mgrid[0:1080,0:1920]; v=1-.28*np.clip((((x-960)/1150)**2+((y-540)/760)**2)-.35,0,1); a*=v[...,None]; a+=np.random.default_rng(i).normal(0,2.2,(1080,1920,1)); cv2.imwrite(f'q/g{i}.png',np.clip(a,0,255))
+CR='#fff3dc'; GO='#ffd05a'
+def fr(i,x,y,h1,h2,extra='',s1=74,s2=100,al='left',bx=70): 
+    t='transform:translateX(-50%);' if al=='center' else ''
+    return f"<div class=f style='background:url(q/g{i}.png)'><div class=h style='left:{x}px;top:{y}px;text-align:{al};{t}'><div style='font-size:{s1}px;font-weight:300'>{h1}</div><div style='font-size:{s2}px;font-weight:700;color:{GO}'>{h2}</div></div>{extra}<div class=b style='left:{bx}px'>OOPS MY BUSINESS</div></div>"
+h=fr(1,960,26,'IndiGo अपने ही plane','बेच क्यों देता है?',al='center',s1=70,s2=96)+fr(2,960,24,'Seedhi nahi,','ramp kyun?',al='center',s1=58,s2=84)+fr(3,960,64,'Same flight, same seat','daam double kyun?','<div class=e>Example fare</div>',al='center',s1=62,s2=88)
+open('f.html','w').write(f"<!DOCTYPE html><meta charset=utf-8><style>{fs}body{{margin:0;width:1920px;font-family:P;color:{CR}}}.f{{position:relative;width:1920px;height:1080px;overflow:hidden}}.h{{position:absolute;line-height:1.26;white-space:nowrap;text-shadow:0 3px 26px rgba(0,0,0,.6)}}.l{{position:absolute;font-size:38px;line-height:1.25;text-shadow:0 2px 18px rgba(0,0,0,.6)}}.l b{{font-size:80px;color:{GO}}}.b{{position:absolute;bottom:44px;font-weight:700;font-size:25px;border-radius:26px;padding:7px 24px;background:{CR};color:#2a1408}}.e{{position:absolute;left:400px;bottom:54px;font-size:28px}}</style>{h}")
+subprocess.run(['google-chrome','--headless=new','--no-sandbox','--allow-file-access-from-files','--hide-scrollbars','--window-size=1920,3240','--virtual-time-budget=4000','--screenshot=/tmp/f.png','file:///home/claude/studio/projects/plane/f.html'],capture_output=True)
+a=cv2.imread('/tmp/f.png'); cv2.imwrite('IndiGo-Style-Frames.jpg',a,[1,93]); cv2.imwrite('p.jpg',cv2.resize(a,(1100,1856),interpolation=cv2.INTER_AREA))
