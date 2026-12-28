@@ -285,7 +285,7 @@ def hand_(c,x,y,s,r,col,sk_=(236,176,126)): G(c,x,y,s,r); TW.limb([(-620,60),(-2
 def c16(t,d):
     h=hold(t); bt=h>.55; no=h>1.05
     im=fig(BV('gm',700,1.3,620,7),lambda c:P1('raju',594,1980+(16*math.sin(h*40) if .55<h<.95 else 0),1.12,h,eyes='dot' if not bt else 'big',look=(0,.3) if not no else (0,0),brow=.2 if not bt else -.8,mouth='open' if not bt else 'sad' if no else 'grin',hands=((-120,lerp(1000,760,eo(h/.45))),(120,lerp(1000,760,eo(h/.45)))) if not no else ((-300,980),(300,960)),legs=False,blink=.55<h<.95,tilt=-6*no),K_(t),'noon',(300,300),1600)
-    def o(c): y=lerp(1560,1290,eo(t/.45)) if not no else 1330; token(c,594+(300 if no else 0),y+(60 if no else 0),.92,.35 if no else 0); .55<t<1.1 and big(c,'KATTT!',594,680,190,WH3,20,pop(t,.56,.15),8); t>1.3 and big(c,'TOKEN KHAOGE?',594,640,126,YEL,17,pop(t,1.3),-3)
+    def o(c): y=lerp(1560,1290,eo(t/.45)) if not no else 1330; token(c,594+(300 if no else 0),y+(60 if no else 0),.92,.35 if no else 0); .55<t<1.1 and big(c,'KATTT!',594,680,190,WH3,20,pop(t,.56,.15),8); t>1.3 and big(c,'TOKEN KHAOGE?',594,640,102,YEL,17,pop(t,1.3),-3)
     return post(im,o),C5+(1.02+.03*t,)
 def cT(t,d):
     h=hold(t); im=chv(BV('gm',1400,1.,594,0,('1 BREAD','₹1 LAKH')),h,1400,1.,'O',-.6); x=lerp(230,330,h/d); im=shadow(im,[(x+160,1722,460)])
