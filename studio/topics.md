@@ -234,3 +234,4 @@ The owner sometimes uploads videos manually, so this list alone is not enough.
 - 2026-12-28 | IndiGo script v1 APPROVED 07:22; voice made (Amrut, eleven_v4, flow uyESPNZ6b3s6WjD4AU47, 2 parts, 1 take each). Waiting for owner's mp3s, then build.
 - 2026-12-28 | Owner: after the IndiGo 3D video, make the SAME video in ink + watercolour storybook style (Blender flat passes -> painted in numpy/OpenCV). Script table + style frame sent, WAIT for OK. Code: studio/indigo-ink.
 - 2026-12-28 | IndiGo 3D video BUILT: full 4:33 + 6 clips + thumbnail, sent to owner, waiting for "post". Suggested: full + clip 1 on 31 Dec, clips 2-6 on 7-11 Jan. Watercolour version waits for style OK.
+- 28 Dec: IndiGo WATERCOLOUR version BUILT (4:34, studio/indigo-ink, film.py + scenes_ink.py). Waiting for post. Only one of 3D / watercolour full video should go out, same script.
