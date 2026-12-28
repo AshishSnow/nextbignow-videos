@@ -52,4 +52,67 @@ def loaf():
             for t,(x,y,_) in zip(np.linspace(0,1,9),P_): x2=x+sgn*.17*math.sin(math.pi*t); r=(1-abs(x2/2.5)**3.2)**.5; c_=min(.999,abs(y)/(1.15*r)); W_.append((x2,y-.02,1.0+1.05*r*math.sqrt(1-c_*c_)+.05))
         mesh(W_,[(i,i+1,i+10,i+9) for i in range(8)],BR2)
     return (0,-9,4.2),(0,0,.95),52
+
+EMW=mat('emw',(255,226,140)); EMB=mat('emb',(255,240,190)); DW=mat('dw',(120,74,52)); IW=mat('iw',(206,132,78))
+C1=mat('c1',(238,122,96)); C2=mat('c2',(250,190,84)); C3=mat('c3',(96,176,190)); C4=mat('c4',(170,120,196)); C5=mat('c5',(232,214,176)); PV=mat('pv',(176,150,140)); PV2=mat('pv2',(140,116,116)); RF=mat('rf',(168,74,58))
+def em(o,k=4000): o.pass_index=k; return o
+def LT(n,x,y,z): P['L_'+n]=[(x,y,z)]
+def loafs(x,y,z,s=.3,rz=0):
+    def f():
+        V=[];n=14;m=12
+        for i in range(n+1):
+            u=-1+2*i/n; r=max(.02,(1-abs(u)**3)**.5); V+=[(1.5*u,.75*r*math.cos(2*math.pi*j/m),.6+.65*r*math.sin(2*math.pi*j/m)) for j in range(m)]
+        mesh(V,[(i*m+j,i*m+(j+1)%m,(i+1)*m+(j+1)%m,(i+1)*m+j) for i in range(n) for j in range(m)],BR,True).pass_index=4200; [box(q,-.55,.95,.16,.5,.10,BR2,35).__setattr__('pass_index',4201) for q in(-.7,0,.7)]
+    grp(f,(x,y,z),rz,sc=s)
+def win(x,y,z,w,h,lit=True,fr=WH):
+    box(x,y,z,w+.24,.10,h+.24,fr); o=box(x,y-.06,z,w,.06,h,EMW if lit else GL); lit and em(o); box(x,y-.10,z,.07,.06,h,fr); box(x,y-.10,z,w,.06,.07,fr); box(x,y-.16,z-h/2-.16,w+.4,.3,.10,fr)
+def lamp(x,y,h=4.2,n='l'):
+    cyl((x,y,0),(x,y,.5),.16,DK,10,.10); cyl((x,y,.4),(x,y,h),.06,DK,10); cyl((x,y,h),(x,y,h+.12),.22,DK,8); em(cyl((x,y,h+.12),(x,y,h+.72),.17,EMB,8,.25)); cyl((x,y,h+.72),(x,y,h+1.05),.34,DK,8,.04); LT(n,x,y,h+.4)
+def bulbs(a,b,n,sag,k):
+    q=[(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u-sag*4*u*(1-u)) for u in np.linspace(0,1,n)]; [cyl(q[i],q[i+1],.022,DK,6) for i in range(n-1)]
+    for i in range(1,n-1): x,y,z=q[i]; em(cyl((x,y,z-.05),(x,y,z-.27),.05,EMB,8,.12)); LT(f'b{k}_{i}',x,y,z-.2)
+def house(x,y,w,h,m,seed,flat=True):
+    r=np.random.default_rng(seed); box(x,y+2,h/2,w,4,h,m); box(x,y+1.9,h+.1,w+.4,4.3,.25,WH if flat else RF); nx=max(2,int(w/1.9))
+    for fz in range(1,int(h/2.6)): [win(x-w/2+w*(i+.5)/nx,y-.05,fz*2.6+1.0,.85,1.15,r.random()<.62) for i in range(nx)]
+    [box(x-w/2+w*(i+.5)/nx,y-.5,2.9,1.3,.9,.08,RF) for i in range(nx) if i%2==0]; box(x+w*.2,y-.05,1.1,1.1,.12,2.2,DW); (win(x-w*.22,y-.05,1.5,1.1,1.1,True) if w>3.5 else None)
+def gully():
+    box(0,60,-.05,300,200,.1,PV).pass_index=1; [box(0,q,.008,60,.05,.02,PV2).__setattr__('pass_index',1) for q in np.arange(-6,9,1.5)]; [box(q*2.1+(j%2)*1.05,-6+j*1.5+.75,.008,.05,1.5,.02,PV2).__setattr__('pass_index',1) for q in range(-12,13) for j in range(10)]
+    house(-11.4,11,5.2,8.4,C1,1); house(-6.3,12.0,4.4,6.6,C2,2); house(-1.9,12.6,4.0,9.0,C3,3); house(12.8,11.5,5.0,8.0,C4,4); house(4.9,13.6,8.6,8.6,C5,9)
+    for x,y,h in((-17.5,18,8),(19,18,9)): tree(x,y,h)
+    # shop
+    X=5.1; Y=8.2; w=7.4; box(X,Y+2.6,2.0,w,.2,4.0,IW).pass_index=4100; [box(X+q*w/2,Y+1.3,2.0,.28,2.8,4.0,C2) for q in(-1,1)]; box(X,Y+1.3,4.1,w+.5,3.0,.3,C2)
+    for z in(1.75,2.55): box(X-1.2,Y+2.25,z,4.5,.55,.10,WD); [loafs(X-3.0+i*.9,Y+2.1,z+.05,.27,[-6,5][i%2]) for i in range(5 if z>2 else 5)]
+    n=9
+    for i in range(n): a=X-w/2-.3+(w+.6)*i/n; b=X-w/2-.3+(w+.6)*(i+1)/n; mesh([(a,Y+.1,4.0),(b,Y+.1,4.0),(b,Y-1.7,3.25),(a,Y-1.7,3.25)],[(0,1,2,3)],HR if i%2==0 else WH); mesh([(a,Y-1.7,3.25),(b,Y-1.7,3.25),((a+b)/2,Y-1.72,2.95)],[(0,1,2)],HR if i%2==0 else WH)
+    box(X,Y-.3,.62,w,.9,1.24,WD); box(X,Y-.35,1.28,w+.3,1.15,.12,WD2); [box(X-w/2+w*i/7,Y-.78,.62,.07,.04,1.1,WD2) for i in range(1,7)]
+    panel('b',X-1.6,Y-.98,.78,2.7,1.25,WD2); panel('s',X,Y-1.0,4.75,5.6,1.05,WD2,0,PA)
+    for i,x in enumerate((X-2.3,X,X+2.3)): cyl((x,Y+.7,3.9),(x,Y+.7,3.45),.02,DK,6); em(cyl((x,Y+.7,3.45),(x,Y+.7,3.18),.07,EMB,10,.16)); LT(f's{i}',x,Y+.7,3.2)
+    lib_people('ch',X+1.75,Y+.75,2.25,.62); [lib_people(f'g{i}',x,y,1.8) for i,(x,y) in enumerate(((.7,6.3),(-.75,6.1),(-2.1,6.4),(-3.5,6.15),(-4.9,6.45),(-6.3,6.2),(-7.8,6.5),(-9.3,6.1),(-10.8,6.5)))]
+    lamp(-8.4,4.6,4.3,'m'); bulbs((-13,8.5,6.6),(1.4,7.2,5.6),13,1.0,0); bulbs((1.4,7.2,5.6),(13,8.0,6.6),10,.5,1)
+    [bundle(x,y,0,a,.42,i) for i,(x,y,a) in enumerate(((-3.0,3.6,20),(-2.3,3.2,-14),(3.0,3.4,28)))]; return (0,-12.5,3.5),(0,8,3.35),33
+def gab(x,y,w,h,m,seed,shop=False):
+    r=np.random.default_rng(seed); box(x,y+3,h/2,w,6,h,m); st=3
+    for i in range(st): a=w*(1-(i+1)*.27); box(x,y+.3,h+.45+i*.85,a,.6,.9,m); box(x,y+.28,h+.92+i*.85,a+.2,.75,.12,WH)
+    mesh([(x-w/2,y+.6,h),(x+w/2,y+.6,h),(x,y+.6,h+2.9),(x-w/2,y+6,h),(x+w/2,y+6,h),(x,y+6,h+2.9)],[(0,1,2),(3,4,5),(0,2,5,3),(1,2,5,4)],RF); win(x,y-.05,h+.75,.7,.9,True); nx=3
+    for fz in range(1,int(h/2.5)): [win(x-w/2+w*(i+.5)/nx,y-.05,fz*2.5+1.0,.8,1.35,r.random()<.55) for i in range(nx)]
+    if shop:
+        em(box(x-.8,y-.06,1.35,2.5,.08,1.5,EMW)); [box(x-.8+q,y-.12,1.35,.1,.08,1.6,DW) for q in(-1.3,-.43,.43,1.3)]; box(x-.8,y-.2,.5,2.8,.4,.14,DW); [loafs(x-1.7+i*.62,y-.32,.55,.17) for i in range(4)]; panel('s',x,y-.3,2.78,w-.2,.92,DW,0,PA); em(box(x+1.35,y-.05,1.1,.95,.1,2.1,EMW)); box(x+1.35,y-.1,1.1,.09,.08,2.1,DW)
+    else: box(x,y-.05,1.1,1.05,.12,2.2,DW); [win(x+q*w*.32,y-.05,1.5,.9,1.2,r.random()<.6) for q in(-1,1)]
+def berlin():
+    box(0,60,-.05,300,200,.1,PV).pass_index=1; r=np.random.default_rng(3)
+    for j in range(17):
+        for i in range(-16,17): x=i*1.0+(j%2)*.5; y=-6+j*.9; box(x,y,.006,.86,.05,.012,PV2).pass_index=1; box(x+.45,y+.45,.006,.05,.86,.012,PV2).pass_index=1
+    for x,w,h,m,sd,sh in((-13.4,4.6,6.6,C4,1,0),(-8.6,4.8,8.0,C1,2,0),(-3.8,4.6,6.4,C5,3,0),(1.1,5.0,7.4,C2,4,1),(6.2,4.9,6.4,C3,5,0),(11.2,4.8,8.4,C1,6,0),(16,4.6,6.8,C2,7,0)): gab(x,11.0,w,h,m,sd,sh)
+    lamp(-5.6,7.0,4.0,'m'); lamp(6.1,6.6,4.0,'n')
+    LT('sh',.3,10.2,1.6)
+    def br(): 
+        V=[(-2.0,-1.1,1.25),(1.75,-1.1,1.25),(1.75,1.1,1.25),(-2.0,1.1,1.25),(-2.6,-1.5,2.75),(2.75,-1.5,2.75),(2.75,1.5,2.75),(-2.6,1.5,2.75)]; mesh(V,[(3,2,1,0),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)],HR); cyl((2.75,-.16,.72),(2.75,.16,.72),.74,DK,30); cyl((2.75,-.19,.72),(2.75,.19,.72),.46,PA,26); cyl((2.75,-.22,.72),(2.75,.22,.72),.13,DK,12)
+        for q in(-.95,.95): cyl((2.75,q*.25,.72),(-1.6,q,1.25),.12,WD,10); cyl((-1.6,q,1.25),(-5.0,q*1.1,2.3),.14,WD,10); cyl((-1.7,q,1.25),(-1.9,q,.25),.12,WD2,10)
+    grp(br,(5.2,3.6,.10),0,-4,sc=.52); lib_people('th',2.4,3.5,1.95); q=np.random.default_rng(6)
+    k=0
+    for lv,(nx,ny) in enumerate(((7,3),(6,2),(4,2),(2,1))):
+        for i in range(nx):
+            for j in range(ny): k+=1; bundle(-3.3+(i-(nx-1)/2)*.86+q.uniform(-.08,.08),3.6+(j-(ny-1)/2)*.5+q.uniform(-.06,.06),lv*.20,q.uniform(-22,22),.56,k)
+    [bundle(x,y,0,a,.52,i) for i,(x,y,a) in enumerate(((-7.0,3.0,30),(.6,2.3,-20),(-6.0,2.0,-10),(.4,4.4,15)))]; lib_people('ow',-7.4,5.2,1.9); lib_people('w1',9.8,8.6,1.75); lib_people('w2',-10.4,7.6,1.75); lib_people('w3',-1.2,9.4,1.75)
+    return (0,-11.5,3.0),(0,8,3.45),33
 exec(tail)
