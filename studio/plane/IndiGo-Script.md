@@ -1,6 +1,6 @@
 # IndiGo अपने ही plane बेच क्यों देता है?
 
-Full YouTube video (about 4.5 minutes) + 6 clips. Script v1, waiting for OK.
+Full YouTube video (about 4.5 minutes) + 6 clips. Script v1, approved 28 Dec.
 Every chapter opens with its own question, so each one cuts into a clip without a new hook.
 
 ---
@@ -50,8 +50,8 @@ Isliye shuru mein sasti, taaki plane bhare. Aur ant mein mehngi, taaki kamai ho.
 IndiGo sau rupaye kamata hai, to uske paas kitne bachte hain?
 July se September do hazaar chhabbees ka hisaab dekho.
 Sau mein se iktaalees rupaye, sirf fuel mein jal gaye.
-Baaki kiraya, staff, airport, repair aur dollar ka asar, chhiyaasath rupaye aur.
-Jodo. Sau kamaye, ek sau saat kharch hue. Teen mahine mein kareeb unnees sau crore ka nuksaan.
+Baaki kiraya, staff, airport, repair aur dollar ka asar, kareeb sadsath rupaye aur.
+Jodo. Sau kamaye, ek sau aath kharch hue. Teen mahine mein kareeb unnees sau crore ka nuksaan.
 Desh ki sabse badi airline, aur phir bhi ghaata. Par saal do hazaar chaubees-pachees mein isi ne saat hazaar crore se zyada ka munafa kamaya tha.
 Fuel aur dollar badla, to poora khel badal gaya.
 Ab samajh aaya, seat chunne ke paise, khaane ke paise, extra bag ke paise kyun? Ticket ke alaawa har yaatri se kareeb paanch sau nabbe rupaye aate hain.
@@ -83,7 +83,7 @@ Tum hote to plane khareedte, ya kiraye par lete? Comment mein batao.
 | Din mein 5 udaan | 2,200 flights ÷ 440 plane |
 | 30 minute | 5 × 6 minute |
 | 100 mein 20 seat khaali | Load factor 80.3% |
-| ₹41 + ₹66 = ₹107 | Fuel 41.0, baaki 66.7, kul 107.7 (company results se) |
+| ₹41 + ₹67 = ₹108 | Fuel 41.0, baaki 66.7, kul 107.7 (company results se) |
 | ₹6,800 / ₹3,200 | Example fare |
 | 20% free seat | 60% wala naya niyam April 2026 se roka hua hai |
 
