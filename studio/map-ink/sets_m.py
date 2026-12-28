@@ -143,6 +143,10 @@ def bakery():
     P_=[(3.8+1.35*math.cos(a),5.66,1.7+1.25*math.sin(a)) for a in np.linspace(0,math.pi,16)]; em(mesh([(2.45,5.66,1.1),(5.15,5.66,1.1)]+P_,[tuple([0]+list(range(17,1,-1))+[1])[:18]],FIRE)); box(3.8,5.5,1.0,3.2,.5,.16,GY); LT('f',3.8,5.0,1.9); box(3.8,6.3,4.6,6.0,2.0,.3,WD2); [box(-1.8,6.5,z,4.6,.6,.10,WD2) for z in(2.4,3.5)]
     table(0,2.2,11,2.0,1.25,WD); LT('w',-6.1,6,3.2); [cyl((-7.6+i*.9,4.5,0),(-7.6+i*.9,4.5,1.2),.5,PA,18,.4) for i in range(2)]; return (0,-7.5,3.1),(0,7,2.6),32
 def berlinb(): return berlin()
+def berlinc():
+    global bundle,NAME; bundle=lambda *a,**k:None; NAME='berlinb'; return berlin()
+def chaig():
+    global bundle,loafs; bundle=lambda *a,**k:None; loafs=lambda *a,**k:None; return gully()
 
 AS=mat('as_',(112,112,130)); AS2=mat('as2',(236,232,214)); KB=mat('kb',(214,204,190)); GR=mat('gr_',(128,186,92))
 def car(x,y,m,sg=1,s=1.):
@@ -167,6 +171,27 @@ def road_(jam=False):
     lamp(-6.4,7.4,4.6,'m'); lamp(6.4,10.5,4.6,'n'); lamp(-6.4,20,4.6,'o')
     cyl((6.2,5.6,0),(6.2,5.6,3.0),.07,GY,10); box(6.2,5.5,3.35,.55,.4,1.35,DK); [cyl((6.2,5.32,3.35+q*.4),(6.2,5.26,3.35+q*.4),.15,c_,14) for q,c_ in((1,RD),(0,GO),(-1,GD))]
     if jam: [car(-2.9+(j%2)*5.8,16+j*4.6,(C1,C3,C2,WH,C4)[j%5]) for j in range(12)]
+    return (0,-9.5,3.6),(0,20,3.0),30
+MD=mat('md',(150,96,58)); MD2=mat('md2',(112,70,46)); PUD=mat('pud',(120,168,206)); FN=mat('fn',(196,150,96)); HAY=mat('hay',(240,196,90))
+def mud():
+    box(0,120,-.06,400,400,.1,GR).pass_index=1
+    r=np.random.default_rng(6); n=26; V=[]
+    for i in range(n+1):
+        y=-9+i*i*.19; w=5.6+.7*math.sin(i*1.7)+r.uniform(-.3,.3); cx=1.6*math.sin(y*.045); V+=[(cx-w,y,.0),(cx+w,y,.0)]
+    mesh(V,[(i*2,i*2+1,i*2+3,i*2+2) for i in range(n)],MD).pass_index=1
+    for q in(-2.1,1.9):
+        V=[]
+        for i in range(n+1): y=-9+i*i*.19; cx=1.6*math.sin(y*.045)+q+.25*math.sin(i*1.3); V+=[(cx-.42,y,.02),(cx+.42,y,.02)]
+        mesh(V,[(i*2,i*2+1,i*2+3,i*2+2) for i in range(n)],MD2).pass_index=1
+    [blob(x,y,w,w*.42,.05,.04,PUD,i) for i,(x,y,w) in enumerate(((-3.6,1.5,1.2),(3.2,4.2,1.5),(.2,8.5,1.1),(-2.6,13,1.5),(2.8,20,1.8),(-1.0,28,2.0)))]
+    for sd in(-1,1):
+        for i in range(14): x=sd*(8.2+.2*math.sin(i)); y=2+i*4.2; cyl((x,y,0),(x,y,1.7),.13,FN,8); [cyl((x,y,z),(sd*(8.2+.2*math.sin(i+1)),y+4.2,z+.05*math.sin(i*2)),.07,FN,6) for z in(.7,1.35)]
+        for i in range(7):
+            for j in range(6): box(sd*(11.5+i*2.3),6+j*7,.16,.7,6,.32,(GN,GN2)[i%2])
+    for x,y,h in((-11,16,6.4),(-17,24,7.5),(13,20,7),(20,30,8),(-26,40,9),(28,46,9),(-9.6,34,5.5),(11,40,6)): tree(x,y,h)
+    [blob(x,y,w,w*.35,1,1.6,GN2,int(w)) for x,y,w in((-52,130,40),(50,150,46))]; [mesh([(x-w,y,0),(x+w,y,0),(x+w*.1,y,h)],[(0,1,2)],GN2) for x,y,w,h in((-50,155,44,24),(38,176,50,30),(100,170,40,20))]
+    hut(-14.5,15,1.15,CR,14); hut(17.5,17,1.2,PK,-14)
+    for x,y,s_ in((11.4,9.4,1.),(13.2,11.0,.9),(-11.8,9,.95)): cyl((x,y,0),(x,y,1.5*s_),1.1*s_,HAY,18,.75*s_); cyl((x,y,1.5*s_),(x,y,2.5*s_),.8*s_,HAY,18,.1)
     return (0,-9.5,3.6),(0,20,3.0),30
 def road(): return road_()
 def roadj(): return road_(True)
