@@ -1,0 +1,7 @@
+import sys; sys.argv=['x','long']; exec(open('reel_a.py').read().split("if __name__=='__main__'")[0])
+s,c,q=sc('sale',pl('sale')['f'],0,((960,455),1.13),px=0,py=0,top=.35,h=520); sgn(c,q,0,(0,'BECHNA','HAI'))
+c.drawRect(skia.Rect.MakeWH(W,H),P((6,4,14),.02))
+tt(c,'t1',960,215,190,9,0,CREAM,'c',1500); c.save(); c.translate(960,405); c.rotate(-2); r=skia.Rect.MakeXYWH(-620,-118,1240,226); c.drawRRect(skia.RRect.MakeRectXY(r.makeOffset(10,16),40,40),skia.Paint(AntiAlias=True,Color=skia.Color(0,0,0,170),MaskFilter=BL(18))); c.drawRRect(skia.RRect.MakeRectXY(r,40,40),P(GO)); tt(c,'t2',-9999,0,10,9,0); im=_s['t2']; z=min(165/160,1120/im.width()); c.drawImageRect(im,skia.Rect.MakeXYWH(-im.width()*z/2,52-206*z,im.width()*z,300*z),MIP,skia.Paint(ColorFilter=skia.ColorFilters.Blend(skia.Color(*INK),skia.BlendMode.kSrcIn))); c.restore()
+pill(c,'SOLD',1610,930,9,0,RED,(255,250,240),150,-8)
+f=F('Bold',34); w=f.measureText('OOPS MY BUSINESS'); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(50,960,w+50,62),31,31),P(CREAM)); c.drawString('OOPS MY BUSINESS',75,1002,f,P(INK))
+a=cv2.cvtColor(s.toarray(colorType=skia.kRGBA_8888_ColorType),cv2.COLOR_RGBA2BGR); a=cv2.convertScaleAbs(a,alpha=1.08); cv2.imwrite('IndiGo-Thumbnail.jpg',cv2.resize(a,(1280,720),interpolation=cv2.INTER_AREA),[1,95])

@@ -232,3 +232,4 @@ The owner sometimes uploads videos manually, so this list alone is not enough.
 - 2026-12-27 | CLEANUP (owner OK 21:03): old local MP4s of Micromax, Prime, Freedom 251, Bata, Chik, Nirma and render pieces deleted; Costco + Starbucks MP4s removed from main. Finished videos from Parle-G onward, code, sets and BluSmart footage kept.
 - 2026-12-28 | PITCHED + script v1 + 3 style frames sent (OMB Hinglish long ~4.5 min + 6 clips): "IndiGo अपने ही plane बेच क्यों देता है?" (studio/plane; sunset airport look). WAIT for OK, then voice (Amrut, one take per part).
 - 2026-12-28 | IndiGo script v1 APPROVED 07:22; voice made (Amrut, eleven_v4, flow uyESPNZ6b3s6WjD4AU47, 2 parts, 1 take each). Waiting for owner's mp3s, then build.
+- 2026-12-28 | Owner: after the IndiGo 3D video, make the SAME video in ink + watercolour storybook style (Blender flat passes -> painted in numpy/OpenCV). Script table + style frame sent, WAIT for OK. Code: studio/indigo-ink.
