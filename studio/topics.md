@@ -237,3 +237,4 @@ The owner sometimes uploads videos manually, so this list alone is not enough.
 - 28 Dec: IndiGo WATERCOLOUR version BUILT (4:34, studio/indigo-ink, film.py + scenes_ink.py). Waiting for post. Only one of 3D / watercolour full video should go out, same script.
 - 28 Dec 12:20: owner approved IndiGo WATERCOLOUR ('Post this new style we will follow this'). Full video scheduled YouTube Thu 31 Dec 16:00 IST. DEFAULT STYLE FROM NOW: hand-drawn ink + watercolour storybook (studio/indigo-ink: sets.py, paint.py, people.py, film.py). 3D IndiGo full video not to be posted.
 - 28 Dec 13:52: owner said 'Post video now': IndiGo watercolour moved from 31 Dec to 28 Dec 13:56 IST (YouTube). 31 Dec is free again.
+- 28 Dec 16:15: IndiGo watercolour LIVE (YT _gX8rMj3hgM). Zudio full LIVE 16:00 (YT mDWeduoNhgw). Owner asked to pause Zudio at 16:14: the 4 Zudio clips (29-30 Dec) set to DRAFT in Metricool; resume only when he says so.
