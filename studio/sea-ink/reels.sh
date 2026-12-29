@@ -1,0 +1,2 @@
+cd /home/claude/studio/projects/sea-ink
+python3 reel_s.py S1 render Sea-Reel-1.mp4 > seg/S1.log 2>&1 & python3 reel_s.py S2 render Sea-Reel-2.mp4 > seg/S2.log 2>&1 & wait; echo REELS
