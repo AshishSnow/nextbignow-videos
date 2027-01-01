@@ -87,5 +87,6 @@ pop(S(37)+.05,.09); [E(coin(),W(400)+.05*i,.07,-.3+i*.12) for i in range(5)]; po
 pop(S(38)+.05,.08); E(rise(.6),W(424)-.5,.06); thud(W(424)-.05,.22); chime(W(424)+.1,.06); E(cric(1.3),W(427)+.1,.12); pop(W(427)+.1,.09)
 [E(K.pop(500+i*50,1000),S(39)+.05+i*.06,.05,-.4+i*.08) for i in range(10)]; pop(W(439),.10); thud(W(441)-.05,.22); ding(W(441)+.1,.09)
 pop(W(449),.10); E(snore(),VEND+.2,.08,-.3); steps(VEND+.3,VEND+1.7,.24,.10); clk(VEND+.3,DUR-.2,.09,.24); pop(VEND+.5,.12); ding(VEND+.55,.06)
+CUTT=json.load(open('work/cutt.json')); [(wh(t,.05,.16,(-1)**i*.35),pop(t+.03,.06,(-1)**i*.3)) for i,t in enumerate(CUTT)]
 K.set_duration(DUR); fx=np.zeros((K.N,2)); [K.place(fx,s,t,g,p) for t,s,g,p in ev]
 v,_=sf.read('work/vo.wav'); v=np.concatenate([v,np.zeros(max(0,int(DUR*SR)-len(v)))])[:int(DUR*SR)]; sf.write('work/vo_full.wav',v.astype(np.float32),SR); print(K.mixdown('work',np.zeros((K.N,2)),fx,'work/vo_full.wav',None),len(ev))

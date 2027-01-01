@@ -20,7 +20,7 @@ Eyes, then head, then body. Squash on landing, stretch on fall. Blink every 2-3 
 - YouTube Shorts: YouTube took its own picture from 42-66% of the video on six Chappal Toons Shorts. Put a poster shot (huge face, 1-2 big words, held .7-1 s) at 48-56%.
 ## Not copied
 Free American voices, own music, no-outline 1950s look, a post every 3 hours: those are Chappal Toons only.
-## Gaps seen in our 10 din film (not rebuilt)
-- 41 shots in 165 s = about 4 s each. Reel 2 middle (about 20-22 s) is a plain MICROSOFT card: bad automatic Shorts picture.
-- Word-only screens: 1582, 1712, MICROSOFT, DUNIYA 2027.
-- Already good: Raju wants one thing (pay less rent), landlord stops him, ending returns to the rent.
+## How the 10 din re-edit was done (2 Jan 2027), reuse it
+- studio/din-ink/cuts.py adds CU(): huge reaction face + 1-3 words + one prop, dropped into any shot by word number (INS). 41 pictures became about 115, same voice, no new credits.
+- Long shots: cut to a close-up on the key word. Word-only screens: a face reads the word. Falling things go BEHIND faces. Wide eyes never blink. Place tag hides during a close-up.
+- Vertical: face stays above the caption; check the 42-66% stretch for the automatic Shorts picture.
