@@ -1,0 +1,1167 @@
+{
+  "media": [
+    {
+      "voice": "Amrut Deshmukh - Educational Hindi Voice",
+      "duration_secs": 141.28,
+      "words": null
+    },
+    {
+      "voice": "Bunty - Funny Best Friend",
+      "duration_secs": 32.08,
+      "words": [
+        {
+          "text": "[surprised]",
+          "type": "word",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "text": "क्या?!",
+          "type": "word",
+          "start": 0.18,
+          "end": 0.44
+        },
+        {
+          "text": "[pause]",
+          "type": "word",
+          "start": 0.48,
+          "end": 1.16
+        },
+        {
+          "text": "[confident]",
+          "type": "word",
+          "start": 1.2,
+          "end": 1.52
+        },
+        {
+          "text": "सारी",
+          "type": "word",
+          "start": 1.6,
+          "end": 1.92
+        },
+        {
+          "text": "कुर्सियाँ",
+          "type": "word",
+          "start": 1.96,
+          "end": 2.293
+        },
+        {
+          "text": "भर",
+          "type": "word",
+          "start": 2.32,
+          "end": 2.48
+        },
+        {
+          "text": "दो।",
+          "type": "word",
+          "start": 2.52,
+          "end": 3.04
+        },
+        {
+          "text": "[pause]",
+          "type": "word",
+          "start": 3.36,
+          "end": 3.408
+        },
+        {
+          "text": "कोई",
+          "type": "word",
+          "start": 3.424,
+          "end": 3.6
+        },
+        {
+          "text": "कितना",
+          "type": "word",
+          "start": 3.76,
+          "end": 4.08
+        },
+        {
+          "text": "केकड़ा",
+          "type": "word",
+          "start": 4.12,
+          "end": 4.4
+        },
+        {
+          "text": "खा",
+          "type": "word",
+          "start": 4.48,
+          "end": 4.56
+        },
+        {
+          "text": "लेगा?",
+          "type": "word",
+          "start": 4.64,
+          "end": 4.96
+        },
+        {
+          "text": "[pause]",
+          "type": "word",
+          "start": 5.52,
+          "end": 5.623
+        },
+        {
+          "text": "[happy]",
+          "type": "word",
+          "start": 5.634,
+          "end": 5.669
+        },
+        {
+          "text": "बढ़िया।",
+          "type": "word",
+          "start": 5.68,
+          "end": 6.52
+        },
+        {
+          "text": "[pause]",
+          "type": "word",
+          "start": 6.8,
+          "end": 6.86
+        },
+        {
+          "text": "बढ़िया।",
+          "type": "word",
+          "start": 6.88,
+          "end": 7.64
+        },
+        {
+          "text": "[pause]",
+          "type": "word",
+          "start": 7.92,
+          "end": 8.053
+        },
+        {
+          "text": "[nervous]",
+          "type": "word",
+          "start": 8.098,
+          "end": 8.276
+        },
+        {
+          "text": "रुको।",
+          "type": "word",
+          "start": 8.32,
+          "end": 8.96
+        },
+        {
+          "text": "[pause]",
+          "type": "word",
+          "start": 9.28,
+          "end": 9.328
+        },
+        {
+          "text": "किसी",
+          "type": "word",
+          "start": 9.344,
+          "end": 9.52
+        },
+        {
+          "text": "ने",
+          "type": "word",
+          "start": 9.56,
+          "end": 9.64
+        },
+        {
+          "text": "नहीं?",
+          "type": "word",
+          "start": 9.68,
+          "end": 10.24
+        },
+        {
+          "text": "[pause]",
+          "type": "word",
+          "start": 10.56,
+          "end": 10.62
+        },
+        {
+          "text": "[tired]",
+          "type": "word",
+          "start": 10.64,
+          "end": 10.7
+        },
+        {
+          "text": "और",
+          "type": "word",
+          "start": 10.72,
+          "end": 10.96
+        },
+        {
+          "text": "चौथी",
+          "type": "word",
+          "start": 11.12,
+          "end": 11.52
+        },
+        {
+          "text": "ने।",
+          "type": "word",
+          "start": 11.6,
+          "end": 12.2
+        },
+        {
+          "text": "[pause]",
+          "type": "word",
+          "start": 12.48,
+          "end": 12.54
+        },
+        {
+          "text": "अब",
+          "type": "word",
+          "start": 12.56,
+          "end": 12.8
+        },
+        {
+          "text": "कभी",
+          "type": "word",
+          "start": 12.96,
+          "end": 13.2
+        },
+        {
+          "text": "नहीं।",
+          "type": "word",
+          "start": 13.28,
+          "end": 13.8
+        },
+        {
+          "text": "[pause]",
+          "type": "word",
+          "start": 14.0,
+          "end": 14.027
+        },
+        {
+          "text": "[excited]",
+          "type": "word",
+          "start": 14.036,
+          "end": 14.071
+        },
+        {
+          "text": "इस",
+          "type": "word",
+          "start": 14.08,
+          "end": 14.28
+        },
+        {
+          "text": "बार,",
+          "type": "word",
+          "start": 14.32,
+          "end": 14.88
+        },
+        {
+          "text": "झींगा!",
+          "type": "word",
+          "start": 15.04,
+          "end": 15.88
+        },
+        {
+          "text": "[pause]",
+          "type": "word",
+          "start": 16.08,
+          "end": 16.14
+        },
+        {
+          "text": "[confident]",
+          "type": "word",
+          "start": 16.16,
+          "end": 16.213
+        },
+        {
+          "text": "झींगा",
+          "type": "word",
+          "start": 16.227,
+          "end": 16.48
+        },
+        {
+          "text": "सस्ता",
+          "type": "word",
+          "start": 16.56,
+          "end": 16.88
+        },
+        {
+          "text": "है।",
+          "type": "word",
+          "start": 16.96,
+          "end": 17.28
+        },
+        {
+          "text": "और",
+          "type": "word",
+          "start": 17.44,
+          "end": 17.6
+        },
+        {
+          "text": "पेट",
+          "type": "word",
+          "start": 17.68,
+          "end": 17.88
+        },
+        {
+          "text": "भी",
+          "type": "word",
+          "start": 17.92,
+          "end": 18.0
+        },
+        {
+          "text": "भरता",
+          "type": "word",
+          "start": 18.08,
+          "end": 18.36
+        },
+        {
+          "text": "है।",
+          "type": "word",
+          "start": 18.4,
+          "end": 18.76
+        },
+        {
+          "text": "[pause]",
+          "type": "word",
+          "start": 18.96,
+          "end": 19.02
+        },
+        {
+          "text": "[happy]",
+          "type": "word",
+          "start": 19.04,
+          "end": 19.1
+        },
+        {
+          "text": "बढ़िया!",
+          "type": "word",
+          "start": 19.12,
+          "end": 19.92
+        },
+        {
+          "text": "[pause]",
+          "type": "word",
+          "start": 20.08,
+          "end": 20.26
+        },
+        {
+          "text": "[confident]",
+          "type": "word",
+          "start": 20.32,
+          "end": 20.44
+        },
+        {
+          "text": "सारी",
+          "type": "word",
+          "start": 20.48,
+          "end": 20.8
+        },
+        {
+          "text": "कुर्सियाँ",
+          "type": "word",
+          "start": 20.84,
+          "end": 21.173
+        },
+        {
+          "text": "भर",
+          "type": "word",
+          "start": 21.2,
+          "end": 21.32
+        },
+        {
+          "text": "दो।",
+          "type": "word",
+          "start": 21.36,
+          "end": 21.88
+        },
+        {
+          "text": "[pause]",
+          "type": "word",
+          "start": 22.16,
+          "end": 22.187
+        },
+        {
+          "text": "[curious]",
+          "type": "word",
+          "start": 22.196,
+          "end": 22.222
+        },
+        {
+          "text": "कौन",
+          "type": "word",
+          "start": 22.231,
+          "end": 22.36
+        },
+        {
+          "text": "सा",
+          "type": "word",
+          "start": 22.4,
+          "end": 22.48
+        },
+        {
+          "text": "केकड़ा?",
+          "type": "word",
+          "start": 22.52,
+          "end": 23.16
+        },
+        {
+          "text": "[pause]",
+          "type": "word",
+          "start": 23.36,
+          "end": 23.48
+        },
+        {
+          "text": "[tired]",
+          "type": "word",
+          "start": 23.52,
+          "end": 23.568
+        },
+        {
+          "text": "मुझे",
+          "type": "word",
+          "start": 23.584,
+          "end": 23.8
+        },
+        {
+          "text": "नहीं",
+          "type": "word",
+          "start": 23.84,
+          "end": 24.08
+        },
+        {
+          "text": "है।",
+          "type": "word",
+          "start": 24.16,
+          "end": 24.64
+        },
+        {
+          "text": "[pause]",
+          "type": "word",
+          "start": 24.88,
+          "end": 24.907
+        },
+        {
+          "text": "[angry]",
+          "type": "word",
+          "start": 24.916,
+          "end": 24.951
+        },
+        {
+          "text": "सब",
+          "type": "word",
+          "start": 24.96,
+          "end": 25.28
+        },
+        {
+          "text": "झींगे",
+          "type": "word",
+          "start": 25.36,
+          "end": 25.68
+        },
+        {
+          "text": "की",
+          "type": "word",
+          "start": 25.72,
+          "end": 25.8
+        },
+        {
+          "text": "गलती",
+          "type": "word",
+          "start": 25.84,
+          "end": 26.12
+        },
+        {
+          "text": "है!",
+          "type": "word",
+          "start": 26.16,
+          "end": 26.56
+        },
+        {
+          "text": "[pause]",
+          "type": "word",
+          "start": 26.8,
+          "end": 26.86
+        },
+        {
+          "text": "[tired]",
+          "type": "word",
+          "start": 26.88,
+          "end": 26.94
+        },
+        {
+          "text": "झींगा",
+          "type": "word",
+          "start": 26.96,
+          "end": 27.36
+        },
+        {
+          "text": "तो",
+          "type": "word",
+          "start": 27.4,
+          "end": 27.52
+        },
+        {
+          "text": "सस्ता",
+          "type": "word",
+          "start": 27.6,
+          "end": 27.88
+        },
+        {
+          "text": "निकला।",
+          "type": "word",
+          "start": 27.92,
+          "end": 28.64
+        },
+        {
+          "text": "[pause]",
+          "type": "word",
+          "start": 28.88,
+          "end": 28.904
+        },
+        {
+          "text": "[confident]",
+          "type": "word",
+          "start": 28.912,
+          "end": 28.944
+        },
+        {
+          "text": "नहीं।",
+          "type": "word",
+          "start": 28.952,
+          "end": 29.4
+        },
+        {
+          "text": "मुझे",
+          "type": "word",
+          "start": 29.6,
+          "end": 29.84
+        },
+        {
+          "text": "हिसाब",
+          "type": "word",
+          "start": 29.88,
+          "end": 30.2
+        },
+        {
+          "text": "आता",
+          "type": "word",
+          "start": 30.24,
+          "end": 30.48
+        },
+        {
+          "text": "है।",
+          "type": "word",
+          "start": 30.52,
+          "end": 30.92
+        },
+        {
+          "text": "[pause]",
+          "type": "word",
+          "start": 31.12,
+          "end": 31.173
+        },
+        {
+          "text": "[softly]",
+          "type": "word",
+          "start": 31.191,
+          "end": 31.262
+        },
+        {
+          "text": "एक",
+          "type": "word",
+          "start": 31.28,
+          "end": 31.44
+        },
+        {
+          "text": "और।",
+          "type": "word",
+          "start": 31.52,
+          "end": 32.16
+        }
+      ]
+    },
+    {
+      "voice": "Rinku – Deep, Casual & Cool",
+      "duration_secs": 28.96,
+      "words": [
+        {
+          "text": "[calm]",
+          "type": "word",
+          "start": 0.0,
+          "end": 0.053
+        },
+        {
+          "text": "एक",
+          "type": "word",
+          "start": 0.067,
+          "end": 0.16
+        },
+        {
+          "text": "और।",
+          "type": "word",
+          "start": 0.24,
+          "end": 0.56
+        },
+        {
+          "text": "[pause]",
+          "type": "word",
+          "start": 0.64,
+          "end": 1.387
+        },
+        {
+          "text": "[nervous]",
+          "type": "word",
+          "start": 1.44,
+          "end": 1.653
+        },
+        {
+          "text": "लोग",
+          "type": "word",
+          "start": 1.707,
+          "end": 1.92
+        },
+        {
+          "text": "बहुत",
+          "type": "word",
+          "start": 2.08,
+          "end": 2.64
+        },
+        {
+          "text": "खा",
+          "type": "word",
+          "start": 2.68,
+          "end": 2.8
+        },
+        {
+          "text": "गए",
+          "type": "word",
+          "start": 2.84,
+          "end": 2.96
+        },
+        {
+          "text": "तो?",
+          "type": "word",
+          "start": 3.04,
+          "end": 3.28
+        },
+        {
+          "text": "[pause]",
+          "type": "word",
+          "start": 3.84,
+          "end": 3.867
+        },
+        {
+          "text": "[calm]",
+          "type": "word",
+          "start": 3.876,
+          "end": 3.911
+        },
+        {
+          "text": "एक",
+          "type": "word",
+          "start": 3.92,
+          "end": 4.08
+        },
+        {
+          "text": "और।",
+          "type": "word",
+          "start": 4.16,
+          "end": 4.4
+        },
+        {
+          "text": "[pause]",
+          "type": "word",
+          "start": 4.88,
+          "end": 4.907
+        },
+        {
+          "text": "[nervous]",
+          "type": "word",
+          "start": 4.916,
+          "end": 4.951
+        },
+        {
+          "text": "अब",
+          "type": "word",
+          "start": 4.96,
+          "end": 5.12
+        },
+        {
+          "text": "सोचा।",
+          "type": "word",
+          "start": 5.2,
+          "end": 5.68
+        },
+        {
+          "text": "[pause]",
+          "type": "word",
+          "start": 6.16,
+          "end": 6.267
+        },
+        {
+          "text": "[curious]",
+          "type": "word",
+          "start": 6.302,
+          "end": 6.409
+        },
+        {
+          "text": "Table",
+          "type": "word",
+          "start": 6.444,
+          "end": 6.48
+        },
+        {
+          "text": "ख़ाली",
+          "type": "word",
+          "start": 6.64,
+          "end": 6.84
+        },
+        {
+          "text": "होगी?",
+          "type": "word",
+          "start": 6.88,
+          "end": 7.2
+        },
+        {
+          "text": "[pause]",
+          "type": "word",
+          "start": 7.68,
+          "end": 7.707
+        },
+        {
+          "text": "[calm]",
+          "type": "word",
+          "start": 7.716,
+          "end": 7.751
+        },
+        {
+          "text": "एक",
+          "type": "word",
+          "start": 7.76,
+          "end": 7.92
+        },
+        {
+          "text": "और।",
+          "type": "word",
+          "start": 8.0,
+          "end": 8.24
+        },
+        {
+          "text": "[pause]",
+          "type": "word",
+          "start": 8.72,
+          "end": 8.75
+        },
+        {
+          "text": "[tired]",
+          "type": "word",
+          "start": 8.76,
+          "end": 8.79
+        },
+        {
+          "text": "नहीं",
+          "type": "word",
+          "start": 8.8,
+          "end": 9.04
+        },
+        {
+          "text": "होगी।",
+          "type": "word",
+          "start": 9.08,
+          "end": 9.52
+        },
+        {
+          "text": "[pause]",
+          "type": "word",
+          "start": 10.0,
+          "end": 10.027
+        },
+        {
+          "text": "[calm]",
+          "type": "word",
+          "start": 10.036,
+          "end": 10.071
+        },
+        {
+          "text": "ठीक",
+          "type": "word",
+          "start": 10.08,
+          "end": 10.24
+        },
+        {
+          "text": "है।",
+          "type": "word",
+          "start": 10.28,
+          "end": 10.48
+        },
+        {
+          "text": "एक",
+          "type": "word",
+          "start": 10.8,
+          "end": 10.92
+        },
+        {
+          "text": "और।",
+          "type": "word",
+          "start": 10.96,
+          "end": 11.2
+        },
+        {
+          "text": "[pause]",
+          "type": "word",
+          "start": 11.68,
+          "end": 11.71
+        },
+        {
+          "text": "[serious]",
+          "type": "word",
+          "start": 11.72,
+          "end": 11.75
+        },
+        {
+          "text": "दर्द",
+          "type": "word",
+          "start": 11.76,
+          "end": 12.0
+        },
+        {
+          "text": "दूसरी",
+          "type": "word",
+          "start": 12.08,
+          "end": 12.4
+        },
+        {
+          "text": "plate",
+          "type": "word",
+          "start": 12.48,
+          "end": 12.64
+        },
+        {
+          "text": "ने",
+          "type": "word",
+          "start": 12.72,
+          "end": 12.8
+        },
+        {
+          "text": "नहीं",
+          "type": "word",
+          "start": 12.84,
+          "end": 13.0
+        },
+        {
+          "text": "दिया।",
+          "type": "word",
+          "start": 13.04,
+          "end": 13.52
+        },
+        {
+          "text": "तीसरी",
+          "type": "word",
+          "start": 13.76,
+          "end": 14.04
+        },
+        {
+          "text": "ने",
+          "type": "word",
+          "start": 14.08,
+          "end": 14.2
+        },
+        {
+          "text": "दिया।",
+          "type": "word",
+          "start": 14.24,
+          "end": 14.48
+        },
+        {
+          "text": "[pause]",
+          "type": "word",
+          "start": 14.96,
+          "end": 15.08
+        },
+        {
+          "text": "[nervous]",
+          "type": "word",
+          "start": 15.12,
+          "end": 15.72
+        },
+        {
+          "text": "Sir...",
+          "type": "word",
+          "start": 15.92,
+          "end": 15.935
+        },
+        {
+          "text": "[pause]",
+          "type": "word",
+          "start": 15.942,
+          "end": 15.964
+        },
+        {
+          "text": "[happy]",
+          "type": "word",
+          "start": 15.971,
+          "end": 15.993
+        },
+        {
+          "text": "और",
+          "type": "word",
+          "start": 16.0,
+          "end": 16.2
+        },
+        {
+          "text": "लीजिए।",
+          "type": "word",
+          "start": 16.24,
+          "end": 16.84
+        },
+        {
+          "text": "[pause]",
+          "type": "word",
+          "start": 17.04,
+          "end": 17.088
+        },
+        {
+          "text": "[calm]",
+          "type": "word",
+          "start": 17.104,
+          "end": 17.168
+        },
+        {
+          "text": "एक",
+          "type": "word",
+          "start": 17.184,
+          "end": 17.24
+        },
+        {
+          "text": "और।",
+          "type": "word",
+          "start": 17.28,
+          "end": 17.68
+        },
+        {
+          "text": "[pause]",
+          "type": "word",
+          "start": 17.84,
+          "end": 17.9
+        },
+        {
+          "text": "[happy]",
+          "type": "word",
+          "start": 17.92,
+          "end": 17.98
+        },
+        {
+          "text": "और",
+          "type": "word",
+          "start": 18.0,
+          "end": 18.12
+        },
+        {
+          "text": "लीजिए।",
+          "type": "word",
+          "start": 18.16,
+          "end": 18.72
+        },
+        {
+          "text": "[pause]",
+          "type": "word",
+          "start": 18.88,
+          "end": 18.91
+        },
+        {
+          "text": "[tired]",
+          "type": "word",
+          "start": 18.92,
+          "end": 18.95
+        },
+        {
+          "text": "पेट",
+          "type": "word",
+          "start": 18.96,
+          "end": 19.2
+        },
+        {
+          "text": "भर",
+          "type": "word",
+          "start": 19.28,
+          "end": 19.44
+        },
+        {
+          "text": "गया।",
+          "type": "word",
+          "start": 19.52,
+          "end": 20.04
+        },
+        {
+          "text": "[pause]",
+          "type": "word",
+          "start": 20.24,
+          "end": 20.32
+        },
+        {
+          "text": "[nervous]",
+          "type": "word",
+          "start": 20.347,
+          "end": 20.453
+        },
+        {
+          "text": "Sir,",
+          "type": "word",
+          "start": 20.48,
+          "end": 20.96
+        },
+        {
+          "text": "वो",
+          "type": "word",
+          "start": 21.04,
+          "end": 21.2
+        },
+        {
+          "text": "केकड़े",
+          "type": "word",
+          "start": 21.44,
+          "end": 21.8
+        },
+        {
+          "text": "वाली",
+          "type": "word",
+          "start": 21.84,
+          "end": 22.04
+        },
+        {
+          "text": "बात...",
+          "type": "word",
+          "start": 22.08,
+          "end": 22.68
+        },
+        {
+          "text": "[pause]",
+          "type": "word",
+          "start": 22.88,
+          "end": 22.904
+        },
+        {
+          "text": "[warmly]",
+          "type": "word",
+          "start": 22.912,
+          "end": 22.944
+        },
+        {
+          "text": "हमें",
+          "type": "word",
+          "start": 22.952,
+          "end": 23.12
+        },
+        {
+          "text": "आप",
+          "type": "word",
+          "start": 23.16,
+          "end": 23.28
+        },
+        {
+          "text": "पर",
+          "type": "word",
+          "start": 23.36,
+          "end": 23.52
+        },
+        {
+          "text": "गर्व",
+          "type": "word",
+          "start": 23.6,
+          "end": 23.84
+        },
+        {
+          "text": "है।",
+          "type": "word",
+          "start": 23.92,
+          "end": 24.28
+        },
+        {
+          "text": "[pause]",
+          "type": "word",
+          "start": 24.48,
+          "end": 24.507
+        },
+        {
+          "text": "[calm]",
+          "type": "word",
+          "start": 24.516,
+          "end": 24.551
+        },
+        {
+          "text": "एक",
+          "type": "word",
+          "start": 24.56,
+          "end": 24.68
+        },
+        {
+          "text": "और।",
+          "type": "word",
+          "start": 24.72,
+          "end": 25.16
+        },
+        {
+          "text": "[pause]",
+          "type": "word",
+          "start": 25.36,
+          "end": 25.42
+        },
+        {
+          "text": "एक",
+          "type": "word",
+          "start": 25.44,
+          "end": 25.56
+        },
+        {
+          "text": "और।",
+          "type": "word",
+          "start": 25.6,
+          "end": 26.04
+        },
+        {
+          "text": "[pause]",
+          "type": "word",
+          "start": 26.24,
+          "end": 26.3
+        },
+        {
+          "text": "एक",
+          "type": "word",
+          "start": 26.32,
+          "end": 26.48
+        },
+        {
+          "text": "और।",
+          "type": "word",
+          "start": 26.56,
+          "end": 26.92
+        },
+        {
+          "text": "[pause]",
+          "type": "word",
+          "start": 27.04,
+          "end": 27.07
+        },
+        {
+          "text": "[curious]",
+          "type": "word",
+          "start": 27.08,
+          "end": 27.11
+        },
+        {
+          "text": "Unlimited",
+          "type": "word",
+          "start": 27.12,
+          "end": 27.6
+        },
+        {
+          "text": "झींगा",
+          "type": "word",
+          "start": 27.68,
+          "end": 28.0
+        },
+        {
+          "text": "वापस",
+          "type": "word",
+          "start": 28.08,
+          "end": 28.4
+        },
+        {
+          "text": "आएगा?",
+          "type": "word",
+          "start": 28.44,
+          "end": 28.96
+        }
+      ]
+    }
+  ]
+}
