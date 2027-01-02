@@ -278,3 +278,9 @@ The owner sometimes uploads videos manually, so this list alone is not enough.
 - 2 Jan 2027 14:05 | Red Lobster plate film BUILT (studio/plate-ink): full 3:00 2K, 138 picture cuts, 508 sounds, -14 LUFS, + 2 vertical reels (1:06, 0:54). Lip-sync now follows the voice loudness. Sent to owner, NOT posted, WAIT for 'Post'. Host copies ready in plate-ink/host. patch.py re-renders only one piece of a reel.
 - 2 Jan 2027 | "10 din": IG Reel 1 LIVE instagram.com/reel/DhroX03J-BV/ , YT full LIVE youtube.com/watch?v=Pv8-MR7ghIo
 - 2 Jan 2027 15:49 | Plate film SCHEDULED for 3 Jan (owner said Ok): IG R1 11:00 (499202803), YT full 13:50 (499202951), YT R1 17:00 (499202990), IG R2 18:30 (499203061), YT R2 20:30 (499203106). Media is on Metricool; temp branches omb-plate-full/reel1/reel2/thumb still on GitHub.
+- 2 Jan 2027 20:50 | "10 din": all 5 posts LIVE:
+  - 11:00 instagram REEL https://www.instagram.com/reel/DhroX03J-BV/
+  - 13:50 youtube video https://www.youtube.com/watch?v=Pv8-MR7ghIo
+  - 17:00 youtube short https://www.youtube.com/shorts/jGpoNlD5uu0
+  - 18:30 instagram REEL https://www.instagram.com/reel/DhscmRhTDPi/
+  - 20:30 youtube short https://www.youtube.com/shorts/D2OIi4Pzzw8
