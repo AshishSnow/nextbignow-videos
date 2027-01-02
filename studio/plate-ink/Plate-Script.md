@@ -1,79 +1,119 @@
-# Unlimited खाने में restaurant कमाता कैसे है?
-Written backwards. True ending: the offer that hurt the company came back in April 2026, and then once more in August.
-Hero: सेठ. Wish: "Restaurant भर दो". Who stops him: राजू, who only ever says "एक और". Last words: एक और. One silence: when the wish comes true.
+# Unlimited खाने से Restaurant कमाता कैसे है?
 
-## Voice script (N = narrator)
-### 1. Hook
-राजू: एक और!
-N: ये राजू की तीसरी plate है। और इसी plate पर, सेठ का मुनाफ़ा ख़त्म।
-सेठ: एक... और?
-N: Unlimited खाना। जितना चाहो, खाओ। तो restaurant कमाता कैसे है? और फँसता कैसे है?
-### 2. The wish
-N: America की सबसे बड़ी seafood chain, Red Lobster। साल दो हज़ार तीन।
-N: मान लो, इसका मालिक हमारा सेठ है। उसे बस एक चीज़ चाहिए।
-सेठ: Restaurant भर दो!
-N: Offer निकला। तेईस dollar दो, केकड़ा जितना चाहो खाओ।
-Manager: सेठ, लोग ज़्यादा खा गए तो?
-सेठ: अरे, एक आदमी कितना खा लेगा?
-N: वो एक आदमी, राजू था।
-राजू: एक और।
-### 3. The hisaab
-N: हिसाब समझो। मान लो offer पाँच सौ का है, और हर plate का खर्च दो सौ।
-N: पहली plate। सेठ के पास बचे, तीन सौ।
-सेठ: वाह!
-N: दूसरी plate। बचे, सौ।
-सेठ: ठीक है...
-N: तीसरी plate।
-सेठ: मेरी जेब से सौ गए!
-राजू: एक और।
-N: ये मज़ाक नहीं है। Company के boss ने ख़ुद कहा था, दर्द दूसरी plate ने नहीं, तीसरी ने दिया।
-N: और साथ बैठे president ने जोड़ा, चौथी ने भी।
-### 4. It gets worse
-N: ऊपर से, केकड़ा महँगा हो रहा था। और केकड़े से रोटी चावल जैसा पेट भी नहीं भरता।
-N: फिर केकड़ा खाने में time लगता है। तोड़ो, निकालो, तब खाओ। लोग घंटों बैठे रहे।
-ग्राहक: भैया, table ख़ाली होगी?
-राजू: एक और।
-N: यानी सेठ दो जगह हारा। Plate में भी, और table में भी।
-N: सात हफ़्ते में, तैंतीस लाख dollar का नुकसान। President की कुर्सी भी गई।
-सेठ: बंद करो! अब कभी नहीं।
-### 5. Twenty years later
-N: बीस साल बाद।
-सेठ: इस बार, झींगा!
-N: बीस dollar में, जितना चाहो। पहले ये offer थोड़े दिन के लिए आता था। दो हज़ार तेईस में, इसे हमेशा के लिए कर दिया।
-Manager: सेठ, पक्का?
-सेठ: बीस percent लोग बढ़ेंगे!
-N: बढ़े, चालीस percent तक।
-सेठ: देखा! Restaurant भर गया!
-(silence)
-N: और हर कुर्सी पर, एक राजू बैठा था।
-राजू: एक और।
-N: नुकसान, एक करोड़ दस लाख dollar।
-N: अगले साल, company दिवालिया। झींगा अकेला कारण नहीं था। भारी किराया पहले से कमर तोड़ रहा था। पर झींगे ने एक धक्का और दे दिया।
-### 6. So how does it work?
-N: तो क्या unlimited हमेशा घाटा है? नहीं। राजू ने तीन बातें सीखीं, और अपना ढाबा खोल लिया।
-राजू: एक। वो खिलाओ जो सस्ता हो, और पेट भरे।
-राजू: दो। घड़ी लगाओ।
-राजू: तीन। Offer थोड़े दिन का रखो।
-N: पहला ग्राहक आया।
-सेठ: एक और!
-राजू: Time ख़त्म, सेठ।
-### 7. Ending
-N: और Red Lobster? नए boss से पूछा गया, unlimited झींगा वापस आएगा?
-N: जवाब मिला, नहीं। मुझे हिसाब आता है।
-N: पर ग्राहक माँगते रहे। और April दो हज़ार छब्बीस में, offer वापस आ गया। इस बार महँगा, और थोड़े दिन का।
-N: ख़त्म हुआ। फिर August में,
-राजू: एक और।
+**इच्छा:** सारी कुर्सियाँ भर दो।
+**कौन रोकता है:** ग्राहक, जो बस दो शब्द बोलता है।
+**बार-बार आने वाला मज़ाक:** "एक और।"
+**सच्चा अंत:** जिस offer ने company को फँसाया, वही offer वापस आया। दो बार।
 
+Events are true. Lines marked * are close to what was really said. The other spoken lines are ours.
+
+## 1. तीसरी plate
+Narrator: America का एक restaurant। एक आदमी तीसरी plate मँगाता है।
+ग्राहक: एक और।
+Narrator: और इस table पर, company घाटे में चली जाती है।
+Boss: क्या?!
+Narrator: यहाँ खाना unlimited है। जितना चाहो, खाओ।
+Narrator: तो unlimited खाने से restaurant कमाता कैसे है? और ये वाला फँसा कैसे?
+
+## 2. Boss की इच्छा
+Narrator: साल दो हज़ार तीन। ये है Red Lobster।
+Narrator: करीब सात सौ restaurant। मछली, झींगा, केकड़ा।
+Narrator: और boss को बस एक चीज़ चाहिए।
+Boss: सारी कुर्सियाँ भर दो।
+Narrator: तो एक offer बनता है। तेईस dollar दो, केकड़ा जितना चाहो खाओ।
+Narrator: Office में कुछ लोग डर जाते हैं।
+Manager: लोग बहुत खा गए तो?
+Boss: कोई कितना केकड़ा खा लेगा?
+
+## 3. केकड़ा
+Narrator: पहली plate। Company कमाती है।
+Boss: बढ़िया।
+Narrator: दूसरी plate। अब भी ठीक है।
+Boss: बढ़िया।
+Narrator: तीसरी plate।
+Boss: रुको।
+ग्राहक: एक और।
+Narrator: तीसरी से आगे, हर plate घाटा है।
+Narrator: क्योंकि उस साल केकड़ा बहुत महँगा है। और offer बनाते समय, ये किसी ने सोचा ही नहीं।
+Boss: किसी ने नहीं?
+Manager: अब सोचा।
+Narrator: दूसरी मुसीबत। केकड़ा जल्दी नहीं खाया जाता।
+Narrator: पहले तोड़ो। फिर निकालो। फिर खाओ।
+Narrator: लोग घंटों बैठे रहते हैं।
+दूसरा ग्राहक: Table ख़ाली होगी?
+ग्राहक: एक और।
+Waiter: नहीं होगी।
+Narrator: Boss दाम पाँच dollar बढ़ा देता है।
+ग्राहक: ठीक है। एक और।
+Narrator: सात हफ़्ते में, offer बंद। नुकसान, तैंतीस लाख dollar।
+Narrator: फिर बड़े boss ख़ुद मानते हैं।
+बड़े Boss: दर्द दूसरी plate ने नहीं दिया। तीसरी ने दिया।*
+Boss: और चौथी ने।*
+Narrator: सबक मिल गया।
+Boss: अब कभी नहीं।
+
+## 4. झींगा
+Narrator: अगले साल।
+Boss: इस बार, झींगा!
+Manager: Sir...
+Boss: झींगा सस्ता है। और पेट भी भरता है।
+Narrator: और इस बार, boss सही है।
+Narrator: Offer थोड़े दिन के लिए आता है। लोग दौड़कर आते हैं। फिर offer बंद।
+Narrator: Waiter भी एक तरकीब जानते हैं। झींगे से पहले, गरम biscuit।
+Waiter: और लीजिए।
+ग्राहक: एक और।
+Waiter: और लीजिए।
+ग्राहक: पेट भर गया।
+Boss: बढ़िया!
+Narrator: यही है unlimited का राज़। सस्ता खाना, भरा पेट, और थोड़े दिन।
+Narrator: करीब अठारह साल तक, ये चलता रहता है।
+
+## 5. हमेशा के लिए
+Narrator: फिर आता है दो हज़ार तेईस। Boss नया है। इच्छा पुरानी है।
+नया Boss: सारी कुर्सियाँ भर दो।
+Narrator: वो offer को हमेशा के लिए कर देता है। बीस dollar में।
+Manager: Sir, वो केकड़े वाली बात...
+नया Boss: कौन सा केकड़ा?
+Narrator: लोग आते हैं। और आते हैं। और बैठ जाते हैं।
+Narrator: एक औरत साढ़े चार घंटे में, एक सौ आठ झींगे खाती है।
+Waiter: हमें आप पर गर्व है।*
+नया Boss: मुझे नहीं है।
+Narrator: और आख़िर, boss की इच्छा पूरी हो जाती है। सारी कुर्सियाँ भर गईं।
+(सन्नाटा)
+Narrator: और कोई उठ नहीं रहा।
+ग्राहक: एक और।
+
+## 6. Bill
+Narrator: दाम बीस से बाईस होता है।
+ग्राहक: एक और।
+Narrator: फिर पच्चीस।
+ग्राहक: एक और।
+Narrator: तीन महीने का नुकसान, एक करोड़ दस लाख dollar।
+Narrator: अगले साल, company दिवालिया।
+नया Boss: सब झींगे की गलती है!
+Narrator: सिर्फ़ झींगे की नहीं। सालों पहले, restaurants की ज़मीन बेच दी गई थी।
+Narrator: अब उसी ज़मीन का किराया देना पड़ता है। एक साल का, उन्नीस करोड़ dollar।
+नया Boss: झींगा तो सस्ता निकला।
+
+## 7. एक और
+Narrator: फिर एक और नया boss आता है। सब एक ही बात पूछते हैं।
+ग्राहक: Unlimited झींगा वापस आएगा?
+सबसे नया Boss: नहीं। मुझे हिसाब आता है।*
+Narrator: लोग माँगते रहते हैं।
+Narrator: और April दो हज़ार छब्बीस में, offer वापस आ जाता है। थोड़े दिन के लिए, और महँगे दाम पर।
+Narrator: लोग दौड़कर आते हैं। फिर offer बंद।
+Narrator: और फिर, August में,
+सबसे नया Boss: एक और।
+
+---
 ## Reels
-1. "तीसरी plate का हिसाब" = parts 1, 3, 4 (about 55 s), poster shot: Seth shocked at plate 3. 2. "हर कुर्सी पर राजू" = parts 5, 7 (about 45 s).
+1. "तीसरी plate" = parts 1 and 3, about 55 s. 2. "कोई उठ नहीं रहा" = parts 5 and 7, about 50 s.
 
-## Facts
-- Summer 2003, Endless Crab, $22.99, 679 restaurants: British Sea Fishing, Restaurant Business, Mashed (USA Today).
-- "Not the second helping, it was the third", and the president adding "and the fourth": The Week. Third-helping line also CNN/ABC7. In the script this is paraphrased.
-- $3.3 million lost in seven weeks: CNN/ABC7; also Restaurant Business. President left: The Week, Restaurant Business. Never name or draw her.
-- Crab price rising, less filling than usual buffet food: Mashed. People stayed for hours: MEL, Boing Boing.
-- Endless Shrimp $20, made permanent May 2023: Bloomberg Law. Traffic expected +20%, reached up to +40%; $11 million loss: CNN/ABC7, Fortune.
-- Chapter 11 in May 2024; rent over $190 million a year and other causes: Yahoo Finance, NPR, NRN. Always say shrimp was not the only cause.
-- New boss: "I know how to do math" when asked about a return; back 20 April 2026 at $24.99-29.99, limited time: Fox 8, iHeart, Yahoo. Back again 17 August 2026: NRN. Never draw him.
-- Rs 500 offer, Rs 200 a plate: example (500-200=300, 500-400=100, 500-600=-100). Seth, Raju, Manager and their lines are ours. The real company had no single owner "Seth": example, say so in the description. Raju's three rules are our takeaway.
-- No real logo on screen; the name in our own type is fine.
+## Sources
+- 2003 crab, $22.99, 679 restaurants: British Sea Fishing, Restaurant Business. Profit only up to two plates: Food Republic. Crab price not considered, some bosses balked, people stayed for hours, price +$5, closed after seven weeks: MEL. $3.3 million in seven weeks: CNN/ABC7. Second/third/fourth plate lines: The Week.
+- Shrimp from 2004, cheaper and more filling, waiters fill people with biscuits: MEL. About 18 years: CNN/ABC7, Yahoo.
+- Permanent in 2023 at $20: Bloomberg, CNN. 108 shrimp in four and a half hours, proud waitress: Marketplace, Fox Business. Price 20, 22, 25: RetailWire, Fox Business. $11 million in one quarter: CNN, Fortune.
+- Bankruptcy May 2024, shrimp not the only cause: NPR, NRN. Land sold in 2014 and rented back: CNN. Rent over $190 million a year: Yahoo Finance.
+- "I know how to do math": iHeart, Proud Republic. Back 20 April 2026 at $24.99 to 29.99: Yahoo, Fox 8. Back again 17 August 2026: NRN.
+- NOT used: "20% expected, 40% came". Sources disagree (CNN also reports visits up only 2 to 4%).
+- Bosses are drawn as made-up cartoon people, never the real ones, and are not named. No real logo.

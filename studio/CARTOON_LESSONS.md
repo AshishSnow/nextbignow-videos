@@ -1,6 +1,9 @@
 # Lessons from the owner's "How we make Chappal Toons films" guide (1 Jan 2027), adapted for OopsMyBusiness
 Read with SCRIPT_VIDEO_RULES.md, THUMBNAIL_RULES.md, OMB_CHECKLIST.md. OMB keeps its own look (ink + watercolour, Hinglish, Poppins) and its own cast.
 
+## Owner's rule, 2 Jan 2027: NO Raju, no character names
+- Never add Raju, Seth or any invented named person. Show people by role only: boss, manager, waiter, customer. No "maan lo" example stories: tell the real event itself, in present tense.
+- Follow the guide's layout: numbered parts, "Narrator:" and role lines, about 90-100 short lines for a full video, one wish said early, rounds that get shorter, one silence, last line = the running joke said by someone new. Topic must be a real business.
 ## Script: write from the end backwards
 1. Find the true ending first (2+ sources). No ending that already surprises = no film.
 2. Hero gets ONE wish, said in three words. One person or thing keeps stopping him.
